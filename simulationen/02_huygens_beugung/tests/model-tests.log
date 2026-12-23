@@ -1,0 +1,11 @@
+test_convergence (__main__.ModelTests.test_convergence) ... ok
+test_limits (__main__.ModelTests.test_limits) ... ok
+test_phase (__main__.ModelTests.test_phase) ... ok
+test_plane_limit (__main__.ModelTests.test_plane_limit) ... ok
+test_scaling (__main__.ModelTests.test_scaling) ... ok
+test_symmetry (__main__.ModelTests.test_symmetry) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.250s
+
+OK
