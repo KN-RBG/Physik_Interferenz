@@ -1,11 +1,14 @@
 test_convergence (__main__.ModelTests.test_convergence) ... ok
+test_double_geometry (__main__.ModelTests.test_double_geometry) ... ok
+test_double_symmetry (__main__.ModelTests.test_double_symmetry) ... ok
 test_limits (__main__.ModelTests.test_limits) ... ok
 test_phase (__main__.ModelTests.test_phase) ... ok
 test_plane_limit (__main__.ModelTests.test_plane_limit) ... ok
 test_scaling (__main__.ModelTests.test_scaling) ... ok
 test_symmetry (__main__.ModelTests.test_symmetry) ... ok
+test_touching (__main__.ModelTests.test_touching) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.348s
+Ran 9 tests in 0.205s
 
 OK

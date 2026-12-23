@@ -19,7 +19,20 @@ OK Endstopp bei drei Perioden
 OK Neustart am Ende
 OK Anfang
 OK Vollständige Rücksetzung
+OK Einzelspalt: Abstand deaktiviert
+OK Doppelspalt wählbar, Abstand aktiv, drei Barrieren
+OK Abstand als Zahl synchron
+OK Abstandsregler synchron
+OK Überlappende Spalte abgelehnt
+OK Interferenz-Preset und kohärente Feldsumme
+OK Messschnitt Doppelspalt
+OK Elementarwellen beider Öffnungen
+OK Resultierende Welle Doppelspalt ausblendbar
+OK Berührende Spalte verschmelzen geometrisch
+OK Maximale Breite passt in Blende
+OK Kompakt Doppelspalt: Abstand und Presets vollständig
+OK Reset aus Doppelspalt
 OK Kompakt: relevante Steuerelemente sichtbar
 OK Keine Callback-Ausnahmen
 []
-FINAL 23 / 23
+FINAL 36 / 36

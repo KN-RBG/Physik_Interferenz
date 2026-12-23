@@ -115,12 +115,18 @@ class Params:
     ratio:float=1.
     cut:float=12.
     tempo:float=1.
+    distance:float=2.5 # g/lambda
+    mode:str="single"
     def __post_init__(self):
-        for k,lo,hi in (("lam",.8,2.5),("ratio",.25,6),("cut",1,19),("tempo",.25,3)):
+        for k,lo,hi in (("lam",.8,2.5),("ratio",.25,6),("cut",1,19),("tempo",.25,3),("distance",.25,8)):
             v=getattr(self,k)
             if not math.isfinite(v) or not lo<=v<=hi:raise ValueError(k)
+        if self.mode not in ("single","double"):raise ValueError("mode")
+        if self.mode=="double" and (self.distance<self.ratio-1e-10 or self.lam*(self.distance+self.ratio)>18+1e-10):raise ValueError("Doppelspalt: b≤g, Gesamtbreite ≤18 cm.")
     @property
     def b(self):return self.lam*self.ratio
+    @property
+    def g(self):return self.lam*self.distance
     @property
     def period(self):return self.lam/C
 
@@ -182,6 +188,21 @@ def field(x,y,lam,b,n=None):
         xx=X[start:start+1024,None];yy=Y[start:start+1024,None];r=np.hypot(xx,yy-q)
         out[start:start+1024]=np.sum((1j*k/2)*(xx/r)*hankel1_order1(k*r)*w,axis=1)
     return out.reshape(x.shape)
+def aperture_intervals(p):
+    """Actual transmitting intervals. Touching slits become one opening."""
+    b=p.b
+    if p.mode=="single":return [(-b/2,b/2)]
+    g=p.g
+    if abs(g-b)<1e-9:return [(-b,b)]
+    return [(-g/2-b/2,-g/2+b/2),(g/2-b/2,g/2+b/2)]
+def field_apertures(x,y,p):
+    """Coherent complex amplitude sum over the aperture intervals."""
+    return sum(field(x,np.asarray(y)-(lo+hi)/2,p.lam,hi-lo) for lo,hi in aperture_intervals(p))
+def barrier_intervals(p):
+    openings=aperture_intervals(p);edges=[-10.]+[v for pair in openings for v in pair]+[10.]
+    return [(lo,hi) for lo,hi in zip(edges[::2],edges[1::2]) if hi-lo>1e-9]
+def all_element_arcs(p,tau):
+    return [arc+np.array([0.,(lo+hi)/2]) for lo,hi in aperture_intervals(p) for arc in element_arcs(p.lam,hi-lo,tau)]
 def incident(x,lam,tau):return np.cos(2*np.pi*(np.asarray(x)/lam-tau))
 def instantaneous(u,tau):return np.real(np.asarray(u)*np.exp(-2j*np.pi*tau))
 def element_arcs(lam,b,tau):
@@ -205,12 +226,12 @@ def parse(v):
     if not math.isfinite(x):raise ValueError(v)
     return x
 class App:
-    specs=(("lam",r"Wellenlänge $\lambda$ / cm",.8,2.5,.05,2),("ratio",r"Spaltbreite $b/\lambda$",.25,6,.05,2),("cut",r"Messschnitt $x$ / cm",1,19,.1,1),("tempo","Tempo ×",.25,3,.25,2))
+    specs=(("lam",r"Wellenlänge $\lambda$ / cm",.8,2.5,.05,2),("ratio",r"Spaltbreite $b/\lambda$",.25,6,.05,2),("distance",r"Mittenabstand $g/\lambda$",.25,8,.05,2),("cut",r"Messschnitt $x$ / cm",1,19,.1,1),("tempo","Tempo ×",.25,3,.25,2))
     def __init__(self,root):
-        setup_math_typography(root);self.root=root;self.p=Params();self.tau=0.;self.running=False;self.last=0.;self.sync=False;self.pending=None
+        setup_math_typography(root);self.root=root;self.p=Params();self.tau=0.;self.running=False;self.last=0.;self.sync=False;self.pending=None;self.last_text={}
         root.title("IF02 – Huygenssches Prinzip und Beugung");root.geometry("1320x716");root.minsize(1000,645);root.configure(bg=BG)
         sty=ttk.Style(root);sty.theme_use("clam")
-        for typ in ("TFrame","TLabel","TButton","TCheckbutton","TEntry"):
+        for typ in ("TFrame","TLabel","TButton","TCheckbutton","TRadiobutton","TEntry"):
             sty.configure(typ,background=BG,foreground=INK,font=(UI_FONT,10))
         head=tk.Frame(root,bg="#f5f7fa");head.pack(fill="x")
         tk.Label(head,text="IF02 – Huygenssches Prinzip und Beugung",fg="#203248",bg="#f5f7fa",font=(UI_FONT,17,"bold"),padx=10,pady=7).pack(side="left")
@@ -221,17 +242,22 @@ class App:
             MathLabel(f,text=label,size=10,color=INK).grid(row=0,column=0,columnspan=2,sticky="w")
             v=tk.DoubleVar(value=getattr(self.p,k));self.vars[k]=v
             sc=ttk.Scale(f,from_=lo,to=hi,variable=v,command=lambda val,key=k:self.slider(key,val));sc.grid(row=1,column=0,sticky="ew",pady=3);self.scales[k]=sc
-            e=ttk.Entry(f,width=7,justify="right",font=(UI_FONT,10));e.insert(0,fmt(getattr(self.p,k),d));e.grid(row=1,column=1,padx=(4,0));self.entries[k]=e
+            e=ttk.Entry(f,width=7,justify="right",font=(UI_FONT,10));e.insert(0,fmt(getattr(self.p,k),d));self.last_text[k]=e.get();e.grid(row=1,column=1,padx=(4,0));self.entries[k]=e
             e.bind("<Return>",lambda ev,key=k:self.commit(key));e.bind("<FocusOut>",lambda ev,key=k:self.commit(key))
-        options=ttk.Frame(root,padding=(10,2));self.elem=tk.BooleanVar(value=False);self.result=tk.BooleanVar(value=True);self.front=tk.BooleanVar(value=True)
+        options=ttk.Frame(root,padding=(10,2));views=ttk.Frame(options);views.pack(fill="x");modes=ttk.Frame(options);modes.pack(fill="x")
+        self.elem=tk.BooleanVar(value=False);self.result=tk.BooleanVar(value=True);self.front=tk.BooleanVar(value=True)
         self.checks=[]
         for label,var in (("Elementarwellen",self.elem),("Resultierende Welle",self.result),("Wellenfronten (Wellenberge)",self.front)):
-            b=ttk.Checkbutton(options,text=label,variable=var,command=self.render);b.pack(side="left",padx=4);self.checks.append(b)
+            b=ttk.Checkbutton(views,text=label,variable=var,command=self.render);b.pack(side="left",padx=4);self.checks.append(b)
+        self.status=ttk.Label(views,text="",foreground=RED);self.status.pack(side="right")
+        self.mode=tk.StringVar(value=self.p.mode);self.modebuttons={}
+        for label,k in (("Einzelspalt","single"),("Doppelspalt","double")):
+            b=ttk.Radiobutton(modes,text=label,variable=self.mode,value=k,command=lambda:self.change("mode",self.mode.get()));b.pack(side="left",padx=4);self.modebuttons[k]=b
         for label,ratio in (("Enger Spalt",.25),("Breiter Spalt",6)):
-            b=ttk.Button(options,text=label,command=lambda v=ratio:self.change("ratio",v));b.pack(side="left",padx=4)
+            b=ttk.Button(modes,text=label,command=lambda v=ratio:self.change("ratio",v));b.pack(side="left",padx=4)
             if ratio==.25:self.narrow=b
             else:self.wide=b
-        self.status=ttk.Label(options,text="",foreground=RED);self.status.pack(side="right")
+        self.interference=ttk.Button(modes,text="Zwei enge Spalte",command=self.interference_preset);self.interference.pack(side="left",padx=4)
         bar=ttk.Frame(root,padding=(10,3));self.play=ttk.Button(bar,text="Start",command=self.toggle,width=9);self.play.pack(side="left",padx=4)
         self.begin=ttk.Button(bar,text="Anfang",command=self.rewind,width=10);self.begin.pack(side="left",padx=4)
         self.resetbut=ttk.Button(bar,text="Startwerte",command=self.reset,width=12);self.resetbut.pack(side="left",padx=4)
@@ -243,11 +269,11 @@ class App:
         self.ax=self.figure.add_subplot(gs[0]);self.cutax=self.figure.add_subplot(gs[1]);self.canvas=FigureCanvasTkAgg(self.figure,master=root);self.canvas.get_tk_widget().pack(fill="both",expand=True,padx=8,pady=(4,2))
         self.canvas.mpl_connect("button_press_event",self.plot_click)
         self.cmap=LinearSegmentedColormap.from_list("wasser",[BLUE,"#ffffff",RED])
-        self.compute();self.build();self.render();root.after(50,self.tick)
+        self.syncvals();self.compute();self.build();self.render();root.after(50,self.tick)
     def compute(self):
         p=self.p;self.x=np.linspace(.18*p.lam,20,190);self.y=np.linspace(-10,10,151);self.leftx=np.linspace(-8,0,85)
-        self.u=field(self.x[None,:],self.y[:,None],p.lam,p.b)
-        self.cutu=field(np.full_like(self.y,p.cut),self.y,p.lam,p.b)
+        self.u=field_apertures(self.x[None,:],self.y[:,None],p)
+        self.cutu=field_apertures(np.full_like(self.y,p.cut),self.y,p)
     def axes(self,a,title,xlabel,ylabel):
         a.set_title(title,loc="left",fontweight="bold",fontsize=11,color=INK,pad=6);a.set_xlabel(xlabel,fontsize=10,color=INK);a.set_ylabel(ylabel,fontsize=10,color=INK)
         a.tick_params(labelsize=9);a.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt(x,2)));a.yaxis.set_major_formatter(FuncFormatter(lambda x,pos:fmt(x,2)))
@@ -256,21 +282,24 @@ class App:
         self.axes(a,"Wellenwanne – Momentaufnahme",r"Ort $x$ / cm",r"Ort $y$ / cm");a.set(xlim=(-8,20),ylim=(-10,10));a.set_aspect("equal",adjustable="box")
         self.left=a.imshow(np.zeros((len(self.y),len(self.leftx))),extent=(-8,0,-10,10),origin="lower",aspect="equal",vmin=-1.1,vmax=1.1,cmap=self.cmap,interpolation="bilinear")
         self.right=a.imshow(np.zeros_like(self.u.real),extent=(self.x[0],20,-10,10),origin="lower",aspect="equal",vmin=-1.1,vmax=1.1,cmap=self.cmap,interpolation="bilinear")
-        a.plot([0,0],[-10,-p.b/2],color=INK,lw=5,solid_capstyle="butt",zorder=6);a.plot([0,0],[p.b/2,10],color=INK,lw=5,solid_capstyle="butt",zorder=6)
-        a.plot([0,20],[p.b/2,p.b/2],color=GREY,ls=":",lw=.9,zorder=3);a.plot([0,20],[-p.b/2,-p.b/2],color=GREY,ls=":",lw=.9,zorder=3)
-        self.cutline=a.axvline(p.cut,color=PURPLE,lw=1.5,ls="--",zorder=5);a.text(-7.6,9.3,"Einfall →",fontsize=9,color=INK,ha="left",bbox=dict(facecolor="white",alpha=.85,edgecolor="none"));a.text(19.5,9.3,"Beugung",fontsize=9,color=INK,ha="right",bbox=dict(facecolor="white",alpha=.85,edgecolor="none"))
+        self.barriers=[]
+        for lo,hi in barrier_intervals(p):
+            self.barriers.extend(a.plot([0,0],[lo,hi],color=INK,lw=5,solid_capstyle="butt",zorder=6))
+        for lo,hi in aperture_intervals(p):
+            for edge in (lo,hi):a.plot([0,20],[edge,edge],color=GREY,ls=":",lw=.9,zorder=3)
+        self.cutline=a.axvline(p.cut,color=PURPLE,lw=1.5,ls="--",zorder=5);a.text(-7.6,9.3,"Einfall →",fontsize=9,color=INK,ha="left",bbox=dict(facecolor="white",alpha=.85,edgecolor="none"));a.text(19.5,9.3,"Beugung und Interferenz" if p.mode=="double" else "Beugung",fontsize=9,color=INK,ha="right",bbox=dict(facecolor="white",alpha=.85,edgecolor="none"))
         self.element=LineCollection([],colors=GREEN,linewidths=.65,linestyles="--",alpha=.65,zorder=4);a.add_collection(self.element);self.incfront=LineCollection([],colors=RED,linewidths=.55,alpha=.8,zorder=3);a.add_collection(self.incfront);self.crest=None
         
         b=self.cutax;self.axes(b,"Messschnitt hinter Spalt",r"$s/s_0$ (normiert)",r"Ort $y$ / cm");b.set_ylim(-10,10);m=max(1.1,float(np.max(abs(self.cutu)))*1.12);b.set_xlim(-m,m);b.grid(color=GRID,linewidth=.7)
         b.axvline(0,color=GREY,lw=.8);self.cutmoment,=b.plot([],[],color=RED,lw=2,label="Momentanwert");self.envplus,=b.plot([],[],color=BLUE,ls="--",lw=1.3,label="± Amplitude");self.envminus,=b.plot([],[],color=BLUE,ls="--",lw=1.3);b.legend(loc="upper center",fontsize=9,framealpha=.9)
     def update_cut(self):
-        p=self.p;self.cutu=field(np.full_like(self.y,p.cut),self.y,p.lam,p.b);m=max(1.1,float(np.max(abs(self.cutu)))*1.12);self.cutax.set_xlim(-m,m)
+        p=self.p;self.cutu=field_apertures(np.full_like(self.y,p.cut),self.y,p);m=max(1.1,float(np.max(abs(self.cutu)))*1.12);self.cutax.set_xlim(-m,m)
     def render(self,draw=True):
         if self.pending is not None:return
         p=self.p;self.left.set_data(np.broadcast_to(incident(self.leftx,p.lam,self.tau),(len(self.y),len(self.leftx))))
         u=self.u*np.exp(-2j*np.pi*self.tau);self.right.set_data(u.real);self.right.set_visible(self.result.get())
         self.incfront.set_segments([[(xx,-10),(xx,10)] for xx in [(i+self.tau%1)*p.lam for i in range(-12,1)] if -8<=xx<=0] if self.front.get() else [])
-        self.element.set_segments(element_arcs(p.lam,p.b,self.tau) if self.elem.get() else [])
+        self.element.set_segments(all_element_arcs(p,self.tau) if self.elem.get() else [])
         if self.crest is not None:
             if hasattr(self.crest,"remove"):self.crest.remove()
             else:
@@ -281,15 +310,35 @@ class App:
             v=np.ma.masked_where((u.real<=0)|(np.abs(u)<.015),u.imag)
             self.crest=self.ax.contour(self.x,self.y,v,levels=[0],colors=[RED],linewidths=.55,alpha=.8,zorder=3)
         self.cutline.set_xdata([p.cut,p.cut]);m=instantaneous(self.cutu,self.tau);self.cutmoment.set_data(m,self.y);self.envplus.set_data(abs(self.cutu),self.y);self.envminus.set_data(-abs(self.cutu),self.y)
-        self.readvar.set(r"$b$ = "+fmt(p.b)+r" cm    $\lambda$ = "+fmt(p.lam)+r" cm    $c$ = 12 cm/s    $T$ = "+fmt(p.period)+r" s    $x$ = "+fmt(p.cut,1)+r" cm" +"\nRot: Berg · Blau: Tal · Grün gestrichelt: Elementarwellen · Violett: Messschnitt · Grau gepunktet: geometrischer Schatten"+"\nSkala: normierte Auslenkung; vor dem Spalt nur Einfall. Dahinter: skalares 2D-Modell; keine exakte Wasserwelle.")
+        self.readvar.set(r"$b$ = "+fmt(p.b)+r" cm"+(r"    $g$ = "+fmt(p.g)+" cm" if p.mode=="double" else "")+r"    $\lambda$ = "+fmt(p.lam)+r" cm    $c$ = 12 cm/s    $T$ = "+fmt(p.period)+r" s    $x$ = "+fmt(p.cut,1)+r" cm" +"\nRot: Berg · Blau: Tal · Grün gestrichelt: Elementarwellen · Violett: Messschnitt · Grau gepunktet: geometrischer Schatten"+"\nNormierte Auslenkung; vor Blende nur Einfall. Skalares 2D-Modell; keine exakte Wasserwelle."+(r"  Doppelspalt: kohärente Summe, $b\leq g$." if p.mode=="double" else ""))
         self.sync=True;self.timevar.set(self.tau);self.time_text.set(r"$t/T$ = "+fmt(self.tau,2)+r"   (Zeitlupe)");self.sync=False
         if draw:self.canvas.draw_idle()
     def fill(self,k):
-        d=next(x[-1] for x in self.specs if x[0]==k);e=self.entries[k];e.delete(0,tk.END);e.insert(0,fmt(getattr(self.p,k),d))
+        d=next(x[-1] for x in self.specs if x[0]==k);e=self.entries[k];e.delete(0,tk.END);e.insert(0,fmt(getattr(self.p,k),d));self.last_text[k]=e.get()
+    def bounds(self,k):
+        _,_,lo,hi,step,d=next(x for x in self.specs if x[0]==k)
+        if self.p.mode=="double":
+            if k=="ratio":hi=min(hi,9/self.p.lam)
+            if k=="distance":lo=self.p.ratio;hi=min(hi,18/self.p.lam-self.p.ratio)
+        return lo,hi,step,d
+    def syncvals(self):
+        self.sync=True;self.mode.set(self.p.mode)
+        for k,*_ in self.specs:
+            lo,hi,_,_=self.bounds(k)
+            if k=="distance":self.entries[k].state(["!disabled"])
+            self.scales[k].configure(from_=lo,to=hi);self.vars[k].set(getattr(self.p,k));self.fill(k)
+            if k=="distance":
+                for w in (self.scales[k],self.entries[k]):w.state(["!disabled"] if self.p.mode=="double" else ["disabled"])
+        self.sync=False
     def change(self,k,v,defer=False):
         if getattr(self.p,k)==v:return
-        self.p=replace(self.p,**{k:v});self.sync=True;self.vars[k].set(v);self.fill(k);self.sync=False
-        if k in ("lam","ratio"):
+        vals=dict(self.p.__dict__);vals[k]=v
+        if vals["mode"]=="double":
+            # Maintain b≤g and fit the complete pair inside y=±9 cm.
+            lam=vals["lam"];vals["ratio"]=min(vals["ratio"],9/lam)
+            vals["distance"]=min(8,max(vals["ratio"],min(vals["distance"],18/lam-vals["ratio"])))
+        self.p=Params(**vals);self.syncvals()
+        if k in ("lam","ratio","distance","mode"):
             self.stop()
             if self.pending is not None:self.root.after_cancel(self.pending)
             if defer:self.pending=self.root.after(150,self.recompute);return
@@ -297,17 +346,22 @@ class App:
         elif k=="cut":
             if self.pending is None:self.update_cut();self.render()
         else:self.render()
+    def interference_preset(self):
+        self.stop()
+        if self.pending is not None:self.root.after_cancel(self.pending);self.pending=None
+        self.p=replace(self.p,mode="double",ratio=.25,distance=2.5);self.syncvals();self.status.configure(text="");self.recompute()
     def recompute(self):
         self.pending=None;self.compute();self.build();self.render()
     def slider(self,k,val):
-        if self.sync:return
-        _,_,lo,hi,step,d=next(x for x in self.specs if x[0]==k);v=min(hi,max(lo,round(lo+round((float(val)-lo)/step)*step,5)))
+        if self.sync or k=="distance" and self.p.mode!="double":return
+        lo,hi,step,d=self.bounds(k);v=min(hi,max(lo,round(lo+round((float(val)-lo)/step)*step,5)))
         self.change(k,v,defer=True);self.fill(k);self.status.configure(text="")
     def commit(self,k):
+        if self.sync or k=="distance" and self.p.mode!="double" or self.entries[k].get()==self.last_text.get(k):return
         try:
-            v=parse(self.entries[k].get());_,_,lo,hi,step,d=next(x for x in self.specs if x[0]==k)
+            v=parse(self.entries[k].get());lo,hi,step,d=self.bounds(k)
             if not lo<=v<=hi:raise ValueError(k)
-            self.change(k,round(lo+round((v-lo)/step)*step,5));self.status.configure(text="")
+            self.change(k,min(hi,max(lo,round(lo+round((v-lo)/step)*step,5))));self.status.configure(text="")
         except ValueError:self.status.configure(text="Ungültiger Wert – vorheriger Wert bleibt.")
         self.fill(k)
     def plot_click(self,e):
@@ -326,9 +380,7 @@ class App:
     def reset(self):
         self.stop()
         if self.pending is not None:self.root.after_cancel(self.pending);self.pending=None
-        self.p=Params();self.tau=0.;self.elem.set(False);self.result.set(True);self.front.set(True);self.sync=True
-        for k,*_ in self.specs:self.vars[k].set(getattr(self.p,k));self.fill(k)
-        self.sync=False;self.status.configure(text="");self.recompute()
+        self.p=Params();self.tau=0.;self.elem.set(False);self.result.set(True);self.front.set(True);self.syncvals();self.status.configure(text="");self.recompute()
     def tick(self):
         now=time.monotonic();dt=max(0,now-self.last);self.last=now
         if self.running:
@@ -355,6 +407,19 @@ class ModelTests(unittest.TestCase):
         self.assertAlmostEqual(Params().period,1/6)
     def test_plane_limit(self):
         u=field(1.0,0,1,80,2400);self.assertLess(abs(u-np.exp(2j*np.pi)),.005)
+    def test_double_symmetry(self):
+        p=Params(mode="double",ratio=.5,distance=2.5)
+        x=np.array([.5,2,12]);y=np.array([.3,1,5]);np.testing.assert_allclose(field_apertures(x,y,p),field_apertures(x,-y,p),atol=2e-12)
+    def test_touching(self):
+        p=Params(mode="double",ratio=1,distance=1)
+        self.assertEqual(len(aperture_intervals(p)),1);self.assertEqual(len(barrier_intervals(p)),2)
+        np.testing.assert_allclose(field_apertures(5,np.array([-2,0,2]),p),field(5,np.array([-2,0,2]),p.lam,2*p.b),atol=2e-12)
+    def test_double_geometry(self):
+        p=Params(mode="double",ratio=.25,distance=2.5)
+        self.assertEqual(len(barrier_intervals(p)),3)
+        self.assertEqual(aperture_intervals(p),[(-2.75,-2.25),(2.25,2.75)])
+        with self.assertRaises(ValueError):Params(mode="double",ratio=2,distance=1)
+        with self.assertRaises(ValueError):Params(mode="double",ratio=6,distance=8,lam=2.5)
 if __name__=="__main__":
     try:main()
     except Exception as exc:

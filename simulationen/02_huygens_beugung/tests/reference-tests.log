@@ -4,4 +4,6 @@ OK weighted Fraunhofer envelope, max deviation relative central amplitude 0.0047
 OK finite stable grid, four parameter corners
 OK 8001 independent Hankel values; max absolute 1.9132e-12, relative 8.2789e-12
 OK Gaussian quadrature nodes and weights, max 1.1102e-16, 1.7804e-13
-FINAL 6/6 bestanden
+OK 120 independent coherent double-aperture integrals incl. touching, max 6.1787e-08
+OK narrow double slit far-field minimum at g sin θ=λ/2
+FINAL 8/8 bestanden
