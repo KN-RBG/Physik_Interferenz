@@ -15,6 +15,21 @@
     "detail": ""
   },
   {
+    "name": "Direkter Weg bei vollständiger Kette exakt synchron",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Direkter Weg während Aufbau exakt synchron",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Bei 0 Zeigern kein aktueller Weg oder Marker",
+    "passed": true,
+    "detail": ""
+  },
+  {
     "name": "Zahleingabe a",
     "passed": true,
     "detail": ""
@@ -100,6 +115,11 @@
     "detail": ""
   },
   {
+    "name": "Reflexion während Aufbau: exakter Weg, Phase und Zeiger",
+    "passed": true,
+    "detail": ""
+  },
+  {
     "name": "Brechung: n1/n2 sichtbar",
     "passed": true,
     "detail": ""
@@ -111,6 +131,11 @@
   },
   {
     "name": "n2 Slider",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Brechung während Aufbau: exakter Weg, Phase und Zeiger",
     "passed": true,
     "detail": ""
   },
@@ -155,7 +180,22 @@
     "detail": ""
   },
   {
+    "name": "Pause: Weg und Zeiger bleiben synchron",
+    "passed": true,
+    "detail": ""
+  },
+  {
     "name": "Vollständiger Reset",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Reset: letzter Weg exakt zum vollständigen Aufbau synchron",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Parameterwechsel synchron zur neu berechneten Kette",
     "passed": true,
     "detail": ""
   },
@@ -170,12 +210,22 @@
     "detail": ""
   },
   {
+    "name": "Geometrie/Phase/Zeiger synchron in 1000×690",
+    "passed": true,
+    "detail": ""
+  },
+  {
     "name": "Achsenbeschriftungen in 1000×690 innerhalb der Figur",
     "passed": true,
     "detail": ""
   },
   {
     "name": "Alle Bedienelemente in 1880×1020 sichtbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Geometrie/Phase/Zeiger synchron in 1880×1020",
     "passed": true,
     "detail": ""
   },

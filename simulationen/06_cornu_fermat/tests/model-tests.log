@@ -6,6 +6,6 @@ test_snell (__main__.ModelTests.test_snell) ... ok
 test_weights (__main__.ModelTests.test_weights) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.039s
+Ran 6 tests in 0.028s
 
 OK

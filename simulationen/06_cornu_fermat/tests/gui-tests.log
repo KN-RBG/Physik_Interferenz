@@ -2,6 +2,10 @@ OK Tk-Start, alle Startparameter und vollständige Cornu-Kette
 OK Drei Diagramme plus 2. Zeitachse 
 OK Gleichmäßige Gewichte der tatsächlichen gezeichneten Kette 
 SCREEN IF06_Direkt_1366x768.png 1326 722
+OK Direkter Weg bei vollständiger Kette exakt synchron 
+OK Direkter Weg während Aufbau exakt synchron 
+SCREEN IF06_Direkt_Aufbau_1366x768.png 1326 722
+OK Bei 0 Zeigern kein aktueller Weg oder Marker 
 OK Zahleingabe a 
 OK Zahleingabe b 
 OK Zahleingabe yq 
@@ -20,10 +24,14 @@ OK Slider synchron lam
 OK Slider synchron N 
 OK Reflexion: Ziel auf Quellenseite, gleicher Winkel 
 SCREEN IF06_Reflexion_1366x768.png 1326 722
+OK Reflexion während Aufbau: exakter Weg, Phase und Zeiger 
+SCREEN IF06_Reflexion_Aufbau_1366x768.png 1326 722
 OK Brechung: n1/n2 sichtbar 
 OK Brechungsindizes Eingabe und Snell 
 OK n2 Slider 
 SCREEN IF06_Brechung_1366x768.png 1326 722
+OK Brechung während Aufbau: exakter Weg, Phase und Zeiger 
+SCREEN IF06_Brechung_Aufbau_1366x768.png 1326 722
 OK Fermat-Punkt gesperrt, klare Kennzeichnung 
 SCREEN IF06_Gesperrt_1366x768.png 1326 722
 OK Fenster um Fermat-Punkt zentriert 
@@ -33,13 +41,18 @@ OK Zeigeraufbau-Direkteingabe
 OK Vollständig 
 OK Echter Start und Pause beim progressiven Aufbau (0.16666666666666666, False, 67)
 OK Pause hält Aufbau 
+OK Pause: Weg und Zeiger bleiben synchron 
 OK Vollständiger Reset 
+OK Reset: letzter Weg exakt zum vollständigen Aufbau synchron 
+OK Parameterwechsel synchron zur neu berechneten Kette 
 OK Aliasing-Warnung bei grober Phasenabtastung 
 SCREEN IF06_Kompakt_1000x690.png 1000 690
 OK Alle Bedienelemente in 1000×690 sichtbar 
+OK Geometrie/Phase/Zeiger synchron in 1000×690 
 OK Achsenbeschriftungen in 1000×690 innerhalb der Figur 
 SCREEN IF06_Breit_1920x1080.png 1880 1020
 OK Alle Bedienelemente in 1880×1020 sichtbar 
+OK Geometrie/Phase/Zeiger synchron in 1880×1020 
 OK Achsenbeschriftungen in 1880×1020 innerhalb der Figur 
 OK Keine Tk-Callback-Ausnahmen []
-FINAL 38/38
+FINAL 48/48

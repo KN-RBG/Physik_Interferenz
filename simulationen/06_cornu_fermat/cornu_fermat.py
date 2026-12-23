@@ -327,13 +327,19 @@ class App:
         for yi in y[np.linspace(0,len(y)-1,min(17,len(y)),dtype=int)]:
             g.plot([-p.a,0,p.zx],[p.yq,yi,p.yz],color='#8b9daf',lw=.65,alpha=.72)
         g.plot([-p.a,0,p.zx],[p.yq,y0,p.yz],color=GREEN,lw=2.2,ls='-' if inside else '--',label='Fermat-Weg' if inside else 'Fermat-Weg (gesperrt)')
-        g.plot([-p.a,p.zx],[p.yq,p.yz],'o',color=NAVY,ms=5);g.annotate('Q',(-p.a,p.yq),xytext=(0,7),textcoords='offset points',ha='center',color=NAVY,fontsize=9);g.annotate('Z',(p.zx,p.yz),xytext=(0,7),textcoords='offset points',ha='center',color=NAVY,fontsize=9);g.plot(0,y0,'o',color=GREEN,ms=5)
+        # Exact same midpoint index as the last included summand of the Cornu chain.
+        # At zero contributions no path is selected; at full construction the last remains.
+        if count:
+            yi=float(y[count-1])
+            g.plot([-p.a,0,p.zx],[p.yq,yi,p.yz],color=PURPLE,lw=2.8,zorder=4,label='Aktueller Weg')
+            g.plot(0,yi,'D',color=PURPLE,ms=5,zorder=5,label='Aktuelle Stützstelle')
+        g.plot([-p.a,p.zx],[p.yq,p.yz],'o',color=NAVY,ms=5,zorder=6);g.annotate('Q',(-p.a,p.yq),xytext=(0,7),textcoords='offset points',ha='center',color=NAVY,fontsize=9);g.annotate('Z',(p.zx,p.yz),xytext=(0,7),textcoords='offset points',ha='center',color=NAVY,fontsize=9);g.plot(0,y0,'o',color=GREEN,ms=5)
         # Relative optical path and equivalent time delay (same ordinate).
         a=self.axP;a.clear();self.axTime.clear();self.axes(a,r'$y$ / cm',r'$\Delta\varphi/(2\pi)$');a.set_title('Laufzeit- und Phasendifferenz',fontsize=10,color=NAVY,loc='left')
         yy=np.linspace(min(p.left,y0),max(p.right,y0),801);rel=delta_length(p,yy,y0)/p.lam;a.plot(yy,rel,color=BLUE,lw=1.65,label='relativer optischer Weg')
         a.axvspan(p.left,p.right,color='#f8edd4',alpha=.7);a.axvline(y0,color=GREEN,ls='--',lw=1);a.plot([y0],[0],'o',color=GREEN,ms=4)
         a.set_xlim(yy[0]-.03*p.width,yy[-1]+.03*p.width);maxy=max(.05,float(rel.max())*1.08);a.set_ylim(0,maxy)
-        if count:a.plot(y[count-1],dl[count-1]/p.lam,'o',color=PURPLE,ms=4)
+        if count:a.plot(y[count-1],dl[count-1]/p.lam,'D',color=PURPLE,ms=5,zorder=5,label='Aktuelle Stützstelle')
         tmax=phase_delay_ps(maxy*p.lam);self.axTime.set_ylim(0,float(tmax));self.axTime.yaxis.set_label_position('right');self.axTime.yaxis.tick_right();self.axTime.set_ylabel(r'$\Delta t$ / ps',fontsize=9,labelpad=2);self.axTime.yaxis.set_major_locator(MaxNLocator(4));self.axTime.yaxis.set_major_formatter(FuncFormatter(lambda v,_:mathnum(v,2)));self.axTime.tick_params(labelsize=8);self.axTime.patch.set_visible(False);self.axTime.spines['right'].set_color(BORDER)
         c=self.axC;c.clear();self.axes(c,r'$\mathrm{Re}(Z)$',r'$\mathrm{Im}(Z)$');c.set_title('Cornu-artige Zeigerkette (normiert)',fontsize=10,color=NAVY,loc='left')
         # Full trajectory determines equal fixed spatial scale throughout construction.
@@ -349,13 +355,17 @@ class App:
         if count:
             fidx=int(np.argmin(abs(y-y0)))
             if inside and fidx<count:c.plot(cum[fidx+1].real,cum[fidx+1].imag,'o',color=GREEN,ms=5,label='Fermat-Nähe')
+            # The last individual contribution is also emphasized on the chain.
+            # Its length and direction are the actual complex difference, not a rescaled arrow.
+            prev=cum[count-1]
+            c.plot([prev.real,result.real],[prev.imag,result.imag],color=PURPLE,lw=3.0,zorder=7,label='Aktueller Zeiger')
             c.annotate('',xy=(result.real,result.imag),xytext=(0,0),arrowprops=dict(arrowstyle='->',color=RED,lw=1.8))
             c.plot(result.real,result.imag,'o',color=RED,ms=4,label='Resultierende')
         c.plot(0,0,'o',ms=3,color=NAVY)
         al,be,s1,s2=angles(p,y0);self.readout.set(r'$y_\mathrm{F}$ = '+mathnum(y0,3)+' cm  |  '+r'$\ell_\mathrm{F}$ = '+mathnum(float(optical_length(p,y0)),3)+' cm  |  '+r'$t_\mathrm{F}$ = '+mathnum(float(phase_delay_ps(optical_length(p,y0))),2)+' ps')
         modeword='Reflexion' if p.mode==1 else 'Brechung' if p.mode==2 else 'Geradliniger Weg'
         self.law.set(modeword+r':  $\alpha$ = '+mathnum(math.degrees(abs(al)),2)+'°  |  '+r'$\beta$ = '+mathnum(math.degrees(abs(be)),2)+'°  |  '+r'$n_1\sin\alpha$ = '+mathnum(abs(s1),3)+'  ;  '+r'$n_2\sin\beta$ = '+mathnum(abs(s2),3))
-        self.note.set(r'Zeiger: '+str(count)+' / '+str(p.N)+'  |  '+r'$|Z|$ = '+mathnum(abs(result),4)+'  |  '+r'$|Z|^2$ = '+mathnum(abs(result)**2,5)+' (normiert)\n'+('Grün: Fermat-Weg frei.' if inside else 'Fermat-Weg gesperrt (gestrichelt).')+'  |  Rot: Resultierende, violett: Zeigerkette.')
+        self.note.set(r'Zeiger: '+str(count)+'/'+str(p.N)+'  |  '+r'$y_i$ = '+(mathnum(float(y[count-1]),3)+' cm' if count else '—')+'  |  '+r'$|Z|$ = '+mathnum(abs(result),4)+'  |  '+r'$|Z|^2$ = '+mathnum(abs(result)**2,5)+' (normiert)\n'+('Grün: Fermat-Weg frei.' if inside else 'Fermat-Weg gesperrt (gestrichelt).')+'  |  Violett: aktueller Weg/Kette; rot: Summe.')
         gap=gap_bound(p)
         if gap>PI/2:self.status.set('Phasenabtastung zu grob: Stützstellenzahl erhöhen oder Fenster verkleinern. Ergebnis nur diskret.')
         else:self.status.set('Fermat: stationärer optischer Weg (hier Minimum). Keine absolute Intensität; gleich gewichtete Wege.')
