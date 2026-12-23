@@ -4,7 +4,7 @@ Stand 23.12.2026. Entwicklungsdateien im Main-Branch sind keine offizielle Verö
 
 | Nr. | Simulation | Entwicklungsstand | Python-Datei | HTML-Version | Testergebnisse | Freigaben / bekannte Probleme |
 |---|---|---|---|---|---|---|
-| 01 | Interferenz im Raum | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
+| 01 | Interferenz im Raum | Python wartet auf persönliche Freigabe | [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/01_interferenz_im_raum/interferenz_im_raum.py) | — | 7/7 Modellgruppen (300 unabhängige Intensitätsformel-Sollwerte, 40 Hyperbelparameterfälle), 57/57 Tk-GUI, 9 Screenshots; [Testbericht](simulationen/01_interferenz_im_raum/TESTBERICHT.md) | Ideale monochromatische Wellen; persönliche Python-Freigabe offen. |
 | 02 | Huygenssches Prinzip und Beugung | Python wartet auf persönliche Freigabe | [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/02_huygens_beugung/huygens_beugung.py) | — | 6/6 Modell, 4/4 unabhängige Referenzgruppen (192 adaptive Quadraturen, Grenzfälle), 22/22 Tk-GUI, 6 Screenshots; [Testbericht](simulationen/02_huygens_beugung/TESTBERICHT.md) | Skalares 2D-Vorwärtsmodell; SciPy erforderlich; persönlicher Python-Test und Freigabe offen. |
 | 03 | Interferenz am Einzel-, Doppel- und Mehrfachspalt | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
 | 04 | Gitterspektren und Auflösungsvermögen | Geplant | — | — | — | Python-Freigabe ausstehend |
