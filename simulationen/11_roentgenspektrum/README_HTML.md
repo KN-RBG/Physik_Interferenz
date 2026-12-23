@@ -1,0 +1,7 @@
+# IF11 – Röntgenspektrum (HTML-Testversion)
+
+Einzeldatei simulation.html lokal im Browser öffnen; keine externen Bibliotheken oder Netzverbindung nötig. Wellenlänge ist beim Start und Reset die Standardachse. Energie, Frequenz, Material, Grenzmarke, Linien, normiertes Kontinuum, Vergleich und alle ursprünglichen Bedienelemente sind wie in der freigegebenen Python-Datei verfügbar.
+
+Die Energieverteilung ist Kramers-artig und auf Fläche 1 normiert; kein absolutes Spektrum oder Photonenzahl. Die Achsenwechsel verwenden die exakten Jacobifaktoren. Die K-Linienpositionen sowie die Ionisationsschwellen stammen aus NIST SRD 128 für [Cu](https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?element=Cu&trans=All&units=eV) und [Mo](https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?element=Mo&trans=All&units=eV). Linienmarken zeigen nur die Lage, keine Intensitäten. Bragg-Reflexion analysiert die emittierten Linien; sie erzeugt sie nicht. Rein konzeptionelles Unterrichtsmodell, keine Gerätekonstruktion, Betriebsempfehlungen, Dosis- oder Strahlenschutzplanung.
+
+Keine physikalischen Abweichungen zur freigegebenen Python-Datei. HTML verwendet responsive SVG-Diagramme anstelle von Matplotlib und native Browserregler; Layout und Schriftabstände sind entsprechend angepasst. Die Rückverlinkung zum Portal ist im Offline-Betrieb nur ein Link; keine Netzwerkabhängigkeit für das Lehrmodell. Noch keine offizielle Veröffentlichung.

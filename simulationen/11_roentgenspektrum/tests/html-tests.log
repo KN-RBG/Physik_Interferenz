@@ -1,0 +1,33 @@
+OK Offline start: Wellenlängenachse and initial model
+OK Actual wavelength cut and two lines
+parity values 12423 max Python error 0.0 independent 4.440892098500626e-16
+OK 12423 exact SI/Python comparisons
+OK Threshold Kupfer (Cu)
+OK Threshold Molybdän (Mo)
+OK Decimal direct synchronized
+OK Slider/threshold
+OK Cu at same energy line exists
+OK Pin comparison
+OK Actual line positions Photonenenergie
+OK Actual line positions Wellenlänge
+OK Actual line positions Frequenz
+OK Toggle cont
+OK Toggle lines
+OK Toggle cut
+OK Remove comparison
+OK Invalid value rejected
+OK Reset wavelength + full default
+OK Layout 1024x768 DPR1
+OK Layout 1024x768 DPR1.25
+OK Layout 1024x768 DPR1.5
+OK Layout 1024x768 DPR2
+OK Layout 1366x768 DPR1
+OK Layout 1366x768 DPR1.25
+OK Layout 1366x768 DPR1.5
+OK Layout 1366x768 DPR2
+OK Layout 1920x1080 DPR1
+OK Layout 1920x1080 DPR1.25
+OK Layout 1920x1080 DPR1.5
+OK Layout 1920x1080 DPR2
+OK No JS errors or HTTP requests
+31 Prüfgruppen bestanden
