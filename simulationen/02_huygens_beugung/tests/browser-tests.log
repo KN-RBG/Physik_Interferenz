@@ -1,0 +1,37 @@
+OK Offline-Einstieg und Startwerte
+OK 8001 Hankel-Referenzwerte: absolute 2.0295e-12, relative 8.7858e-12
+OK Gauss-Knoten/Gewichte: 2.2204e-16, 1.7804e-13
+OK 192 unabhängige Einzelspalt-Integrale 6.1787e-08; Python-Parität 1.1386e-13
+OK 120 unabhängige Doppelspalt-Integrale 6.1787e-08; Python-Parität 2.1178e-13
+OK Fernfeldminimum des engen Doppelspalts
+OK Tatsächlich gerastertes Feld und kompletter Schnitt
+OK Start und zeitliche Entwicklung
+OK Pause
+OK Zeitregler und Tempo ohne Phasenverlust
+OK Messschnitt per Eingabe
+OK Messschnitt per echtem Mausklick
+OK Elementarwellen und Resultierende unabhängig
+OK Wellenfronten separat aus
+OK Enger Spalt
+OK Breiter Spalt
+OK Wellenlänge direkt
+OK Regler synchron und Berechnung beendet
+OK Ungültige Eingabe
+OK Einzelspalt: Abstand deaktiviert
+OK Doppelspalt wählbar
+OK Abstand direkt synchron
+OK Abstand per Regler
+OK Überlappung verhindert
+OK Doppelspalt-Preset, kohärente Feldsumme
+OK Berührungsgrenze
+OK Blende maximal passend
+OK Endstopp
+OK Neustart am Ende
+OK Anfang
+OK Layout 1024×768 ohne Scrollbedarf
+OK Layout 1920×1080 ohne Scrollbedarf
+OK Vollständiger Reset
+OK DPR 2
+OK Keine JS-Fehler []
+OK Offline: keine externen Ressourcenabrufe
+FINAL 36/36 bestanden
