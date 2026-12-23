@@ -1,0 +1,426 @@
+{
+  "checks": [
+    [
+      "1024 direct file open",
+      true
+    ],
+    [
+      "3888 exact Python Airy/coherence cases",
+      true
+    ],
+    [
+      "1296 independent characteristic matrices and R+T",
+      true
+    ],
+    [
+      "36 exact spectral color cases",
+      true
+    ],
+    [
+      "quarter-wave AR",
+      true
+    ],
+    [
+      "zero thickness all coherence modes",
+      true
+    ],
+    [
+      "TIR guard",
+      true
+    ],
+    [
+      "coherence far limit",
+      true
+    ],
+    [
+      "1024x768_DPR1 Layout",
+      true
+    ],
+    [
+      "wavelength display",
+      true
+    ],
+    [
+      "d input 1024x768_DPR1",
+      true
+    ],
+    [
+      "n0 input 1024x768_DPR1",
+      true
+    ],
+    [
+      "n1 input 1024x768_DPR1",
+      true
+    ],
+    [
+      "n2 input 1024x768_DPR1",
+      true
+    ],
+    [
+      "lam input 1024x768_DPR1",
+      true
+    ],
+    [
+      "theta input 1024x768_DPR1",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "wedge",
+      true
+    ],
+    [
+      "span",
+      true
+    ],
+    [
+      "mono",
+      true
+    ],
+    [
+      "finite",
+      true
+    ],
+    [
+      "Lc",
+      true
+    ],
+    [
+      "rings",
+      true
+    ],
+    [
+      "1024x768_DPR1 rings Layout",
+      true
+    ],
+    [
+      "angle rings",
+      true
+    ],
+    [
+      "extreme angle",
+      true
+    ],
+    [
+      "incoherent",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "zero direct interface",
+      true
+    ],
+    [
+      "1366 direct file open",
+      true
+    ],
+    [
+      "1366x768_DPR1 Layout",
+      true
+    ],
+    [
+      "wavelength display",
+      true
+    ],
+    [
+      "d input 1366x768_DPR1",
+      true
+    ],
+    [
+      "n0 input 1366x768_DPR1",
+      true
+    ],
+    [
+      "n1 input 1366x768_DPR1",
+      true
+    ],
+    [
+      "n2 input 1366x768_DPR1",
+      true
+    ],
+    [
+      "lam input 1366x768_DPR1",
+      true
+    ],
+    [
+      "theta input 1366x768_DPR1",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "wedge",
+      true
+    ],
+    [
+      "span",
+      true
+    ],
+    [
+      "mono",
+      true
+    ],
+    [
+      "finite",
+      true
+    ],
+    [
+      "Lc",
+      true
+    ],
+    [
+      "rings",
+      true
+    ],
+    [
+      "1366x768_DPR1 rings Layout",
+      true
+    ],
+    [
+      "angle rings",
+      true
+    ],
+    [
+      "extreme angle",
+      true
+    ],
+    [
+      "incoherent",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "zero direct interface",
+      true
+    ],
+    [
+      "1920 direct file open",
+      true
+    ],
+    [
+      "1920x1080_DPR1 Layout",
+      true
+    ],
+    [
+      "wavelength display",
+      true
+    ],
+    [
+      "d input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "n0 input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "n1 input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "n2 input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "lam input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "theta input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "wedge",
+      true
+    ],
+    [
+      "span",
+      true
+    ],
+    [
+      "mono",
+      true
+    ],
+    [
+      "finite",
+      true
+    ],
+    [
+      "Lc",
+      true
+    ],
+    [
+      "rings",
+      true
+    ],
+    [
+      "1920x1080_DPR1 rings Layout",
+      true
+    ],
+    [
+      "angle rings",
+      true
+    ],
+    [
+      "extreme angle",
+      true
+    ],
+    [
+      "incoherent",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "zero direct interface",
+      true
+    ],
+    [
+      "1366 direct file open",
+      true
+    ],
+    [
+      "1366x768_DPR2 Layout",
+      true
+    ],
+    [
+      "wavelength display",
+      true
+    ],
+    [
+      "d input 1366x768_DPR2",
+      true
+    ],
+    [
+      "n0 input 1366x768_DPR2",
+      true
+    ],
+    [
+      "n1 input 1366x768_DPR2",
+      true
+    ],
+    [
+      "n2 input 1366x768_DPR2",
+      true
+    ],
+    [
+      "lam input 1366x768_DPR2",
+      true
+    ],
+    [
+      "theta input 1366x768_DPR2",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "wedge",
+      true
+    ],
+    [
+      "span",
+      true
+    ],
+    [
+      "mono",
+      true
+    ],
+    [
+      "finite",
+      true
+    ],
+    [
+      "Lc",
+      true
+    ],
+    [
+      "rings",
+      true
+    ],
+    [
+      "1366x768_DPR2 rings Layout",
+      true
+    ],
+    [
+      "angle rings",
+      true
+    ],
+    [
+      "extreme angle",
+      true
+    ],
+    [
+      "incoherent",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "zero direct interface",
+      true
+    ],
+    [
+      "no JS error",
+      true
+    ],
+    [
+      "offline no external requests",
+      true
+    ]
+  ],
+  "errors": [],
+  "external": []
+}

@@ -1,0 +1,106 @@
+PASS 1024 direct file open
+PASS 3888 exact Python Airy/coherence cases
+PASS 1296 independent characteristic matrices and R+T
+PASS 36 exact spectral color cases
+PASS quarter-wave AR
+PASS zero thickness all coherence modes
+PASS TIR guard
+PASS coherence far limit
+PASS 1024x768_DPR1 Layout
+PASS wavelength display
+PASS d input 1024x768_DPR1
+PASS n0 input 1024x768_DPR1
+PASS n1 input 1024x768_DPR1
+PASS n2 input 1024x768_DPR1
+PASS lam input 1024x768_DPR1
+PASS theta input 1024x768_DPR1
+PASS invalid
+PASS clamp
+PASS slider
+PASS wedge
+PASS span
+PASS mono
+PASS finite
+PASS Lc
+PASS rings
+PASS 1024x768_DPR1 rings Layout
+PASS angle rings
+PASS extreme angle
+PASS incoherent
+PASS full reset
+PASS zero direct interface
+PASS 1366 direct file open
+PASS 1366x768_DPR1 Layout
+PASS wavelength display
+PASS d input 1366x768_DPR1
+PASS n0 input 1366x768_DPR1
+PASS n1 input 1366x768_DPR1
+PASS n2 input 1366x768_DPR1
+PASS lam input 1366x768_DPR1
+PASS theta input 1366x768_DPR1
+PASS invalid
+PASS clamp
+PASS slider
+PASS wedge
+PASS span
+PASS mono
+PASS finite
+PASS Lc
+PASS rings
+PASS 1366x768_DPR1 rings Layout
+PASS angle rings
+PASS extreme angle
+PASS incoherent
+PASS full reset
+PASS zero direct interface
+PASS 1920 direct file open
+PASS 1920x1080_DPR1 Layout
+PASS wavelength display
+PASS d input 1920x1080_DPR1
+PASS n0 input 1920x1080_DPR1
+PASS n1 input 1920x1080_DPR1
+PASS n2 input 1920x1080_DPR1
+PASS lam input 1920x1080_DPR1
+PASS theta input 1920x1080_DPR1
+PASS invalid
+PASS clamp
+PASS slider
+PASS wedge
+PASS span
+PASS mono
+PASS finite
+PASS Lc
+PASS rings
+PASS 1920x1080_DPR1 rings Layout
+PASS angle rings
+PASS extreme angle
+PASS incoherent
+PASS full reset
+PASS zero direct interface
+PASS 1366 direct file open
+PASS 1366x768_DPR2 Layout
+PASS wavelength display
+PASS d input 1366x768_DPR2
+PASS n0 input 1366x768_DPR2
+PASS n1 input 1366x768_DPR2
+PASS n2 input 1366x768_DPR2
+PASS lam input 1366x768_DPR2
+PASS theta input 1366x768_DPR2
+PASS invalid
+PASS clamp
+PASS slider
+PASS wedge
+PASS span
+PASS mono
+PASS finite
+PASS Lc
+PASS rings
+PASS 1366x768_DPR2 rings Layout
+PASS angle rings
+PASS extreme angle
+PASS incoherent
+PASS full reset
+PASS zero direct interface
+PASS no JS error
+PASS offline no external requests
+105/105 PASS
