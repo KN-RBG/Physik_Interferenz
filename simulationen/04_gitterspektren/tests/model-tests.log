@@ -1,0 +1,12 @@
+test_integer (__main__.ModelTests.test_integer) ... ok
+test_position (__main__.ModelTests.test_position) ... ok
+test_primitive (__main__.ModelTests.test_primitive) ... ok
+test_rayleigh (__main__.ModelTests.test_rayleigh) ... ok
+test_resolution (__main__.ModelTests.test_resolution) ... ok
+test_symmetry (__main__.ModelTests.test_symmetry) ... ok
+test_zero (__main__.ModelTests.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.100s
+
+OK

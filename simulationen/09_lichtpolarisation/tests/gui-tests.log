@@ -1,0 +1,46 @@
+PASS 1 Folie
+PASS Winkel direkte Eingabe
+PASS 2 Folien
+PASS gekreuzt
+PASS parallel
+PASS dritte Folie
+PASS Mausdrehung p
+PASS Mausdrehung m
+PASS Mausdrehung a
+PASS ungültige Eingabe
+PASS Slider
+PASS Start/Pause
+PASS Pause stabil
+PASS Anfang
+PASS Tempo
+PASS Zuckermodus
+PASS Zucker Eingabe l
+PASS Zucker Eingabe c
+PASS Zucker Eingabe p
+PASS Zucker Eingabe a
+PASS Mausdrehung p
+PASS Mausdrehung a
+PASS Dunkelstellung
+PASS Keine Lösung
+PASS vollständiges Reset
+PASS Diagrammbereich sichtbar IF09_folien_1000x690
+PASS keine Tk-Fehler IF09_folien_1000x690
+PASS Diagrammbereich sichtbar IF09_zucker_1000x690
+PASS keine Tk-Fehler IF09_zucker_1000x690
+PASS Diagrammbereich sichtbar IF09_folien_1326x722
+PASS keine Tk-Fehler IF09_folien_1326x722
+PASS Diagrammbereich sichtbar IF09_zucker_1326x722
+PASS keine Tk-Fehler IF09_zucker_1326x722
+PASS Diagrammbereich sichtbar IF09_folien_1600x900
+PASS keine Tk-Fehler IF09_folien_1600x900
+PASS Diagrammbereich sichtbar IF09_zucker_1600x900
+PASS keine Tk-Fehler IF09_zucker_1600x900
+PASS Diagrammbereich sichtbar IF09_eine_Folie_1326x722
+PASS keine Tk-Fehler IF09_eine_Folie_1326x722
+PASS Diagrammbereich sichtbar IF09_gekreuzt_1326x722
+PASS keine Tk-Fehler IF09_gekreuzt_1326x722
+PASS Diagrammbereich sichtbar IF09_zucker_dunkel_1326x722
+PASS keine Tk-Fehler IF09_zucker_dunkel_1326x722
+PASS Konzentration aus Dunkelstellung
+PASS keine Callback-Ausnahmen
+45 passed
