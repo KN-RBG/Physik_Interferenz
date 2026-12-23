@@ -1,0 +1,39 @@
+OK Offline-Einstieg und Startwerte
+OK 1152 Zeigersummen: abs 3.5694e-13, Python-Parität 1.3878e-17
+OK 135 Fourier-Binmittel: abs 6.717e-05, Python-Parität 4.4409e-13
+OK 1224 exakte Winkel-/Schirmfälle inkl. streifender Ordnung
+OK 16 Spektren aller acht Quellen einschließlich N=2000; Python-Parität 1.9651e-13
+OK 18 unabhängige Zoom-Binmittelwerte: max 5.9719e-08
+OK 12 adaptive Zweipeak-/Rayleigh-Fälle
+OK Tatsächliche Bildwerte im Startzustand
+OK Reziproke Gitterdichte
+OK Reziproke Gitterkonstante
+OK Regler synchron und Berechnung beendet
+OK Auswahl h
+OK Auswahl he
+OK Auswahl ne
+OK Auswahl na
+OK Auswahl hg
+OK Auswahl ar
+OK Hg-Dublett
+OK Rayleigh-Preset
+OK Hohes N, enge Linie
+OK Unzulässige Ordnung
+OK Rayleigh-Grenze außerhalb Eingabebereich
+OK Displayhelligkeit
+OK Ungültige Eingabe
+OK Na-Dublett
+OK Schirmklick zoomt; Gesamtbild unverändert
+OK Echtes Mausrad im Profil, synchroner Zoom
+OK Zoom neu integriert mit fester Intensitätsreferenz
+OK N erhöht bei unverändertem Zoom
+OK Beide Na-Linien im tatsächlichen Zoomausschnitt
+OK Zoom minus
+OK Gesamtbild wiederhergestellt
+OK Vollständiger Reset
+OK Layout 1024×768 ohne Scrollbedarf
+OK Layout 1920×1080 ohne Scrollbedarf
+OK DPR 2
+OK Keine JS-Fehler []
+OK Offline: keine externen Ressourcenabrufe
+FINAL 38/38 bestanden

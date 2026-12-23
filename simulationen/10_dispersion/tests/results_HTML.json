@@ -1,0 +1,262 @@
+[
+  {
+    "name": "Freigegebener Python-SHA",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Offline-Start, vier Diagramme",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Prisma blau, Gitter rot stärker",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe nref",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe B",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe A",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe inc",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe g",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Wert abgelehnt m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Wert abgelehnt lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Wert abgelehnt B",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider nref",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider B",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider A",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider inc",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider g",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ausgewählte Medienwerte exakt",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Dispersion aus und B gesperrt: Prismaweiß, Gitterfarben",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Dispersion wieder an und B erhalten",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Gitterordnung null: weiß und Winkel null",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Keine vorhandene Ordnung, kein erfundener Strahl",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Totalreflexion: tatsächlicher reflektierter Weg, kein Austritt",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Vollständiger Reset",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Minimum-Preset 550 nm",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Echter Maus-Klick auf Winkelplot",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Python-Parität 1546/1546",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Unabhängige Vektor-Snell-/Gitterfälle 1546/1546",
+    "passed": true,
+    "detail": "396 TIR, 1302 gültig/244 ungültig, max Richtung 2.68125e-15"
+  },
+  {
+    "name": "Grenz-/Minimumfälle 15/15",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 1024x768 DPR1",
+    "passed": true,
+    "detail": "{'w': 1024, 'h': 768, 'sw': 1024, 'sh': 768, 'ss': [[319.265625, 256.890625, 319.265625, 256.890625], [319.265625, 256.890625, 319.265625, 256.890625], [319.265625, 256.90625, 319.265625, 256.90625], [319.265625, 256.90625, 319.265625, 256.90625]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1024x768",
+    "passed": true,
+    "detail": "768"
+  },
+  {
+    "name": "Farbwahl und beide gültige Strahlen DPR 1",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 1366x768 DPR1.25",
+    "passed": true,
+    "detail": "{'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 256.890625, 462.84375, 256.890625], [462.859375, 256.890625, 462.859375, 256.890625], [462.84375, 256.90625, 462.84375, 256.90625], [462.859375, 256.90625, 462.859375, 256.90625]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1366x768",
+    "passed": true,
+    "detail": "768"
+  },
+  {
+    "name": "Farbwahl und beide gültige Strahlen DPR 1.25",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 1366x768 DPR1.5",
+    "passed": true,
+    "detail": "{'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 256.890625, 462.84375, 256.890625], [462.859375, 256.890625, 462.859375, 256.890625], [462.84375, 256.90625, 462.84375, 256.90625], [462.859375, 256.90625, 462.859375, 256.90625]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1366x768",
+    "passed": true,
+    "detail": "768"
+  },
+  {
+    "name": "Farbwahl und beide gültige Strahlen DPR 1.5",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 1366x768 DPR2",
+    "passed": true,
+    "detail": "{'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 256.890625, 462.84375, 256.890625], [462.859375, 256.890625, 462.859375, 256.890625], [462.84375, 256.90625, 462.84375, 256.90625], [462.859375, 256.90625, 462.859375, 256.90625]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1366x768",
+    "passed": true,
+    "detail": "768"
+  },
+  {
+    "name": "Farbwahl und beide gültige Strahlen DPR 2",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 1920x1080 DPR1",
+    "passed": true,
+    "detail": "{'w': 1920, 'h': 1080, 'sw': 1920, 'sh': 1080, 'ss': [[615.71875, 397.296875, 615.71875, 397.296875], [615.734375, 397.296875, 615.734375, 397.296875], [615.71875, 397.296875, 615.71875, 397.296875], [615.734375, 397.296875, 615.734375, 397.296875]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1920x1080",
+    "passed": true,
+    "detail": "1080"
+  },
+  {
+    "name": "Farbwahl und beide gültige Strahlen DPR 1",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 390x844 DPR2",
+    "passed": true,
+    "detail": "{'w': 390, 'h': 844, 'sw': 390, 'sh': 1827, 'ss': [[347, 200.6875, 347, 200.6875], [347, 200.6875, 347, 200.6875], [347, 200.6875, 347, 200.6875], [347, 200.6875, 347, 200.6875]]}"
+  },
+  {
+    "name": "Farbwahl und beide gültige Strahlen DPR 2",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Live-Resize ohne Zustandsverlust",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Keine JS-Fehler",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "Keine externen Ressourcen offline",
+    "passed": true,
+    "detail": "['file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html']"
+  }
+]

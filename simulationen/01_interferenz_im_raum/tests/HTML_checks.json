@@ -1,0 +1,402 @@
+{
+  "checks": [
+    [
+      "1024 direct file open",
+      true
+    ],
+    [
+      "1152 exact Python phasor cases",
+      true
+    ],
+    [
+      "independent intensity formula",
+      true
+    ],
+    [
+      "144 path alignment conditions",
+      true
+    ],
+    [
+      "hyperbola coordinates and degenerate rays",
+      true
+    ],
+    [
+      "blue negative white zero red positive",
+      true
+    ],
+    [
+      "1024x768_DPR1 Layout",
+      true
+    ],
+    [
+      "no AB intensity profile",
+      true
+    ],
+    [
+      "d input 1024x768_DPR1",
+      true
+    ],
+    [
+      "lam input 1024x768_DPR1",
+      true
+    ],
+    [
+      "phase input 1024x768_DPR1",
+      true
+    ],
+    [
+      "px input 1024x768_DPR1",
+      true
+    ],
+    [
+      "py input 1024x768_DPR1",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "actual drag",
+      true
+    ],
+    [
+      "AB lock",
+      true
+    ],
+    [
+      "sound mode",
+      true
+    ],
+    [
+      "single sender",
+      true
+    ],
+    [
+      "amplitude and lines",
+      true
+    ],
+    [
+      "1024x768_DPR1 sound Layout",
+      true
+    ],
+    [
+      "seek",
+      true
+    ],
+    [
+      "play",
+      true
+    ],
+    [
+      "pause",
+      true
+    ],
+    [
+      "rewind",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "coincident case",
+      true
+    ],
+    [
+      "1366 direct file open",
+      true
+    ],
+    [
+      "1366x768_DPR1 Layout",
+      true
+    ],
+    [
+      "no AB intensity profile",
+      true
+    ],
+    [
+      "d input 1366x768_DPR1",
+      true
+    ],
+    [
+      "lam input 1366x768_DPR1",
+      true
+    ],
+    [
+      "phase input 1366x768_DPR1",
+      true
+    ],
+    [
+      "px input 1366x768_DPR1",
+      true
+    ],
+    [
+      "py input 1366x768_DPR1",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "actual drag",
+      true
+    ],
+    [
+      "AB lock",
+      true
+    ],
+    [
+      "sound mode",
+      true
+    ],
+    [
+      "single sender",
+      true
+    ],
+    [
+      "amplitude and lines",
+      true
+    ],
+    [
+      "1366x768_DPR1 sound Layout",
+      true
+    ],
+    [
+      "seek",
+      true
+    ],
+    [
+      "play",
+      true
+    ],
+    [
+      "pause",
+      true
+    ],
+    [
+      "rewind",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "coincident case",
+      true
+    ],
+    [
+      "1920 direct file open",
+      true
+    ],
+    [
+      "1920x1080_DPR1 Layout",
+      true
+    ],
+    [
+      "no AB intensity profile",
+      true
+    ],
+    [
+      "d input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "lam input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "phase input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "px input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "py input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "actual drag",
+      true
+    ],
+    [
+      "AB lock",
+      true
+    ],
+    [
+      "sound mode",
+      true
+    ],
+    [
+      "single sender",
+      true
+    ],
+    [
+      "amplitude and lines",
+      true
+    ],
+    [
+      "1920x1080_DPR1 sound Layout",
+      true
+    ],
+    [
+      "seek",
+      true
+    ],
+    [
+      "play",
+      true
+    ],
+    [
+      "pause",
+      true
+    ],
+    [
+      "rewind",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "coincident case",
+      true
+    ],
+    [
+      "1366 direct file open",
+      true
+    ],
+    [
+      "1366x768_DPR2 Layout",
+      true
+    ],
+    [
+      "no AB intensity profile",
+      true
+    ],
+    [
+      "d input 1366x768_DPR2",
+      true
+    ],
+    [
+      "lam input 1366x768_DPR2",
+      true
+    ],
+    [
+      "phase input 1366x768_DPR2",
+      true
+    ],
+    [
+      "px input 1366x768_DPR2",
+      true
+    ],
+    [
+      "py input 1366x768_DPR2",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "actual drag",
+      true
+    ],
+    [
+      "AB lock",
+      true
+    ],
+    [
+      "sound mode",
+      true
+    ],
+    [
+      "single sender",
+      true
+    ],
+    [
+      "amplitude and lines",
+      true
+    ],
+    [
+      "1366x768_DPR2 sound Layout",
+      true
+    ],
+    [
+      "seek",
+      true
+    ],
+    [
+      "play",
+      true
+    ],
+    [
+      "pause",
+      true
+    ],
+    [
+      "rewind",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "coincident case",
+      true
+    ],
+    [
+      "no JS error",
+      true
+    ],
+    [
+      "offline no external requests",
+      true
+    ]
+  ],
+  "errors": [],
+  "external": []
+}

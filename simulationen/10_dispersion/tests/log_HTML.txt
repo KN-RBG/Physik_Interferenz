@@ -1,0 +1,53 @@
+OK Freigegebener Python-SHA 
+OK Offline-Start, vier Diagramme 
+OK Prisma blau, Gitter rot stärker 
+OK Zahleingabe lam 
+OK Zahleingabe nref 
+OK Zahleingabe B 
+OK Zahleingabe A 
+OK Zahleingabe inc 
+OK Zahleingabe g 
+OK Zahleingabe m 
+OK Ungültiger Wert abgelehnt m 
+OK Ungültiger Wert abgelehnt lam 
+OK Ungültiger Wert abgelehnt B 
+OK Slider lam 
+OK Slider nref 
+OK Slider B 
+OK Slider A 
+OK Slider inc 
+OK Slider g 
+OK Slider m 
+OK Ausgewählte Medienwerte exakt 
+OK Dispersion aus und B gesperrt: Prismaweiß, Gitterfarben 
+OK Dispersion wieder an und B erhalten 
+OK Gitterordnung null: weiß und Winkel null 
+OK Keine vorhandene Ordnung, kein erfundener Strahl 
+OK Totalreflexion: tatsächlicher reflektierter Weg, kein Austritt 
+OK Vollständiger Reset 
+OK Minimum-Preset 550 nm 
+OK Echter Maus-Klick auf Winkelplot 
+OK Python-Parität 1546/1546 
+OK Unabhängige Vektor-Snell-/Gitterfälle 1546/1546 396 TIR, 1302 gültig/244 ungültig, max Richtung 2.68125e-15
+OK Grenz-/Minimumfälle 15/15 
+OK Layout 1024x768 DPR1 {'w': 1024, 'h': 768, 'sw': 1024, 'sh': 768, 'ss': [[319.265625, 256.890625, 319.265625, 256.890625], [319.265625, 256.890625, 319.265625, 256.890625], [319.265625, 256.90625, 319.265625, 256.90625], [319.265625, 256.90625, 319.265625, 256.90625]]}
+OK PC vollständige Höhe 1024x768 768
+OK Farbwahl und beide gültige Strahlen DPR 1 
+OK Layout 1366x768 DPR1.25 {'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 256.890625, 462.84375, 256.890625], [462.859375, 256.890625, 462.859375, 256.890625], [462.84375, 256.90625, 462.84375, 256.90625], [462.859375, 256.90625, 462.859375, 256.90625]]}
+OK PC vollständige Höhe 1366x768 768
+OK Farbwahl und beide gültige Strahlen DPR 1.25 
+OK Layout 1366x768 DPR1.5 {'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 256.890625, 462.84375, 256.890625], [462.859375, 256.890625, 462.859375, 256.890625], [462.84375, 256.90625, 462.84375, 256.90625], [462.859375, 256.90625, 462.859375, 256.90625]]}
+OK PC vollständige Höhe 1366x768 768
+OK Farbwahl und beide gültige Strahlen DPR 1.5 
+OK Layout 1366x768 DPR2 {'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 256.890625, 462.84375, 256.890625], [462.859375, 256.890625, 462.859375, 256.890625], [462.84375, 256.90625, 462.84375, 256.90625], [462.859375, 256.90625, 462.859375, 256.90625]]}
+OK PC vollständige Höhe 1366x768 768
+OK Farbwahl und beide gültige Strahlen DPR 2 
+OK Layout 1920x1080 DPR1 {'w': 1920, 'h': 1080, 'sw': 1920, 'sh': 1080, 'ss': [[615.71875, 397.296875, 615.71875, 397.296875], [615.734375, 397.296875, 615.734375, 397.296875], [615.71875, 397.296875, 615.71875, 397.296875], [615.734375, 397.296875, 615.734375, 397.296875]]}
+OK PC vollständige Höhe 1920x1080 1080
+OK Farbwahl und beide gültige Strahlen DPR 1 
+OK Layout 390x844 DPR2 {'w': 390, 'h': 844, 'sw': 390, 'sh': 1827, 'ss': [[347, 200.6875, 347, 200.6875], [347, 200.6875, 347, 200.6875], [347, 200.6875, 347, 200.6875], [347, 200.6875, 347, 200.6875]]}
+OK Farbwahl und beide gültige Strahlen DPR 2 
+OK Live-Resize ohne Zustandsverlust 
+OK Keine JS-Fehler []
+OK Keine externen Ressourcen offline ['file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html10/simulation.html']
+FINAL 52 / 52

@@ -1,0 +1,100 @@
+PASS 1024 direct file open
+PASS 1152 exact Python phasor cases
+PASS independent intensity formula
+PASS 144 path alignment conditions
+PASS hyperbola coordinates and degenerate rays
+PASS blue negative white zero red positive
+PASS 1024x768_DPR1 Layout
+PASS no AB intensity profile
+PASS d input 1024x768_DPR1
+PASS lam input 1024x768_DPR1
+PASS phase input 1024x768_DPR1
+PASS px input 1024x768_DPR1
+PASS py input 1024x768_DPR1
+PASS invalid
+PASS clamp
+PASS slider
+PASS actual drag
+PASS AB lock
+PASS sound mode
+PASS single sender
+PASS amplitude and lines
+PASS 1024x768_DPR1 sound Layout
+PASS seek
+PASS play
+PASS pause
+PASS rewind
+PASS full reset
+PASS coincident case
+PASS 1366 direct file open
+PASS 1366x768_DPR1 Layout
+PASS no AB intensity profile
+PASS d input 1366x768_DPR1
+PASS lam input 1366x768_DPR1
+PASS phase input 1366x768_DPR1
+PASS px input 1366x768_DPR1
+PASS py input 1366x768_DPR1
+PASS invalid
+PASS clamp
+PASS slider
+PASS actual drag
+PASS AB lock
+PASS sound mode
+PASS single sender
+PASS amplitude and lines
+PASS 1366x768_DPR1 sound Layout
+PASS seek
+PASS play
+PASS pause
+PASS rewind
+PASS full reset
+PASS coincident case
+PASS 1920 direct file open
+PASS 1920x1080_DPR1 Layout
+PASS no AB intensity profile
+PASS d input 1920x1080_DPR1
+PASS lam input 1920x1080_DPR1
+PASS phase input 1920x1080_DPR1
+PASS px input 1920x1080_DPR1
+PASS py input 1920x1080_DPR1
+PASS invalid
+PASS clamp
+PASS slider
+PASS actual drag
+PASS AB lock
+PASS sound mode
+PASS single sender
+PASS amplitude and lines
+PASS 1920x1080_DPR1 sound Layout
+PASS seek
+PASS play
+PASS pause
+PASS rewind
+PASS full reset
+PASS coincident case
+PASS 1366 direct file open
+PASS 1366x768_DPR2 Layout
+PASS no AB intensity profile
+PASS d input 1366x768_DPR2
+PASS lam input 1366x768_DPR2
+PASS phase input 1366x768_DPR2
+PASS px input 1366x768_DPR2
+PASS py input 1366x768_DPR2
+PASS invalid
+PASS clamp
+PASS slider
+PASS actual drag
+PASS AB lock
+PASS sound mode
+PASS single sender
+PASS amplitude and lines
+PASS 1366x768_DPR2 sound Layout
+PASS seek
+PASS play
+PASS pause
+PASS rewind
+PASS full reset
+PASS coincident case
+PASS no JS error
+PASS offline no external requests
+99/99 PASS

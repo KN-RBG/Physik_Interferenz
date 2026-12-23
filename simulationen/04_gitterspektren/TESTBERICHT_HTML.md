@@ -1,0 +1,15 @@
+# IF04 – HTML-Testbericht
+
+**Verbindliche Python-Grundlage:** SHA-256 `e402c0c10c8e838bff54ee58814a7db6462e9dd702eee2a8b99f6099a1986e68`, unverändert. **Geprüfte HTML-Datei:** SHA-256 `09294e96cd6733cf1e50e6df040eef0f56a9a4415b286d13628c4adeb144fe3a`.
+
+**Tatsächlich durchgeführte Modellprüfungen:** 1152 unabhängige direkte Zeigersummen: maximale absolute Abweichung 3,5694 · 10⁻¹³, direkte Python-Parität 1,3878 · 10⁻¹⁷. 135 analytische Fourier-Binmittelwerte: maximal 6,717 · 10⁻⁵, Python-Parität 4,4409 · 10⁻¹³. 1224 exakte Winkel-/Schirmfälle einschließlich nicht möglicher Ordnungen. 16 vollständige Spektren aller acht Quellen einschließlich N=2000: Python-Parität maximal 1,9651 · 10⁻¹³; NIST-Wellenlängen und Gewichtungen identisch zur Python-Grundlage. 18 analytisch geprüfte Zoom-Binmittel: maximal 5,9719 · 10⁻⁸. 12 adaptive Zweipeak-/Rayleigh-Fälle, tatsächliche Startbildwerte und Zoomwerte direkt mit Python verglichen.
+
+**Tatsächliche Browserprüfung:** 38/38 Prüfgruppen in Chromium/Playwright unter Linux, direkter lokaler Dateiaufruf mit deaktiviertem Netz. Reziproke Eingaben, Regler, alle sechs Gasquellen sowie Weißlicht und Zweilinienmodus, Hg-/Na-Presets, Rayleigh-Preset und dessen ungültiger Grenzfall, hohe Spaltzahl, enger Linienabstand, nicht mögliche Ordnung, Helligkeit, ungültige Zahl, Schirmklick/Mausrad, synchrone Achsen, erneute Bin-Integration im Zoom, fester Bezugswert, Auflösungsvergleich bei 300 und 2000 Spalten im identischen Ausschnitt, Zoom minus, Gesamtbild und vollständiger Reset. Drei Auflösungen 1024 × 768, 1366 × 768, 1920 × 1080 sowie DPR 2, 13 tatsächliche Browser-Screenshots; repräsentative Ansichten aller drei Größen visuell kontrolliert. Zoomnachweis nach Sichtprüfung so präzisiert, dass beide Na-Linien gleichzeitig im Ausschnitt liegen; Sinusfunktion in Achsenbeschriftung aufrecht gesetzt; vollständiger Retest 38/38. Keine JS-Laufzeitfehler und keine externen Ressourcenabrufe.
+
+**Modell/Parität und Abweichungen:** Identische exakte Gittergleichung, stabile normierte Beugungsprofile und integrierte Pixelbins, 2401 Wellenlängen für das Weißlicht, identische NIST-Lichtquellen-Daten, Rayleigh-Schwelle und adaptive Zweipeak-Abtastung. Canvas statt Matplotlib; Browser-Klick-/Mausradsteuerung anstelle Matplotlib-Ereignissen. Die Zoom-Intensität bleibt auf I₀ bezogen, wie in der korrigierten Python-Version, Farben werden global anhand der Gesamtansicht skaliert und können in Nahansicht sättigen. Keine physikalischen Abweichungen festgestellt.
+
+**Grenzen/ausstehend:** Idealisiertes Gitter ohne Einzelspalt- oder Blaze-Hülle/reale Linienbreite, illustrative uniforme Weißlichtspektraldichte; ausgewählte neutrale Linien und nicht kalibrierte Farbdarstellung. Endliche Pixel-/Spektralauflösung in Übersicht, quantitative Auflösung im Detail. Persönlicher Windows-Unterrichts-PC-Test und andere Browser-Engines stehen aus. Keine offizielle Veröffentlichung.
+
+**Reproduzierbarkeit:** `tests/test_browser.py` mit Playwright, Python-Referenz und NumPy; Chromium optional über `CHROMIUM_PATH`; vollständiger Lauf in `tests/browser-tests.log`.
+
+**Empfohlener nächster Schritt:** Persönliche HTML-Prüfung.
