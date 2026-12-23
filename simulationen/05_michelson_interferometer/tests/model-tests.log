@@ -1,0 +1,14 @@
+test_bounds (__main__.ModelTests.test_bounds) ... ok
+test_cancellation (__main__.ModelTests.test_cancellation) ... ok
+test_even_intensity (__main__.ModelTests.test_even_intensity) ... ok
+test_fringe_period (__main__.ModelTests.test_fringe_period) ... ok
+test_marker (__main__.ModelTests.test_marker) ... ok
+test_on_axis (__main__.ModelTests.test_on_axis) ... ok
+test_path_monotonic (__main__.ModelTests.test_path_monotonic) ... ok
+test_phase (__main__.ModelTests.test_phase) ... ok
+test_ring_uniform (__main__.ModelTests.test_ring_uniform) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.027s
+
+OK

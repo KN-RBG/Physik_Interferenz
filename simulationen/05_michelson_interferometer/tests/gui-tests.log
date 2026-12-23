@@ -1,0 +1,51 @@
+OK Initial ultrasound
+OK Standard axes
+OK Standard controls
+OK Decimal comma accepted
+OK Ten fringes measured
+OK Progressive curve
+OK Wavelength measured
+SCREEN IF05_Ultraschall_Messung_1336x738.png 1336 738
+OK Marker
+OK Backward fringe
+OK Phase reset measurement
+OK Dark at phase 180
+OK Invalid entry
+OK Clamped max
+OK Slider rounded/synced
+OK Anfang
+ANI 20.28311104624973 True
+OK Actual timer moves
+OK Pause
+OK Full reset
+OK Auto end
+OK Laser default
+OK Standard ring axes
+OK Standard ring controls
+SCREEN IF05_Laser_Ringe_1336x738.png 1336 738
+OK Uniform equal arms
+OK Constant radial
+OK Uniform dark
+OK Signed displacement
+OK Ring parameter synchronization
+OK Radial exact model
+SCREEN IF05_Laser_Grenzwerte_1336x738.png 1336 738
+OK Laser reset
+OK Laser timer + actual phase
+OK Laser pause
+OK Laser Anfang
+OK Ultraschall axes 1000x660
+OK Ultraschall controls 1000x660
+SCREEN IF05_Ultraschall_1000x660.png 1000 660
+OK Laser axes 1000x660
+OK Laser controls 1000x660
+SCREEN IF05_Laser_1000x660.png 1000 660
+OK Ultraschall axes 1600x900
+OK Ultraschall controls 1600x900
+SCREEN IF05_Ultraschall_1600x900.png 1600 900
+OK Laser axes 1600x900
+OK Laser controls 1600x900
+SCREEN IF05_Laser_1600x900.png 1600 900
+OK No Tk callback exceptions
+ERRORS []
+FINAL 41 / 41
