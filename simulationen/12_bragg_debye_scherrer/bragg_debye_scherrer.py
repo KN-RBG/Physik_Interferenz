@@ -143,12 +143,12 @@ class App:
         p=self.p
         if self.mode==0:
             if p["N"]==1:
-                self.message="Bei einer Ebene kein Interferenzmaximum.";self.request_draw();return
+                self.message="Kein Interferenzmaximum.";self.request_draw();return
             th=glancing_angle(p["m"],p["d"],p["w"]);value=th
         else:
             th=powder_families(p["d"],p["w"])[p["family"]-1][2];value=None if th is None else 2*th
-        if value is None:self.message="Für diese Ordnung bzw. Familie ist kein Winkel möglich.";self.request_draw();return
-        self.change_value(self.angle_key(),value);self.message="Theoretischer Maximalwinkel eingestellt.";self.request_draw()
+        if value is None:self.message="Hier kein Winkel möglich.";self.request_draw();return
+        self.change_value(self.angle_key(),value);self.message="Maximum eingestellt.";self.request_draw()
     def toggle(self):
         key=self.angle_key()
         if self.p[key]>=self.limits[key][1]:self.rewind()
@@ -158,7 +158,16 @@ class App:
         for c in self.controls.winfo_children():c.destroy()
         self.fields={};self.values={};self.sliders={};self.entries={};self.limits={}
         ttk.Label(self.controls,text="Versuchsparameter",font=("DejaVu Sans",11,"bold")).pack(anchor="w")
-        for spec in specs(self.mode):self.row(*spec[:-1],self.p[spec[0]])
+        for spec in specs(self.mode):
+            self.row(*spec[:-1],self.p[spec[0]])
+            if spec[0]=="d":
+                # Separate lattice schematic: distance measured orthogonally
+                # between adjacent atomic planes, with fixed display scale.
+                self.lattice=tk.Canvas(self.controls,height=68,background="white",highlightthickness=1,
+                                       highlightbackground=GRID,bd=0)
+                self.lattice.pack(fill="x",pady=(2,2))
+                self.lattice.bind("<Configure>",lambda e:self.draw_lattice())
+                self.draw_lattice()
         ttk.Label(self.controls,text="Winkelscan",font=("DejaVu Sans",11,"bold")).pack(anchor="w",pady=(5,0))
         self.row("speed","Wiedergabetempo","","×",.25,2,.25,self.speed)
         bar=ttk.Frame(self.controls);bar.pack(fill="x",pady=4)
@@ -166,9 +175,34 @@ class App:
         self.begin=ttk.Button(bar,text="Anfang",command=self.rewind,width=6);self.begin.pack(side="left",expand=True,fill="x",padx=3)
         self.reset_button=ttk.Button(bar,text="Startwerte",command=self.reset,width=9);self.reset_button.pack(side="left",expand=True,fill="x")
         self.max_button=ttk.Button(self.controls,text="Theoretisches Maximum einstellen",command=self.select_max);self.max_button.pack(fill="x")
-        hint="Tempo 1: 15° pro Sekunde. Glanzwinkel zur Netzebene; Detektorwinkel ist doppelt so groß." if self.mode==0 else "Drei illustrative Ebenenfamilien; nur 1. Ordnung. Winkelkarte statt maßstäblichem Schirm."
+        hint="Tempo 1: 15°/s. Winkel zur Ebene." if self.mode==0 else "3 illustrative Familien, 1. Ordnung. Winkelkarte."
         ttk.Label(self.controls,text=hint,wraplength=255,justify="left",font=("DejaVu Sans",9)).pack(fill="x",pady=(4,0))
-        self.info=tk.StringVar();ttk.Label(self.controls,textvariable=self.info,wraplength=255,foreground=GREEN,font=("DejaVu Sans",9)).pack(fill="x",pady=2)
+        self.info=tk.StringVar();self.info_label=ttk.Label(self.controls,textvariable=self.info,wraplength=255,foreground=GREEN,font=("DejaVu Sans",9));self.info_label.pack(fill="x",pady=2)
+    def draw_lattice(self):
+        """Show the base lattice spacing d, independently of contributing N.
+
+        All three horizontal plane spacings have the same fixed conversion
+        from pm to canvas pixels, so changing d visibly changes the gap.
+        The double arrow is strictly normal to the planes.
+        """
+        c=self.lattice;c.delete("all")
+        W=max(c.winfo_width()-2,252);H=max(c.winfo_height()-2,68)
+        x0=109.;x1=W-9.;mid=H/2
+        gap=self.p["d"]*(H-14.)/800.
+        rows=(mid-gap,mid,mid+gap)
+        c.create_text(7,11,anchor="w",text="Netzebenen",fill=INK,font=("DejaVu Sans",8))
+        c.create_text(7,31,anchor="w",text=fmt(self.p["d"],2)+" pm",fill=INK,font=("DejaVu Sans",10),tags=("d_value",))
+        c.create_text(7,53,anchor="w",text="senkrecht",fill=BLUE,font=("DejaVu Sans",8))
+        for y in rows:
+            c.create_line(x0,y,x1,y,fill="#9eb1bf",width=1,tags=("plane",))
+            for x in np.linspace(x0,x1,8):
+                c.create_oval(x-2,y-2,x+2,y+2,fill="#6e8492",outline="",tags=("atom",))
+        x=97.;a,b=rows[0],rows[1]
+        # Extension lines join the arrow endpoints to their precise plane heights.
+        for y in (a,b):c.create_line(x-1,y,x0,y,fill=BLUE,dash=(2,2),tags=("extension",))
+        ah=max(1.,min(5.,gap*.35))
+        c.create_line(x,a,x,b,fill=BLUE,width=1.5,arrow="both",arrowshape=(ah,ah+1.,max(1.5,ah*.6)),tags=("d_arrow",))
+        c.create_text(x-9,(a+b)/2,text="d",fill=BLUE,font=("DejaVu Sans",10,"italic"),tags=("d_symbol",))
     def row(self,key,description,symbol,unit,lo,hi,step,current):
         tk,ttk=self.tk,self.ttk;self.limits[key]=(lo,hi,step)
         row=ttk.Frame(self.controls);row.pack(fill="x",pady=(1,0));label=ttk.Frame(row);label.pack(fill="x")
@@ -188,7 +222,7 @@ class App:
         if k not in self.fields:return
         if self.fields[k].get()==entry_fmt(self.values[k].get()):return
         try:v=float(self.fields[k].get().strip().replace(",","."));assert math.isfinite(v)
-        except (ValueError,AssertionError):self.fields[k].set(entry_fmt(self.values[k].get()));self.message="Ungültige Eingabe – letzter gültiger Wert bleibt.";self.request_draw();return
+        except (ValueError,AssertionError):self.fields[k].set(entry_fmt(self.values[k].get()));self.message="Ungültige Eingabe.";self.request_draw();return
         lo,hi,_=self.limits[k];v=min(hi,max(lo,v))
         if k in ("N","m","family"):v=round(v)
         if abs(v-self.values[k].get())<1e-11:self.fields[k].set(entry_fmt(v));return
@@ -223,21 +257,21 @@ class App:
     def arrow(self,ax,a,b,c,lw=1.6):
         ax.add_patch(FancyArrowPatch(a,b,arrowstyle="->",color=c,lw=lw,mutation_scale=12))
     def geometry(self,ax):
-        p=self.p;theta=math.radians(p["theta"]);sn,cs=math.sin(theta),math.cos(theta)
-        ax.clear();ax.set(xlim=(-3.8,3.8),ylim=(-2.1,3.2));ax.set_aspect("equal");ax.axis("off");ax.set_title("Reflexion an Netzebenen",loc="left",color=INK)
-        for yy in (0,-1):
+        p=self.p;theta=math.radians(p["theta"]);sn,cs=math.sin(theta),math.cos(theta);gap=.0045*p["d"]
+        ax.clear();ax.set(xlim=(-3.8,3.8),ylim=(-2.8,3.2));ax.set_aspect("equal");ax.axis("off");ax.set_title("Reflexion an Netzebenen",loc="left",color=INK)
+        for yy in (0,-gap):
             ax.plot([-3.4,3.4],[yy,yy],color="#9eb1bf",lw=1)
             ax.scatter(np.linspace(-3.3,3.3,13),np.full(13,yy),s=18,color="#92a5b5")
-        ax.annotate("",xy=(-3.25,0),xytext=(-3.25,-1),arrowprops={"arrowstyle":"<->","color":INK})
-        ax.text(-3.52,-.5,r"$d$",ha="center",va="center",color=INK)
+        ax.annotate("",xy=(-3.25,0),xytext=(-3.25,-gap),arrowprops={"arrowstyle":"<->","color":INK})
+        ax.text(-3.52,-gap/2,r"$d$",ha="center",va="center",color=INK)
         if p["N"]==1:
             ax.lines[-1].set_alpha(.25);ax.collections[-1].set_alpha(.2)
-        u=np.array([cs,-sn]);v=np.array([cs,sn]);b=np.array([0.,-1.]);origin=np.zeros(2)
+        u=np.array([cs,-sn]);v=np.array([cs,sn]);b=np.array([0.,-gap]);origin=np.zeros(2)
         # Rays on the upper and lower planes. For the limiting normal incidence
         # the two rays overlap; a small lateral display separation is not used.
         for point,col in (((origin,BLUE),(b,GREEN)) if p["N"]>1 else ((origin,BLUE),)):
             self.arrow(ax,point-2.7*u,point,col);self.arrow(ax,point,point+2.7*v,col)
-        A=b-sn*u;C=b+sn*v
+        A=b-gap*sn*u;C=b+gap*sn*v
         if p["N"]>1 and sn>1e-4:
             ax.plot([A[0],b[0],C[0]],[A[1],b[1],C[1]],color=GOLD,lw=3.4,zorder=5)
             ax.plot([0,A[0]],[0,A[1]],color=GRID,ls="--");ax.plot([0,C[0]],[0,C[1]],color=GRID,ls="--")
@@ -247,14 +281,14 @@ class App:
             elif sn>.18:
                 ax.text(A[0]-.12,A[1]+.13,"A",ha="right",fontsize=8,color=GOLD)
                 ax.text(C[0]+.12,C[1]+.13,"C",fontsize=8,color=GOLD)
-            ax.text(.05,-1.27,"B",fontsize=8,color=GOLD)
+            ax.text(.05,-gap-.27,"B",fontsize=8,color=GOLD)
         arc=np.linspace(0,theta,51)
         ax.plot(.85*np.cos(arc),.85*np.sin(arc),color=RED,lw=1.5)
         ax.text(1.02*math.cos(theta/2),1.02*math.sin(theta/2)+.18,r"$\theta$",color=RED,fontsize=10)
         ax.text(-3.55,2.77,"Einfall",fontsize=9,color=BLUE)
         ax.text(3.55,2.77,"Ausfall",ha="right",fontsize=9,color=BLUE)
-        ax.text(-3.5,-1.8,r"$\delta=AB+BC=2d\sin\theta$" if p["N"]>1 else "Eine Ebene: kein Gangunterschied",fontsize=9,color=INK)
-        ax.text(3.5,-1.8,"Zwei Ebenen gezeigt" if p["N"]>1 else "Schematisch",ha="right",fontsize=8,color=INK)
+        ax.text(-3.5,-2.5,r"$\delta=AB+BC=2d\sin\theta$" if p["N"]>1 else "Eine Ebene: kein Gangunterschied",fontsize=9,color=INK)
+        ax.text(0,2.77,"Zwei Ebenen gezeigt" if p["N"]>1 else "Eine Ebene wirksam",ha="center",fontsize=8,color=INK)
     def phasors(self,ax):
         p=self.p;N=p["N"];q=float(phase_cycles(p["theta"],p["d"],p["w"]))
         z=np.concatenate(([0j],np.cumsum(np.exp(2j*np.pi*np.remainder(q,1.)*np.arange(N))/N)))
@@ -359,11 +393,11 @@ class App:
         ax.text(.03,.19,line,transform=ax.transAxes,va="top",fontsize=9,color=INK)
         ax.text(.03,.045,"Nur am Linienmaximum messen; keine Materialdaten.",transform=ax.transAxes,va="top",fontsize=8,color=INK)
     def draw(self):
-        self.pending=None;self.sync_canvas_size()
+        self.pending=None;self.sync_canvas_size();self.draw_lattice()
         if self.mode==0:self.geometry(self.ax[0]);self.phasors(self.ax[1]);self.bragg_plot(self.ax[2]);self.measurement(self.ax[3])
         else:self.powder_cones(self.ax[0]);self.powder_map(self.ax[1]);self.powder_plot(self.ax[2]);self.powder_table(self.ax[3])
-        info="Normiertes Modell; keine reale Strahlungsleistung." if self.mode==0 else "Schematische Linienhöhen, keine Stoffidentifikation."
-        self.info.set((self.message+"\n" if self.message else "")+info);self.canvas.draw_idle()
+        info="Normiertes Lehrmodell." if self.mode==0 else "Schematische Linienhöhen."
+        self.info.set(self.message or info);self.canvas.draw_idle()
 
 class ModelTests(unittest.TestCase):
     def test_orders(self):

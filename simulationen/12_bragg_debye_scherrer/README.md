@@ -8,6 +8,10 @@
 
 ## Fachliches Modell
 
+### Netzebenenabstand (beide Modi)
+
+Direkt unter dem Regler für d zeigt ein eigenes Gitterbild drei parallele, durch Atompunkte markierte Netzebenen. Ein senkrechter Doppelpfeil zwischen zwei **benachbarten** Ebenen und die Zahl in pm machen deutlich, dass d der Abstand in Normalenrichtung und nicht der Abstand entlang einer Ebene ist. Die gezeichneten Abstände sind proportional zum eingestellten d (80–400 pm); die Bragg-Strahlenskizze ist ebenfalls synchronisiert. Die drei dargestellten Ebenen sind ein Gitterausschnitt, unabhängig davon, wie viele Ebenen N tatsächlich zur Zeigersumme beitragen. Im Pulvermodus ist d der Basisabstand d₁, aus dem die weiteren illustrativen Familienabstände folgen.
+
 ### 1 · Bragg-Reflexion
 
 - Zwei repräsentative parallele Netzebenen zeigen im Modell die Strahlen, deren Reflexion und die geometrische Wegdifferenz δ = AB + BC = 2d sin θ. Der Glanzwinkel θ wird zur Netzebene gemessen; der Winkel zwischen einfallender und ausfallender Richtung am Detektor beträgt 2θ. Bei θ = 90° ergibt sich Rückstreuung (2θ = 180°). θ = 0° steht für die formale Vorwärtsrichtung, nicht für eine positive Beugungsordnung.

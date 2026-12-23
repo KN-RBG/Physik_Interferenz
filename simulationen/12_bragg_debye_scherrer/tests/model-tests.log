@@ -9,6 +9,6 @@ test_powder (__main__.ModelTests.test_powder) ... ok
 test_zero (__main__.ModelTests.test_zero) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.027s
+Ran 9 tests in 0.031s
 
 OK

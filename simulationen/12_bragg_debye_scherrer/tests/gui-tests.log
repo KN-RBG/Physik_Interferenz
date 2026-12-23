@@ -1,6 +1,15 @@
 OK Initial Bragg
 OK Standard axes
 OK Standard controls
+OK Initial lattice: three equally spaced planes, perpendicular double arrow
+OK Minimum lattice spacing synchronized
+OK Bragg ray geometry synchronized at d=80 pm
+SCREEN IF12_Netzebenenabstand_80pm_1336x738.png 1336 738
+OK Maximum lattice spacing via slider
+OK Lattice gap proportional to d
+OK Bragg ray geometry synchronized at d=400 pm
+SCREEN IF12_Netzebenenabstand_400pm_1336x738.png 1336 738
+OK Lattice reset
 OK First peak
 SCREEN IF12_Bragg_1336x738.png 1336 738
 OK Decimal comma synchronization
@@ -27,6 +36,9 @@ OK Auto end
 OK Powder mode
 OK Standard powder axes
 OK Standard powder controls
+OK Powder lattice base spacing visible
+OK Powder lattice direct input synchronized
+OK Powder lattice reset
 SCREEN IF12_Pulver_1336x738.png 1336 738
 OK Family 3 selected
 OK Backward no flat projection
@@ -39,16 +51,20 @@ OK Powder pause
 OK Powder Anfang
 OK Bragg axes 1000x660
 OK Bragg controls 1000x660
+OK Bragg status fully visible 1000x660
 SCREEN IF12_Bragg_1000x660.png 1000 660
 OK Pulver axes 1000x660
 OK Pulver controls 1000x660
+OK Pulver status fully visible 1000x660
 SCREEN IF12_Pulver_1000x660.png 1000 660
 OK Bragg axes 1600x900
 OK Bragg controls 1600x900
+OK Bragg status fully visible 1600x900
 SCREEN IF12_Bragg_1600x900.png 1600 900
 OK Pulver axes 1600x900
 OK Pulver controls 1600x900
+OK Pulver status fully visible 1600x900
 SCREEN IF12_Pulver_1600x900.png 1600 900
 OK No Tk callback exceptions
 ERRORS []
-FINAL 43 / 43
+FINAL 57 / 57
