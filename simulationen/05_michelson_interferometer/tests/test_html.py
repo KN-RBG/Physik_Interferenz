@@ -16,7 +16,7 @@ def check(name,v):
     checks.append(bool(v));print("OK" if v else "FAIL",name,flush=True)
 def browse(executable):
     return {"executable_path":str(executable),"headless":True,"args":["--no-sandbox","--disable-dev-shm-usage","--disable-gpu","--no-proxy-server"]}
-exe=os.getenv("CHROMIUM_EXECUTABLE") or "/tmp/if-chromium"
+exe=os.getenv("CHROMIUM_EXECUTABLE") or str(here.parents[2]/"release-tools/chromium")
 with sync_playwright() as pw:
     browser=pw.chromium.launch(**browse(exe));errors=[];remote=[]
     context=browser.new_context(viewport={"width":1366,"height":768},device_scale_factor=1,offline=True)
@@ -69,10 +69,10 @@ with sync_playwright() as pw:
     page.locator("#reset").click();check("Ultrasound all start values",state()["p"]==m.defaults(0) and state()["speed"]==1 and state()["marker"]==0)
     entry("d","59,9");page.locator("#play").click();page.wait_for_timeout(500);check("Automatic end",state()["p"]["d"]==60 and not state()["running"])
     choose(1);check("Laser defaults, mode panels visible",state()["p"]==m.defaults(1) and page.locator("#ring").is_visible() and not page.locator("#measure").is_visible())
-    check("Raster real image + synchronized radial curve",page.locator("#ring image").count()==1 and int(page.locator("#chartD").get_attribute("data-points"))==1401 and close(float(page.locator("#ring").get_attribute("data-center")),float(page.locator("#chartD").get_attribute("data-center"))))
+    check("Raster real image + synchronized radial curve",page.locator("#ringCanvas").is_visible() and page.locator("#ring image").count()==0 and int(page.locator("#chartD").get_attribute("data-points"))==1401 and close(float(page.locator("#ring").get_attribute("data-center")),float(page.locator("#chartD").get_attribute("data-center"))))
     shot("IF05_HTML_Laser_1366x768.png")
-    entry("d","0");check("Uniform bright center and edge",page.evaluate("if05.rasterPixel(450,450).join(',')===if05.rasterPixel(600,450).join(',')") and close(float(page.locator("#ring").get_attribute("data-center")),1))
-    entry("p","180");check("Uniform dark canvas",page.evaluate("if05.rasterPixel(450,450).join(',')==='16,20,28,255'"))
+    entry("d","0");check("Uniform bright center and edge",page.evaluate("()=>{let n=ringCanvas.width,m=Math.floor(n/2);return if05.rasterPixel(m,m).join(',')===if05.rasterPixel(Math.floor(n*.7),m).join(',')}") and close(float(page.locator("#ring").get_attribute("data-center")),1))
+    entry("p","180");check("Uniform dark canvas",page.evaluate("()=>{let m=Math.floor(ringCanvas.width/2);return if05.rasterPixel(m,m).join(',')==='16,20,28,255'}"))
     entry("p","0");entry("d","-35");check("Source ordering reverses",float(page.locator("#chartC").get_attribute("data-source1"))>float(page.locator("#chartC").get_attribute("data-source2")))
     entry("a","20");entry("r","15");entry("w","380");check("Laser controls",state()["p"]=={"w":380,"d":-35,"a":20,"r":15,"p":0})
     shot("IF05_HTML_Laser_Grenzwerte_1366x768.png")
@@ -83,7 +83,7 @@ with sync_playwright() as pw:
     context.close()
     def layout(pg,ww,hh,expect_scroll=False):
         result=pg.evaluate("""({ww,hh})=>{
-          let out=[]; for (let node of document.querySelectorAll('svg:not([hidden])')){let vb=node.getBoundingClientRect();for(let t of node.querySelectorAll('text')){let b=t.getBoundingClientRect();if(b.left<vb.left-2||b.top<vb.top-2||b.right>vb.right+2||b.bottom>vb.bottom+2){out.push([node.id,t.textContent,Math.round(b.x-vb.x),Math.round(b.y-vb.y),Math.round(b.width),Math.round(b.height),vb.width,vb.height])}}}
+          let out=[]; for (let node of document.querySelectorAll('svg:not([hidden])')){let vb=node.getBoundingClientRect();if(vb.width<=0||vb.height<=0)continue;for(let t of node.querySelectorAll('text')){let b=t.getBoundingClientRect();if(b.left<vb.left-2||b.top<vb.top-2||b.right>vb.right+2||b.bottom>vb.bottom+2){out.push([node.id,t.textContent,Math.round(b.x-vb.x),Math.round(b.y-vb.y),Math.round(b.width),Math.round(b.height),vb.width,vb.height])}}}
           return {width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,overflow:out,controls:[...document.querySelectorAll('button,input,select')].every(e=>{let b=e.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=-1&&b.right<=ww+1}),panels:[...document.querySelectorAll('.panel')].every(e=>e.scrollWidth<=e.clientWidth+2&&e.scrollHeight<=e.clientHeight+2)}
         }""",{"ww":ww,"hh":hh})
         print("LAYOUT",ww,hh,result,flush=True)

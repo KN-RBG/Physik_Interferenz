@@ -1,0 +1,252 @@
+BROWSER 158.0.8127.0
+PIXELS 1024x768_DPR1 Standard canvas 259 cycles/pixel 0.06069066436240771 intrinsic 40 0.002494538223829501 0.0013630310626642824 display {'n': 153, 'rmse': 0.001178465862000243, 'max': 0.0024825311557126507, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR1 Standard
+OK Intrinsic pixel quadrature 1024x768_DPR1 Standard
+OK Actually displayed screenshot pixels 1024x768_DPR1 Standard
+OK Clearly visible full-contrast standard rings 1024x768_DPR1
+PIXELS 1024x768_DPR1 Dicht canvas 259 cycles/pixel 1.4078852890476439 intrinsic 40 0.003085939867510934 0.0008427854780134719 display {'n': 153, 'rmse': 0.0007646698729621458, 'max': 0.004292343415746247, 'contrast': 0.7056682055766845, 'lost_n': 146, 'lost_max': 0.0006813235982021659, 'resolved_n': 2, 'resolved_contrast': 0.7056682055766845, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR1 Dicht
+OK Intrinsic pixel quadrature 1024x768_DPR1 Dicht
+OK Actually displayed screenshot pixels 1024x768_DPR1 Dicht
+OK Dense pattern truthful sampling limit 1024x768_DPR1
+PIXELS 1024x768_DPR1 KleinerRadius canvas 259 cycles/pixel 0.0015378568737435944 intrinsic 40 0.002502855981662333 0.0012829684507857447 display {'n': 153, 'rmse': 0.0012044618755936397, 'max': 0.0022607723738150565, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR1 KleinerRadius
+OK Intrinsic pixel quadrature 1024x768_DPR1 KleinerRadius
+OK Actually displayed screenshot pixels 1024x768_DPR1 KleinerRadius
+OK Three repeated mode changes, actual default rings 1024x768_DPR1
+OK Uniform bright equal arms 1024x768_DPR1
+OK Uniform dark equal arms 1024x768_DPR1
+OK Animation paints actual visible canvas 1024x768_DPR1
+OK Paused frame visible and current 1024x768_DPR1
+PIXELS 1024x768_DPR1_25 Standard canvas 324 cycles/pixel 0.04851506811686296 intrinsic 40 0.002499706393766874 0.0012988760961808539 display {'n': 153, 'rmse': 0.001300462023513068, 'max': 0.0026265217545266006, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR1_25 Standard
+OK Intrinsic pixel quadrature 1024x768_DPR1_25 Standard
+OK Actually displayed screenshot pixels 1024x768_DPR1_25 Standard
+OK Clearly visible full-contrast standard rings 1024x768_DPR1_25
+PIXELS 1024x768_DPR1_25 Dicht canvas 324 cycles/pixel 1.1254391662448757 intrinsic 40 0.0026312731334301454 0.0009394297303867953 display {'n': 153, 'rmse': 0.0007446332923374532, 'max': 0.002323258903529024, 'contrast': 0.9047774003945576, 'lost_n': 142, 'lost_max': 0.0006813235982021659, 'resolved_n': 3, 'resolved_contrast': 0.9047774003945576, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR1_25 Dicht
+OK Intrinsic pixel quadrature 1024x768_DPR1_25 Dicht
+OK Actually displayed screenshot pixels 1024x768_DPR1_25 Dicht
+OK Dense pattern truthful sampling limit 1024x768_DPR1_25
+PIXELS 1024x768_DPR1_25 KleinerRadius canvas 324 cycles/pixel 0.0012293362046283671 intrinsic 40 0.0025325232357710226 0.0013897140477611067 display {'n': 153, 'rmse': 0.0012473175415564808, 'max': 0.0024586325629847305, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR1_25 KleinerRadius
+OK Intrinsic pixel quadrature 1024x768_DPR1_25 KleinerRadius
+OK Actually displayed screenshot pixels 1024x768_DPR1_25 KleinerRadius
+OK Three repeated mode changes, actual default rings 1024x768_DPR1_25
+OK Uniform bright equal arms 1024x768_DPR1_25
+OK Uniform dark equal arms 1024x768_DPR1_25
+OK Animation paints actual visible canvas 1024x768_DPR1_25
+OK Paused frame visible and current 1024x768_DPR1_25
+PIXELS 1024x768_DPR1_5 Standard canvas 389 cycles/pixel 0.0404084371975928 intrinsic 40 0.0025058911128275074 0.0014547386878618087 display {'n': 153, 'rmse': 0.0011621419103228124, 'max': 0.0022256342782875915, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR1_5 Standard
+OK Intrinsic pixel quadrature 1024x768_DPR1_5 Standard
+OK Actually displayed screenshot pixels 1024x768_DPR1_5 Standard
+OK Clearly visible full-contrast standard rings 1024x768_DPR1_5
+PIXELS 1024x768_DPR1_5 Dicht canvas 389 cycles/pixel 0.9373837785689968 intrinsic 40 0.0021345791744513676 0.0007993770400969134 display {'n': 153, 'rmse': 0.0008549405044153955, 'max': 0.0033103673549068624, 'contrast': 0.8492139356098354, 'lost_n': 137, 'lost_max': 0.0006813235982021659, 'resolved_n': 4, 'resolved_contrast': 0.6647074376131301, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR1_5 Dicht
+OK Intrinsic pixel quadrature 1024x768_DPR1_5 Dicht
+OK Actually displayed screenshot pixels 1024x768_DPR1_5 Dicht
+OK Dense pattern truthful sampling limit 1024x768_DPR1_5
+PIXELS 1024x768_DPR1_5 KleinerRadius canvas 389 cycles/pixel 0.0010239201293048613 intrinsic 40 0.00224705060556879 0.0013400655435271023 display {'n': 153, 'rmse': 0.0012785028550539369, 'max': 0.0025419757994681325, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR1_5 KleinerRadius
+OK Intrinsic pixel quadrature 1024x768_DPR1_5 KleinerRadius
+OK Actually displayed screenshot pixels 1024x768_DPR1_5 KleinerRadius
+OK Three repeated mode changes, actual default rings 1024x768_DPR1_5
+OK Uniform bright equal arms 1024x768_DPR1_5
+OK Uniform dark equal arms 1024x768_DPR1_5
+OK Animation paints actual visible canvas 1024x768_DPR1_5
+OK Paused frame visible and current 1024x768_DPR1_5
+PIXELS 1024x768_DPR2 Standard canvas 518 cycles/pixel 0.030345332181203857 intrinsic 40 0.0021101629166138114 0.0013107923402521265 display {'n': 153, 'rmse': 0.0012310256469382113, 'max': 0.0025177512519463097, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR2 Standard
+OK Intrinsic pixel quadrature 1024x768_DPR2 Standard
+OK Actually displayed screenshot pixels 1024x768_DPR2 Standard
+OK Clearly visible full-contrast standard rings 1024x768_DPR2
+PIXELS 1024x768_DPR2 Dicht canvas 518 cycles/pixel 0.7039426445238219 intrinsic 40 0.0030841656547982987 0.0009087810170262738 display {'n': 153, 'rmse': 0.000891198259690806, 'max': 0.0029871319316460143, 'contrast': 0.8902357176269601, 'lost_n': 119, 'lost_max': 0.0006813235982021659, 'resolved_n': 10, 'resolved_contrast': 0.8902357176269601, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR2 Dicht
+OK Intrinsic pixel quadrature 1024x768_DPR2 Dicht
+OK Actually displayed screenshot pixels 1024x768_DPR2 Dicht
+OK Dense pattern truthful sampling limit 1024x768_DPR2
+PIXELS 1024x768_DPR2 KleinerRadius canvas 518 cycles/pixel 0.0007689284368717972 intrinsic 40 0.0025553262649723463 0.0014070893069022 display {'n': 153, 'rmse': 0.0012131058835554462, 'max': 0.0026076520988209673, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1024x768_DPR2 KleinerRadius
+OK Intrinsic pixel quadrature 1024x768_DPR2 KleinerRadius
+OK Actually displayed screenshot pixels 1024x768_DPR2 KleinerRadius
+OK Three repeated mode changes, actual default rings 1024x768_DPR2
+OK Uniform bright equal arms 1024x768_DPR2
+OK Uniform dark equal arms 1024x768_DPR2
+OK Animation paints actual visible canvas 1024x768_DPR2
+OK Paused frame visible and current 1024x768_DPR2
+PIXELS 1366x768_DPR1 Standard canvas 256 cycles/pixel 0.061401883085404674 intrinsic 40 0.002804270055653202 0.0012389906733079044 display {'n': 153, 'rmse': 0.0012320569457237706, 'max': 0.0023492542895889867, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR1 Standard
+OK Intrinsic pixel quadrature 1366x768_DPR1 Standard
+OK Actually displayed screenshot pixels 1366x768_DPR1 Standard
+OK Clearly visible full-contrast standard rings 1366x768_DPR1
+PIXELS 1366x768_DPR1 Dicht canvas 256 cycles/pixel 1.424383944778671 intrinsic 40 0.0041545284586351205 0.0010523466413075644 display {'n': 153, 'rmse': 0.0008814252780774988, 'max': 0.006316897523284015, 'contrast': 0.7576115031828998, 'lost_n': 148, 'lost_max': 0.0006813235982021659, 'resolved_n': 1, 'resolved_contrast': 0.0, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR1 Dicht
+OK Intrinsic pixel quadrature 1366x768_DPR1 Dicht
+OK Actually displayed screenshot pixels 1366x768_DPR1 Dicht
+OK Dense pattern truthful sampling limit 1366x768_DPR1
+PIXELS 1366x768_DPR1 KleinerRadius canvas 256 cycles/pixel 0.0015558786339827772 intrinsic 40 0.002641526522558557 0.0013274537054287414 display {'n': 153, 'rmse': 0.0012406717159324674, 'max': 0.0023347104948471253, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR1 KleinerRadius
+OK Intrinsic pixel quadrature 1366x768_DPR1 KleinerRadius
+OK Actually displayed screenshot pixels 1366x768_DPR1 KleinerRadius
+OK Three repeated mode changes, actual default rings 1366x768_DPR1
+OK Uniform bright equal arms 1366x768_DPR1
+OK Uniform dark equal arms 1366x768_DPR1
+OK Animation paints actual visible canvas 1366x768_DPR1
+OK Paused frame visible and current 1366x768_DPR1
+PIXELS 1366x768_DPR1_25 Standard canvas 320 cycles/pixel 0.04912150646832375 intrinsic 40 0.0023150296898819533 0.0011200582130366772 display {'n': 153, 'rmse': 0.0012002316048934517, 'max': 0.002554036956779163, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR1_25 Standard
+OK Intrinsic pixel quadrature 1366x768_DPR1_25 Standard
+OK Actually displayed screenshot pixels 1366x768_DPR1_25 Standard
+OK Clearly visible full-contrast standard rings 1366x768_DPR1_25
+PIXELS 1366x768_DPR1_25 Dicht canvas 320 cycles/pixel 1.1395071558229366 intrinsic 40 0.0016655291460163646 0.000758009867558139 display {'n': 153, 'rmse': 0.0008505588760668564, 'max': 0.0037778999492049103, 'contrast': 0.8660741524131058, 'lost_n': 143, 'lost_max': 0.0006813235982021659, 'resolved_n': 3, 'resolved_contrast': 0.8660741524131058, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR1_25 Dicht
+OK Intrinsic pixel quadrature 1366x768_DPR1_25 Dicht
+OK Actually displayed screenshot pixels 1366x768_DPR1_25 Dicht
+OK Dense pattern truthful sampling limit 1366x768_DPR1_25
+PIXELS 1366x768_DPR1_25 KleinerRadius canvas 320 cycles/pixel 0.0012447029071862216 intrinsic 40 0.0020729262814263016 0.0011854807153246813 display {'n': 153, 'rmse': 0.0011923990324234847, 'max': 0.0025994893469578617, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR1_25 KleinerRadius
+OK Intrinsic pixel quadrature 1366x768_DPR1_25 KleinerRadius
+OK Actually displayed screenshot pixels 1366x768_DPR1_25 KleinerRadius
+OK Three repeated mode changes, actual default rings 1366x768_DPR1_25
+OK Uniform bright equal arms 1366x768_DPR1_25
+OK Uniform dark equal arms 1366x768_DPR1_25
+OK Animation paints actual visible canvas 1366x768_DPR1_25
+OK Paused frame visible and current 1366x768_DPR1_25
+PIXELS 1366x768_DPR1_5 Standard canvas 384 cycles/pixel 0.04093458872360312 intrinsic 40 0.002109352408884435 0.0011424393334245207 display {'n': 153, 'rmse': 0.0012731817508110184, 'max': 0.0026998125105365256, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (1, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR1_5 Standard
+OK Intrinsic pixel quadrature 1366x768_DPR1_5 Standard
+OK Actually displayed screenshot pixels 1366x768_DPR1_5 Standard
+OK Clearly visible full-contrast standard rings 1366x768_DPR1_5
+PIXELS 1366x768_DPR1_5 Dicht canvas 384 cycles/pixel 0.949589296519114 intrinsic 40 0.003610964768358871 0.0009447942148408735 display {'n': 153, 'rmse': 0.0009903732734384252, 'max': 0.0047744448711061205, 'contrast': 0.8733144867701194, 'lost_n': 138, 'lost_max': 0.0006813235982021659, 'resolved_n': 4, 'resolved_contrast': 0.8733144867701194, 'compositor_shift_px': (1, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR1_5 Dicht
+OK Intrinsic pixel quadrature 1366x768_DPR1_5 Dicht
+OK Actually displayed screenshot pixels 1366x768_DPR1_5 Dicht
+OK Dense pattern truthful sampling limit 1366x768_DPR1_5
+PIXELS 1366x768_DPR1_5 KleinerRadius canvas 384 cycles/pixel 0.0010372524226551847 intrinsic 40 0.00230976879226219 0.0012848536066350574 display {'n': 153, 'rmse': 0.0012205392984925858, 'max': 0.0027795297505768257, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (1, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR1_5 KleinerRadius
+OK Intrinsic pixel quadrature 1366x768_DPR1_5 KleinerRadius
+OK Actually displayed screenshot pixels 1366x768_DPR1_5 KleinerRadius
+OK Three repeated mode changes, actual default rings 1366x768_DPR1_5
+OK Uniform bright equal arms 1366x768_DPR1_5
+OK Uniform dark equal arms 1366x768_DPR1_5
+OK Animation paints actual visible canvas 1366x768_DPR1_5
+OK Paused frame visible and current 1366x768_DPR1_5
+PIXELS 1366x768_DPR2 Standard canvas 512 cycles/pixel 0.030700941542702337 intrinsic 40 0.0018376822816023042 0.000985772521757909 display {'n': 153, 'rmse': 0.0012827051810834714, 'max': 0.002437404141407251, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 1), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR2 Standard
+OK Intrinsic pixel quadrature 1366x768_DPR2 Standard
+OK Actually displayed screenshot pixels 1366x768_DPR2 Standard
+OK Clearly visible full-contrast standard rings 1366x768_DPR2
+PIXELS 1366x768_DPR2 Dicht canvas 512 cycles/pixel 0.7121919723893355 intrinsic 40 0.0029178126462444665 0.0008739795157628964 display {'n': 153, 'rmse': 0.0009098015111910191, 'max': 0.003164454544062556, 'contrast': 0.9216376171978279, 'lost_n': 119, 'lost_max': 0.0006813235982021659, 'resolved_n': 10, 'resolved_contrast': 0.9216376171978279, 'compositor_shift_px': (0, 1), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR2 Dicht
+OK Intrinsic pixel quadrature 1366x768_DPR2 Dicht
+OK Actually displayed screenshot pixels 1366x768_DPR2 Dicht
+OK Dense pattern truthful sampling limit 1366x768_DPR2
+PIXELS 1366x768_DPR2 KleinerRadius canvas 512 cycles/pixel 0.0007779393169913886 intrinsic 40 0.002458785778303274 0.0013817283049977582 display {'n': 153, 'rmse': 0.0012098036557319774, 'max': 0.002503751784081243, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 1), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1366x768_DPR2 KleinerRadius
+OK Intrinsic pixel quadrature 1366x768_DPR2 KleinerRadius
+OK Actually displayed screenshot pixels 1366x768_DPR2 KleinerRadius
+OK Three repeated mode changes, actual default rings 1366x768_DPR2
+OK Uniform bright equal arms 1366x768_DPR2
+OK Uniform dark equal arms 1366x768_DPR2
+OK Animation paints actual visible canvas 1366x768_DPR2
+OK Paused frame visible and current 1366x768_DPR2
+PIXELS 1920x1080_DPR1 Standard canvas 400 cycles/pixel 0.03929720517465899 intrinsic 40 0.002043234639330316 0.0011677074509252065 display {'n': 153, 'rmse': 0.001249448971149011, 'max': 0.002650310001455325, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR1 Standard
+OK Intrinsic pixel quadrature 1920x1080_DPR1 Standard
+OK Actually displayed screenshot pixels 1920x1080_DPR1 Standard
+OK Clearly visible full-contrast standard rings 1920x1080_DPR1
+PIXELS 1920x1080_DPR1 Dicht canvas 400 cycles/pixel 0.9116057246583494 intrinsic 40 0.002756389741725429 0.0009155924400728187 display {'n': 153, 'rmse': 0.0007223356430553141, 'max': 0.0028259083832914422, 'contrast': 0.8227338363603083, 'lost_n': 135, 'lost_max': 0.0006813235982021659, 'resolved_n': 4, 'resolved_contrast': 0.6550875551668734, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR1 Dicht
+OK Intrinsic pixel quadrature 1920x1080_DPR1 Dicht
+OK Actually displayed screenshot pixels 1920x1080_DPR1 Dicht
+OK Dense pattern truthful sampling limit 1920x1080_DPR1
+PIXELS 1920x1080_DPR1 KleinerRadius canvas 400 cycles/pixel 0.0009957623257489774 intrinsic 40 0.002725033365940377 0.001305789072960822 display {'n': 153, 'rmse': 0.001312687230772113, 'max': 0.002610518992425148, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR1 KleinerRadius
+OK Intrinsic pixel quadrature 1920x1080_DPR1 KleinerRadius
+OK Actually displayed screenshot pixels 1920x1080_DPR1 KleinerRadius
+OK Three repeated mode changes, actual default rings 1920x1080_DPR1
+OK Uniform bright equal arms 1920x1080_DPR1
+OK Uniform dark equal arms 1920x1080_DPR1
+OK Animation paints actual visible canvas 1920x1080_DPR1
+OK Paused frame visible and current 1920x1080_DPR1
+PIXELS 1920x1080_DPR1_25 Standard canvas 500 cycles/pixel 0.031437764139727195 intrinsic 40 0.002496127637831691 0.0011776425177986527 display {'n': 153, 'rmse': 0.0012677180261078834, 'max': 0.0026138560425432167, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 1), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR1_25 Standard
+OK Intrinsic pixel quadrature 1920x1080_DPR1_25 Standard
+OK Actually displayed screenshot pixels 1920x1080_DPR1_25 Standard
+OK Clearly visible full-contrast standard rings 1920x1080_DPR1_25
+PIXELS 1920x1080_DPR1_25 Dicht canvas 500 cycles/pixel 0.7292845797266795 intrinsic 40 0.002205853162121574 0.0008112802769590381 display {'n': 153, 'rmse': 0.0008882921694459773, 'max': 0.0031576595917541805, 'contrast': 0.886554536394883, 'lost_n': 122, 'lost_max': 0.0006813235982021659, 'resolved_n': 10, 'resolved_contrast': 0.886554536394883, 'compositor_shift_px': (0, 1), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR1_25 Dicht
+OK Intrinsic pixel quadrature 1920x1080_DPR1_25 Dicht
+OK Actually displayed screenshot pixels 1920x1080_DPR1_25 Dicht
+OK Dense pattern truthful sampling limit 1920x1080_DPR1_25
+PIXELS 1920x1080_DPR1_25 KleinerRadius canvas 500 cycles/pixel 0.000796609860599182 intrinsic 40 0.0025661137298526038 0.0013183515972384 display {'n': 153, 'rmse': 0.0012303217238935876, 'max': 0.0023074101260688318, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 1), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR1_25 KleinerRadius
+OK Intrinsic pixel quadrature 1920x1080_DPR1_25 KleinerRadius
+OK Actually displayed screenshot pixels 1920x1080_DPR1_25 KleinerRadius
+OK Three repeated mode changes, actual default rings 1920x1080_DPR1_25
+OK Uniform bright equal arms 1920x1080_DPR1_25
+OK Uniform dark equal arms 1920x1080_DPR1_25
+OK Animation paints actual visible canvas 1920x1080_DPR1_25
+OK Paused frame visible and current 1920x1080_DPR1_25
+PIXELS 1920x1080_DPR1_5 Standard canvas 600 cycles/pixel 0.026198136783105994 intrinsic 40 0.002515525099018645 0.0010510562903077649 display {'n': 153, 'rmse': 0.001218843711563168, 'max': 0.002797289912167461, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR1_5 Standard
+OK Intrinsic pixel quadrature 1920x1080_DPR1_5 Standard
+OK Actually displayed screenshot pixels 1920x1080_DPR1_5 Standard
+OK Clearly visible full-contrast standard rings 1920x1080_DPR1_5
+PIXELS 1920x1080_DPR1_5 Dicht canvas 600 cycles/pixel 0.6077371497722329 intrinsic 40 0.002302085014544486 0.0009435631974109777 display {'n': 153, 'rmse': 0.000833896821649433, 'max': 0.0025176514891325774, 'contrast': 0.8974760519839737, 'lost_n': 98, 'lost_max': 0.0006813235982021659, 'resolved_n': 14, 'resolved_contrast': 0.8974760519839737, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR1_5 Dicht
+OK Intrinsic pixel quadrature 1920x1080_DPR1_5 Dicht
+OK Actually displayed screenshot pixels 1920x1080_DPR1_5 Dicht
+OK Dense pattern truthful sampling limit 1920x1080_DPR1_5
+PIXELS 1920x1080_DPR1_5 KleinerRadius canvas 600 cycles/pixel 0.0006638415504993183 intrinsic 40 0.0024603994074234303 0.0013299790312100363 display {'n': 153, 'rmse': 0.001189698996679362, 'max': 0.002595573087157188, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 0), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR1_5 KleinerRadius
+OK Intrinsic pixel quadrature 1920x1080_DPR1_5 KleinerRadius
+OK Actually displayed screenshot pixels 1920x1080_DPR1_5 KleinerRadius
+OK Three repeated mode changes, actual default rings 1920x1080_DPR1_5
+OK Uniform bright equal arms 1920x1080_DPR1_5
+OK Uniform dark equal arms 1920x1080_DPR1_5
+OK Animation paints actual visible canvas 1920x1080_DPR1_5
+OK Paused frame visible and current 1920x1080_DPR1_5
+PIXELS 1920x1080_DPR2 Standard canvas 800 cycles/pixel 0.019648602587329495 intrinsic 40 0.0024073816193471986 0.001154196024434006 display {'n': 153, 'rmse': 0.001264879012889189, 'max': 0.002683444484505859, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0, 'compositor_shift_px': (0, 1), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR2 Standard
+OK Intrinsic pixel quadrature 1920x1080_DPR2 Standard
+OK Actually displayed screenshot pixels 1920x1080_DPR2 Standard
+OK Clearly visible full-contrast standard rings 1920x1080_DPR2
+PIXELS 1920x1080_DPR2 Dicht canvas 800 cycles/pixel 0.4558028623291747 intrinsic 40 0.003237599797600077 0.0014209647820315108 display {'n': 153, 'rmse': 0.001400050183495366, 'max': 0.003479418690801761, 'contrast': 0.9179564359657508, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 28, 'resolved_contrast': 0.9179564359657508, 'compositor_shift_px': (0, 1), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR2 Dicht
+OK Intrinsic pixel quadrature 1920x1080_DPR2 Dicht
+OK Actually displayed screenshot pixels 1920x1080_DPR2 Dicht
+OK Dense pattern truthful sampling limit 1920x1080_DPR2
+PIXELS 1920x1080_DPR2 KleinerRadius canvas 800 cycles/pixel 0.0004978811628744887 intrinsic 40 0.0025370741800764263 0.001316518973034785 display {'n': 153, 'rmse': 0.0012453967644261133, 'max': 0.002720422819452617, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006, 'compositor_shift_px': (0, 1), 'compositor_rgb_rmse': 0.0, 'compositor_rgb_max': 0.0}
+OK Physical canvas and persistent node 1920x1080_DPR2 KleinerRadius
+OK Intrinsic pixel quadrature 1920x1080_DPR2 KleinerRadius
+OK Actually displayed screenshot pixels 1920x1080_DPR2 KleinerRadius
+OK Three repeated mode changes, actual default rings 1920x1080_DPR2
+OK Uniform bright equal arms 1920x1080_DPR2
+OK Uniform dark equal arms 1920x1080_DPR2
+OK Animation paints actual visible canvas 1920x1080_DPR2
+OK Paused frame visible and current 1920x1080_DPR2
+OK Actual resize 1024x768_DPR1
+OK Actual resize 1366x768_DPR1
+OK Actual resize 1920x1080_DPR1
+OK Actual resize 1024x768_DPR1
+OK Backing size increases and returns at DPR 1
+OK Actual resize 1024x768_DPR1_25
+OK Actual resize 1366x768_DPR1_25
+OK Actual resize 1920x1080_DPR1_25
+OK Actual resize 1024x768_DPR1_25
+OK Backing size increases and returns at DPR 1.25
+OK Actual resize 1024x768_DPR1_5
+OK Actual resize 1366x768_DPR1_5
+OK Actual resize 1920x1080_DPR1_5
+OK Actual resize 1024x768_DPR1_5
+OK Backing size increases and returns at DPR 1.5
+OK Actual resize 1024x768_DPR2
+OK Actual resize 1366x768_DPR2
+OK Actual resize 1920x1080_DPR2
+OK Actual resize 1024x768_DPR2
+OK Backing size increases and returns at DPR 2
+OK No JS runtime / external network errors
+ERRORS [] REMOTE []
+RESULT 213/213

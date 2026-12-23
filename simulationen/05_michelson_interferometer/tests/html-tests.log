@@ -63,7 +63,7 @@ OK Mode reset after focused field Ultraschall 390×844 DPR 2
 LAYOUT 390 844 {'width': 390, 'height': 1812, 'overflow': [], 'controls': True, 'panels': True}
 OK Layout Ultraschall 390×844 DPR 2
 OK Mode reset after focused field Laser 390×844 DPR 2
-LAYOUT 390 844 {'width': 390, 'height': 1959, 'overflow': [], 'controls': True, 'panels': True}
+LAYOUT 390 844 {'width': 390, 'height': 1978, 'overflow': [], 'controls': True, 'panels': True}
 OK Layout Laser 390×844 DPR 2
 OK No JS runtime or external network errors
 ERRORS [] REMOTE []

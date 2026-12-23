@@ -11,13 +11,13 @@
 .experiment{grid-template-columns:minmax(255px,22fr) minmax(0,78fr)}.col .panel{gap:.23rem}.read p{margin:.4rem 0}.read .law{margin:.35rem 0}.plottext{font-size:.92rem;line-height:1.4}.quad{flex:1;min-height:0}.measure{margin:.32rem 0}.plottext p{margin:.4rem 0}.diagramLegend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.78rem;color:var(--ink)}.swatch{display:inline-block;width:1em;height:3px;vertical-align:middle;margin-right:.25rem;background:var(--blue)}.status{font-size:.79rem;min-height:1.1em}.graphic{min-height:120px}.mode{font-size:.9rem}.buttons button{white-space:nowrap}.plots .panel{overflow:hidden}.row{grid-template-columns:minmax(0,1fr) 5.4rem}
 @media(min-width:861px) and (max-height:850px){.read p{margin:.24rem 0}.plottext p{margin:.25rem 0}.graphic{min-height:105px}.row{margin:.04rem 0}.panel{padding:.38rem .55rem}.buttons{margin-top:.1rem}}
 @media(max-width:860px){.experiment{grid-template-columns:1fr}.quad{min-height:230px}.plots{grid-template-rows:auto}.graphic{height:250px;min-height:250px}.plots .panel{min-height:245px}}
-</style></head>
+.ringframe{position:relative;overflow:hidden}.ringaxes{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:hidden}.ringframe canvas{position:absolute;display:block;image-rendering:pixelated;transform:translateZ(0);pointer-events:none}.screen-note{font-size:.77rem;line-height:1.2;min-height:1.2em;margin:0;color:var(--muted)}</style></head>
 <body><header><a href="https://kn-rbg.github.io/Physik_Simulationen/" rel="noopener">← Physik-Simulationen</a><h1>05 – Michelson-Interferometer</h1><small>Kursstufe JG1/JG2 · Interferenzphänomene · Doppelter Spiegelweg und Interferenzringe</small></header>
 <main><section class="experiment">
 <div class="col"><section class="panel"><h2>Versuch</h2><select id="mode" class="mode" aria-label="Versuch"><option value="0">1 · Ultraschall – Mitte</option><option value="1">2 · Laser – Interferenzringe</option></select><h2>Versuchsparameter</h2><div id="parameters"></div><h2>Animation und Messung</h2><div id="animControls"></div><div class="buttons"><button id="play" class="primary">Start</button><button id="rewind">Anfang</button><button id="reset">Startwerte</button></div><div class="buttons single"><button id="mark">Messnullpunkt setzen</button></div><p class="hint">Tempo 1: ein Intensitätszyklus je Sekunde. Direktes Verschieben auch zurück. Gleiche kohärente Armamplituden.</p><p id="info" class="hint green status" role="status"></p></section></div>
 <section class="plots">
 <section class="panel"><h2>Strahlengang – schematisch</h2><svg id="setup" class="graphic" role="img" aria-label="Michelson-Strahlengang"></svg></section>
-<section class="panel"><h2 id="titleB">Wellenlängenmessung</h2><div id="measure" class="read quad"></div><svg id="ring" class="graphic" role="img" aria-label="Interferenzringe auf Schirm" hidden></svg></section>
+<section class="panel"><h2 id="titleB">Wellenlängenmessung</h2><div id="measure" class="read quad"></div><div id="ringFrame" class="graphic ringframe" role="img" aria-label="Interferenzringe auf Schirm" hidden><canvas id="ringCanvas" aria-hidden="true"></canvas><svg id="ring" class="ringaxes" aria-hidden="true"></svg></div><p id="screenNote" class="screen-note" hidden></p></section>
 <section class="panel"><h2 id="titleC">Intensität beim Spiegelweg</h2><div id="legendC" class="diagramLegend"></div><svg id="chartC" class="graphic" role="img" aria-label="Messkurve oder virtuelle Quellen"></svg></section>
 <section class="panel"><h2 id="titleD">Auswertung und Modell</h2><div id="explain" class="plottext quad"></div><div id="legendD" class="diagramLegend" hidden></div><svg id="chartD" class="graphic" role="img" aria-label="Radialer Schnitt" hidden></svg></section>
 </section></section><footer>Idealisierte kohärente Armbeiträge · Keine absolute Leistungs- oder Dämpfungsrechnung.</footer></main>
@@ -36,10 +36,10 @@ function circle(x,y,r,fill="none",stroke=INK,sw=1,dash=""){return '<circle cx="'
 function arrow(a,b,c,w=1.5){let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<.3)return "";let h=Math.min(7,l*.48),q=h*.45,ux=dx/l,uy=dy/l,base=[b[0]-h*ux,b[1]-h*uy];return line(a,base,c,w)+'<polygon points="'+b.join(',')+' '+[base[0]-q*uy,base[1]+q*ux].join(',')+' '+[base[0]+q*uy,base[1]-q*ux].join(',')+'" fill="'+c+'"/>'}
 function niceStep(span,n){const raw=span/n,e=10**Math.floor(Math.log10(raw));return ([1,2,2.5,5,10].find(a=>a*e>=raw)||10)*e}
 function ticks(lo,hi,n){let step=niceStep(hi-lo,n),a=[];for(let x=Math.ceil((lo-1e-12)/step)*step;x<=hi+1e-10;x+=step){a.push(Math.abs(x)<1e-14?0:x);if(a.length>50)break}return a}
-function graphBase(svg,xlo,xhi,ylo,yhi,xlabel,ylabel,equal=false){let [w,h]=dims(svg),l=47,r=w-16,t=12,b=h-34;if(equal){let scale=Math.min((r-l)/(xhi-xlo),(b-t)/(yhi-ylo)),neww=scale*(xhi-xlo),newh=scale*(yhi-ylo);l+=(r-l-neww)/2;r=l+neww;t+=(b-t-newh)/2;b=t+newh}
+function graphBase(svg,xlo,xhi,ylo,yhi,xlabel,ylabel,equal=false,showGrid=true){let [w,h]=dims(svg),l=47,r=w-16,t=12,b=h-34;if(equal){let scale=Math.min((r-l)/(xhi-xlo),(b-t)/(yhi-ylo)),neww=scale*(xhi-xlo),newh=scale*(yhi-ylo);l+=(r-l-neww)/2;r=l+neww;t+=(b-t-newh)/2;b=t+newh}
  let X=x=>l+(x-xlo)/(xhi-xlo)*(r-l),Y=y=>b-(y-ylo)/(yhi-ylo)*(b-t);svg.setAttribute("viewBox","0 0 "+w+" "+h);let s="";
- for(let y of ticks(ylo,yhi,4))s+=line([l,Y(y)],[r,Y(y)],GRID,.8)+txt(l-7,Y(y)+4,fmt(y,3),INK,10,"end");
- for(let x of ticks(xlo,xhi,5))s+=line([X(x),t],[X(x),b],GRID,.8)+txt(X(x),b+14,fmt(x,3),INK,10);
+ for(let y of ticks(ylo,yhi,4))s+=(showGrid?line([l,Y(y)],[r,Y(y)],GRID,.8):"")+txt(l-7,Y(y)+4,fmt(y,3),INK,10,"end");
+ for(let x of ticks(xlo,xhi,5))s+=(showGrid?line([X(x),t],[X(x),b],GRID,.8):"")+txt(X(x),b+14,fmt(x,3),INK,10);
  s+=line([l,t],[l,b],"#a7b6c3")+line([l,b],[r,b],"#a7b6c3")+txt((l+r)/2,b+28,xlabel,INK,12)+txt(l-34,(t+b)/2,ylabel,INK,11,"middle",'transform="rotate(-90 '+(l-34)+' '+((t+b)/2)+')"');
  return {w,h,l,r,t,b,X,Y,s,scale:(r-l)/(xhi-xlo)}
 }
@@ -108,19 +108,53 @@ function phasePlot(){
 function explain(){
  $("explain").innerHTML='<p>Schallgeschwindigkeit: 343 m/s</p><p><i>f</i> = '+fmt(C_SOUND/wavelength(mode,p)/1000)+' kHz</p><p class="law"><i>Δφ</i> = 2π<i>δ</i><sub>0</sub>/<i>λ</i> + <i>φ</i><sub>0</sub></p><p class="law"><i>I</i>/<i>I</i><sub>max</sub> = (1 + cos <i>Δφ</i>)/2</p><p>Gleiche kohärente Armamplituden. Bei gleicher Phase helle bzw. laute Mitte. Keine absolute Leistung oder Dämpfung.</p>';
 }
-let off=document.createElement("canvas");off.width=off.height=901;let ctx=off.getContext("2d"),radCache=null,ringKey="",ringURL="";
+// Persistent visible canvas: no asynchronous SVG <image>, PNG encoding or decoding.
+// The sampling grid corresponds to physical screen pixels; the local linear
+// phase integral gives a box-averaged intensity rather than moiré from point samples.
+const screenCanvas=$("ringCanvas"),screenCtx=screenCanvas.getContext("2d",{alpha:false});
+let ringKey="",ringDrawCount=0;
 function hue(l){return l<450?[130,87,206]:l<495?[65,149,225]:l<570?[60,191,117]:l<590?[216,204,37]:l<625?[237,148,59]:[239,69,69]}
-function ringRaster(){
- let key=[p.w,p.d,p.a,p.r,p.p].join(";");if(key===ringKey)return ringURL;
- let N=off.width,w=wavelength(1,p),d=displacement(1,p),a=p.a/100,R=p.r/100,col=hue(p.w),bg=[16,20,28],im=ctx.createImageData(N,N),b=im.data;
- if(!radCache){radCache=new Float64Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)radCache[y*N+x]=Math.hypot(2*x/(N-1)-1,2*y/(N-1)-1)}
- for(let i=0;i<radCache.length;i++){let rr=radCache[i],j=i*4;if(rr>1){b[j]=b[j+1]=b[j+2]=255;b[j+3]=255;continue}let I=ringCurve(rr*R,a,d,w,p.p);for(let k=0;k<3;k++)b[j+k]=Math.round(bg[k]+(col[k]-bg[k])*I);b[j+3]=255}
- ctx.putImageData(im,0,0);ringKey=key;ringURL=off.toDataURL();return ringURL;
+function sincPixel(q){return Math.abs(q)<1e-8?1:Math.sin(Math.PI*q)/(Math.PI*q)}
+function pixelIntensity(x,y,a,d,w,phase,pixel){
+ let rr=x*x+y*y,h1=Math.sqrt((a+d)*(a+d)+rr),h2=Math.sqrt((a-d)*(a-d)+rr);
+ let delta=4*a*d/(h1+h2),q=delta/w+phase/360;
+ let factor=-delta*pixel/(w*h1*h2);
+ // Smooth isotropic Nyquist taper: a box filter alone does not remove all
+ // aliased frequencies. Preserve resolved rings; never invent coarse rings
+ // where the actual fringe spacing is below two physical display pixels.
+ let spatialFrequency=Math.hypot(factor*x,factor*y),t=clamp((.5-spatialFrequency)/.15,0,1),band=t*t*(3-2*t);
+ return clamp(.5+.5*Math.cos(2*Math.PI*(q-Math.floor(q)))*sincPixel(factor*x)*sincPixel(factor*y)*band,0,1)
+}
+function renderRing(g){
+ const frame=$("ringFrame").getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);
+ // Align the CSS canvas edges with physical pixel boundaries, so the browser
+ // never has to resize an old fixed raster to the device's actual pixel grid.
+ const left=Math.round((frame.left+g.l)*dpr),top=Math.round((frame.top+g.t)*dpr);
+ const n=Math.max(2,Math.round(Math.min(g.r-g.l,g.b-g.t)*dpr));
+ screenCanvas.style.left=(left/dpr-frame.left)+"px";screenCanvas.style.top=(top/dpr-frame.top)+"px";
+ screenCanvas.style.width=(n/dpr)+"px";screenCanvas.style.height=(n/dpr)+"px";
+ let R=p.r/100,a=p.a/100,d=displacement(1,p),w=wavelength(1,p),pixel=2*R/n,key=[n,p.w,p.d,p.a,p.r,p.p].join(";"),bg=[16,20,28],col=hue(p.w);
+ let rStar=Math.min(R,a/Math.sqrt(2)),h1=Math.hypot(a+d,rStar),h2=Math.hypot(a-d,rStar),maxCycles=Math.abs(pathDifference(rStar,a,d)*rStar*pixel/(w*h1*h2));
+ $("screenNote").textContent=maxCycles>.5?"Dichte Ringe: Auflösungsgrenze, nicht auflösbare Strukturen geglättet.":"Schirmbild: Intensität pro Bildpixel gemittelt.";
+ screenCanvas.dataset.pixelM=pixel;screenCanvas.dataset.dpr=dpr;screenCanvas.dataset.cycles=maxCycles;screenCanvas.dataset.center=intensity(2*d,w,p.p);
+ if(key===ringKey&&screenCanvas.width===n&&screenCanvas.height===n)return;
+ if(screenCanvas.width!==n||screenCanvas.height!==n){screenCanvas.width=n;screenCanvas.height=n}
+ const im=screenCtx.createImageData(n,n),buf=im.data,last=n-1,half=Math.floor(last/2);
+ // Radial field and separable pixel averaging are invariant under x/y reflections.
+ // Compute one quadrant and assign its exact mirrors, centering the pattern.
+ for(let y=0;y<=half;y++)for(let x=0;x<=half;x++){
+   let xx=(x+.5-n/2)*pixel,yy=(y+.5-n/2)*pixel,r=Math.hypot(xx,yy),cover=clamp(.5+(R-r)/pixel,0,1),I=cover>0?pixelIntensity(xx,yy,a,d,w,p.p,pixel):0;
+   let red=Math.round(255+(bg[0]+(col[0]-bg[0])*I-255)*cover),green=Math.round(255+(bg[1]+(col[1]-bg[1])*I-255)*cover),blue=Math.round(255+(bg[2]+(col[2]-bg[2])*I-255)*cover);
+   for(let j of [(y*n+x)*4,(y*n+last-x)*4,((last-y)*n+x)*4,((last-y)*n+last-x)*4]){buf[j]=red;buf[j+1]=green;buf[j+2]=blue;buf[j+3]=255}
+ }
+ screenCtx.putImageData(im,0,0);ringKey=key;screenCanvas.dataset.draws=++ringDrawCount;
 }
 function ringPlot(){
- let svg=$("ring"),R=p.r,g=graphBase(svg,-R,R,-R,R,it("x")+" / cm",it("y")+" / cm",true),s=g.s,uri=ringRaster();
- s+='<image x="'+g.l+'" y="'+g.t+'" width="'+(g.r-g.l)+'" height="'+(g.b-g.t)+'" href="'+uri+'"/>';
- s+=line([g.l,g.Y(0)],[g.r,g.Y(0)],"white",.8,"4 4");
+ let svg=$("ring"),R=p.r;
+ if(svg.clientWidth<100||svg.clientHeight<100)return;
+ let g=graphBase(svg,-R,R,-R,R,it("x")+" / cm",it("y")+" / cm",true,false);
+ renderRing(g);
+ let s=g.s+line([g.l,g.Y(0)],[g.r,g.Y(0)],"white",.8,"4 4");
  svg.innerHTML=s;svg.dataset.center=intensity(2*displacement(1,p),wavelength(1,p),p.p);svg.dataset.radius=R;
 }
 function virtualSources(){
@@ -141,10 +175,10 @@ function radialPlot(){
 }
 function draw(){
  let laser=mode===1;$("titleB").textContent=laser?"Schirmbild – normierte Intensität":"Wellenlängenmessung";$("titleC").textContent=laser?"Virtuelle Quellen und Messpunkt":"Intensität beim Spiegelweg";$("titleD").textContent=laser?"Radialer Schnitt – Schirmbild":"Auswertung und Modell";
- $("measure").hidden=laser;$("ring").toggleAttribute("hidden",!laser);$("legendC").hidden=laser;$("explain").hidden=laser;$("chartD").toggleAttribute("hidden",!laser);$("legendD").hidden=!laser;
+ $("measure").hidden=laser;$("ringFrame").hidden=!laser;$("screenNote").hidden=!laser;$("legendC").hidden=laser;$("explain").hidden=laser;$("chartD").toggleAttribute("hidden",!laser);$("legendD").hidden=!laser;
  drawSetup();if(laser){ringPlot();virtualSources();radialPlot()}else{measure();phasePlot();explain()}
  let n=fringes(displacement(mode,p),marker*SCALE[mode],wavelength(mode,p));$("info").textContent=(msg?msg+" ":"")+"Seit Messnullpunkt: "+Math.abs(n)+" vollständige Zyklen.";
 }
-let resizePending=false;new ResizeObserver(()=>{if(!resizePending){resizePending=true;requestAnimationFrame(()=>{resizePending=false;draw()})}}).observe($("setup"));buildControls();draw();
-window.if05={pathDifference,intensity,ringCurve,fringes,lastEqualPhase,wavelength,displacement,snapshot:()=>({mode,p:{...p},marker,running,speed}),rasterPixel:(x,y)=>Array.from(ctx.getImageData(x,y,1,1).data)};
+let resizePending=false;function onResize(){if(!resizePending){resizePending=true;requestAnimationFrame(()=>{resizePending=false;draw()})}}const resizeObserver=new ResizeObserver(onResize);resizeObserver.observe($("setup"));resizeObserver.observe($("ringFrame"));window.addEventListener("resize",onResize);buildControls();draw();
+window.if05={pathDifference,intensity,ringCurve,fringes,lastEqualPhase,wavelength,displacement,snapshot:()=>({mode,p:{...p},marker,running,speed}),rasterPixel:(x,y)=>Array.from(screenCtx.getImageData(x,y,1,1).data),pixelIntensity};
 </script></body></html>

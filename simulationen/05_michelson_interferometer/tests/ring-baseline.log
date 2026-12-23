@@ -1,0 +1,13 @@
+BROWSER 158.0.8127.0
+BASELINE 1024x768_DPR1 Standard {'n': 153, 'rmse': 0.029097912259887358, 'max': 0.08708962181972046, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0}
+BASELINE 1024x768_DPR1 Dicht {'n': 153, 'rmse': 0.13190581863718792, 'max': 0.3732678222180476, 'contrast': 0.8227948504138787, 'lost_n': 145, 'lost_max': 0.3842970164127804, 'resolved_n': 2, 'resolved_contrast': 0.4970611564196953}
+BASELINE 1024x768_DPR1 KleinerRadius {'n': 153, 'rmse': 0.0015732322837927878, 'max': 0.00359656064851388, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006}
+BASELINE 1024x768_DPR1_25 Standard {'n': 153, 'rmse': 0.04280532607907751, 'max': 0.09899864139300468, 'contrast': 0.9958558659010239, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.9958558659010239}
+BASELINE 1024x768_DPR1_25 Dicht {'n': 153, 'rmse': 0.18476485772760398, 'max': 0.5764021502569651, 'contrast': 0.6970652240232666, 'lost_n': 141, 'lost_max': 0.32737090443165406, 'resolved_n': 3, 'resolved_contrast': 0.05788199882039502}
+BASELINE 1024x768_DPR1_25 KleinerRadius {'n': 153, 'rmse': 0.0014606591763519834, 'max': 0.003361558951858412, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006}
+BASELINE 1024x768_DPR1_5 Standard {'n': 153, 'rmse': 0.042755877771802155, 'max': 0.10326179977330568, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0}
+BASELINE 1024x768_DPR1_5 Dicht {'n': 153, 'rmse': 0.2041863705269828, 'max': 0.5718981158476065, 'contrast': 0.7093493868087617, 'lost_n': 133, 'lost_max': 0.29501311802151764, 'resolved_n': 5, 'resolved_contrast': 0.31849335963716974}
+BASELINE 1024x768_DPR1_5 KleinerRadius {'n': 153, 'rmse': 0.0015380955885263442, 'max': 0.003784981262384246, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006}
+BASELINE 1024x768_DPR2 Standard {'n': 153, 'rmse': 0.04420901977173963, 'max': 0.10268364975406002, 'contrast': 1.0, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 1.0}
+BASELINE 1024x768_DPR2 Dicht {'n': 153, 'rmse': 0.37647852438787277, 'max': 0.7903588823893046, 'contrast': 0.9626593992149525, 'lost_n': 111, 'lost_max': 0.4963798328214932, 'resolved_n': 12, 'resolved_contrast': 0.9120787488051414}
+BASELINE 1024x768_DPR2 KleinerRadius {'n': 153, 'rmse': 0.0015685367654994227, 'max': 0.004224540375709851, 'contrast': 0.25061790340265006, 'lost_n': 0, 'lost_max': 0, 'resolved_n': 153, 'resolved_contrast': 0.25061790340265006}

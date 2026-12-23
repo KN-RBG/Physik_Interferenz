@@ -1,18 +1,25 @@
 # IF05 – HTML-Testbericht: Michelson-Interferometer
 
-HTML SHA-256: d39ca3b81a1e303786618b074b0723cbc81d2fb1feae280f23edc055b481ef9f
+HTML SHA-256: 41ac50926af1fc2ee77cf5a76bbf0dbedeca1a3410ce2eac4afb62a94b45c9eb
 
-## Tatsächlich durchgeführt
+## Korrektur des Laser-Schirmbilds
+
+- Alte freigegebene Prüfversion (SHA d39ca3b81a1e303786618b074b0723cbc81d2fb1feae280f23edc055b481ef9f) im tatsächlichen Chromium nachgeprüft. Bei 1024×768, λ = 380 nm, Δs = 120 µm, a = 20 cm, Schirmradius 15 cm entstand reproduzierbar ein kreuzförmiges Moiré. Bei DPR 1/1,25/1,5/2 betrug die RMSE der tatsächlich sichtbaren Intensität gegen unabhängige 20×20-Pixelquadratur 0,132–0,376; bei Standardwerten 0,029–0,044. Vollständig unsichtbares Schirmbild auf Linux nicht reproduziert. Das wiederholte asynchrone Ersetzen des SVG-PNG-Bilds ist ein plausibler separater Browser-Fehlmechanismus.
+- Ersetzt durch dauerhaftes sichtbares Canvas ohne PNG-Encoding, Daten-URI oder asynchrones Bilddekodieren. DPR- und größenabhängige exakte Pixelrasterung, lokale analytische Pixelmittelung der unveränderten Intensität und glatte isotrope Nyquist-Glättung für nicht auflösbare Ringdichten. Schirm zeigt bei Standardwerten kontrastreiche konzentrische Ringe, bei sehr dichten Mustern korrekt geglätteten mittleren Helligkeitswert außerhalb des auflösbaren Zentrums. Expliziter Hinweis zur Auflösungsgrenze.
+- 213/213 tatsächliche Prüfungen des sichtbaren Schirmbildes an allen Kombinationen aus 1024×768, 1366×768, 1920×1080 und DPR 1/1,25/1,5/2: Standard, dichtes Muster, kleiner Schirmradius und wechselnde Parameter; Gerätepixelgröße, dauerhaftes Canvas, tatsächliche Screenshot-Pixel, Pixelmittelung, wiederholte Moduswechsel, gleichmäßig hell/dunkel, Animation, Pause und Resize. Bildschirmaufnahme-Pixel gegen unabhängige 20×20-Subpixelquadratur und separat gegen **tatsächlich sichtbare** Canvas-RGB-Werte geprüft; die von Chromium beobachtete Rundung des Canvas-Ursprungs um höchstens ein Gerätepixel wurde über exakt übereinstimmende RGB-Werte gemessen. 36 Kernfälle mit 5.508 tatsächlichen Screenshot-Pixelproben: maximale RMSE 0,0014001, maximaler Intensitätsfehler 0,006317 zur unabhängigen pixelintegrierten, Nyquist-geglätteten Referenz (für hochdichte Muster bewusst anderes Darstellungsverfahren als vorher); nach gemessener Zuordnung exakt gleiche sichtbare RGB-Werte (RMSE 0), voller Standardkontrast 1,0 in allen zwölf Geometrien und maximale Abweichung vom Mittelwert in nicht auflösbaren Bereichen 0,0006814. 16 weitere tatsächliche Fenstergrößenwechsel bestanden. 29 Vorher-/Nachher- und GUI-Screenshots visuell geprüft.
+- Physikmodell, freigegebener Python-Code und sonstige Funktionen unverändert. Der Nyquist-Filter ist nur eine Bildschirmdarstellung; die exakte Intensitätsberechnung und der radiale Schnitt bleiben unverändert. Bildschirmgröße und DPI unter Linux emuliert; natives Windows nicht verfügbar. Vorher-/Nachher-Screenshots und Prüfprotokolle vorhanden.
+
+## Tatsächlich durchgeführt – vollständige Regression
 
 - 55/55 tatsächliche Offline-Chromium-Prüfgruppen bestanden. Python-SHA unverändert b63cb63585a95e091d475e29eaf3f8dc0c8ea538967ebd43e365cdd56224c7b4.
 - 1.575 unabhängige 60-stellige Dezimal-Geometrie-/Intensitätsfälle und direkte Python-Parität, inkl. gleichen Armen, Vorzeichenwechsel und Δs bis 10⁻¹² m. Maximale absolute Wegabweichung 5,42 · 10⁻²⁰ m, normierte Intensitätsabweichung 4,02 · 10⁻¹³ zur unabhängigen Referenz bzw. 3,56 · 10⁻¹³ zur Python-Version.
 - 1.350 vorwärts/rückwärts gerichtete Messzyklen-Fälle unabhängig und gegen Python geprüft, inklusive Bruchteilen und Wellenlängenrekonstruktion.
 - Reale Interaktionen: beide Modi, zehn vollständige Zyklen, virtuelle λ-Messung, Messnullpunkt, Phase, Slider per Maus/Tastatur, direkte Dezimalkomma-Eingaben, ungültige Werte, Begrenzung, Start/Pause/Anfang/Startwerte, automatische Endlage, Ring-Raster (homogen hell/dunkel), radiales Diagramm, Umpolung der virtuellen Quellen und extreme Ringparameter, Laser-Zeitsteuerung.
-- Layout: 1024×768 DPR 1/2, 1366×768 DPR 1/1,25, 1920×1080/1, 1280×720/1,5, zusätzlich 390×844/2. Kein horizontaler Überlauf, PC-Ansichten vollständig. Alle 15 finalen Screenshots visuell geprüft..
+- Layout: 1024×768 DPR 1/2, 1366×768 DPR 1/1,25, 1920×1080/1, 1280×720/1,5, zusätzlich 390×844/2. Kein horizontaler Überlauf, PC-Ansichten vollständig. Alle 15 finalen Funktions-Screenshots visuell geprüft; zusätzliche Vorher-/Nachher-Pixelbelege zur Schirmbildkorrektur..
 - Eine visuelle Zwischenprüfung entdeckte, dass beim Moduswechsel mit fokussiertem Eingabefeld ein alter Focusout-Handler den neuen Zustand verändern konnte; Aufbau-/Elementidentitätsprüfung korrigiert und explizit in allen Bildschirmgrößen erneut geprüft. Legenden an tatsächliche Marker angepasst. Keine externen Anfragen oder JS-Laufzeitfehler in finalem Test.
 
 ## Theoretische Prüfung und Abweichungen
 
-Exakte stabilisierte euklidische Wegdifferenz, normierte Intensität und Messzyklen entsprechen Python. HTML verwendet SVG und ein 901×901 Canvas-Bild; Kurvendarstellung und Layoutraster differieren geringfügig vom Python-Fenster. Keine fachliche Modellabweichung. Keine realen Verluste/Kohärenzlänge, keine kalibrierte Farbe oder absolute Intensität. Kein nativer Windows-, Firefox- oder Safari-Test; Chromium/Linux tatsächlich offline. Kein QR-/Portal-/Live-Deployment.
+Exakte stabilisierte euklidische Wegdifferenz, normierte Intensität und Messzyklen entsprechen Python. HTML verwendet SVG und ein direkt sichtbares DPR-abhängiges Canvas mit Pixelmittelung/Nyquist-Glättung; Kurvendarstellung und Layoutraster differieren geringfügig vom Python-Fenster. Keine fachliche Modellabweichung. Keine realen Verluste/Kohärenzlänge, keine kalibrierte Farbe oder absolute Intensität. Kein nativer Windows-, Firefox- oder Safari-Test; Chromium/Linux tatsächlich offline. Kein QR-/Portal-/Live-Deployment.
 
 Empfohlener nächster Schritt: Persönliche Prüfung der HTML-Testversion.
