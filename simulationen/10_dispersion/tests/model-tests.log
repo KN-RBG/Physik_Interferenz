@@ -1,0 +1,11 @@
+test_const (__main__.ModelTests.test_const) ... ok
+test_dispersion (__main__.ModelTests.test_dispersion) ... ok
+test_grating (__main__.ModelTests.test_grating) ... ok
+test_medium (__main__.ModelTests.test_medium) ... ok
+test_snell (__main__.ModelTests.test_snell) ... ok
+test_tir (__main__.ModelTests.test_tir) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.021s
+
+OK

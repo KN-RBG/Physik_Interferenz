@@ -1,0 +1,172 @@
+[
+  {
+    "name": "Tk-Start, alle Startparameter",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Vier Diagramme und zwei gemeinsame Kurven",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Normale Dispersion: Prisma blau, Gitter rot stärker",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe nref",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe B",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe A",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe inc",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe g",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Wert verworfen m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Wert verworfen lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Wert verworfen B",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron nref",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron B",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron A",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron inc",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron g",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron m",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Medienwerte korrekt",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Dispersion aus, B gesperrt und Prisma konstant",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Dispersion wieder an, B-Wert erhalten",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Gitterordnung 0: weiß und Winkel null",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Nicht vorhandene Gitterordnung",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Totalreflexion: kein Austrittsstrahl, gestrichelte Reflexion",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Vollständiger Reset",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Minimum bei 550 nm: symmetrischer Durchgang",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ausgewählte Wellenlänge per Diagrammklick",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Alle Bedienelemente in 1000×690 sichtbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Achsenbeschriftungen in 1000×690 innerhalb der Figur",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Alle Bedienelemente in 1880×1020 sichtbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Achsenbeschriftungen in 1880×1020 innerhalb der Figur",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Keine Tk-Callback-Ausnahmen",
+    "passed": true,
+    "detail": "[]"
+  }
+]

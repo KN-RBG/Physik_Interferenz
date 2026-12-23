@@ -1,0 +1,42 @@
+OK Tk-Start, alle Startparameter 
+OK Vier Diagramme und zwei gemeinsame Kurven 
+OK Normale Dispersion: Prisma blau, Gitter rot stärker 
+SCREEN IF10_Start_1366x768.png 1326 722
+OK Zahleingabe lam 
+OK Zahleingabe nref 
+OK Zahleingabe B 
+OK Zahleingabe A 
+OK Zahleingabe inc 
+OK Zahleingabe g 
+OK Zahleingabe m 
+OK Ungültiger Wert verworfen m 
+OK Ungültiger Wert verworfen lam 
+OK Ungültiger Wert verworfen B 
+OK Slider synchron lam 
+OK Slider synchron nref 
+OK Slider synchron B 
+OK Slider synchron A 
+OK Slider synchron inc 
+OK Slider synchron g 
+OK Slider synchron m 
+OK Medienwerte korrekt 
+SCREEN IF10_Rot_1366x768.png 1326 722
+OK Dispersion aus, B gesperrt und Prisma konstant 
+SCREEN IF10_Konstant_1366x768.png 1326 722
+OK Dispersion wieder an, B-Wert erhalten 
+OK Gitterordnung 0: weiß und Winkel null 
+SCREEN IF10_Nullordnung_1366x768.png 1326 722
+OK Nicht vorhandene Gitterordnung 
+OK Totalreflexion: kein Austrittsstrahl, gestrichelte Reflexion 
+SCREEN IF10_Totalreflexion_1366x768.png 1326 722
+OK Vollständiger Reset 
+OK Minimum bei 550 nm: symmetrischer Durchgang 
+OK Ausgewählte Wellenlänge per Diagrammklick 
+SCREEN IF10_Kompakt_1000x690.png 1000 690
+OK Alle Bedienelemente in 1000×690 sichtbar 
+OK Achsenbeschriftungen in 1000×690 innerhalb der Figur 
+SCREEN IF10_Breit_1920x1080.png 1880 1020
+OK Alle Bedienelemente in 1880×1020 sichtbar 
+OK Achsenbeschriftungen in 1880×1020 innerhalb der Figur 
+OK Keine Tk-Callback-Ausnahmen []
+FINAL 34/34
