@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 – Michelson-Interferometer | Physik Kursstufe</title><style>
+:root{font:15px/1.35 Arial,"DejaVu Sans",sans-serif;color:#253946;background:#f5f7fa;--ink:#253946;--navy:#193c58;--blue:#246da3;--green:#21815e;--red:#c83d42;--muted:#6e8492;--grid:#d9e3eb;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:.55rem clamp(.8rem,2.7vw,2rem) .6rem}header a{color:#c5eafa;font-size:.81rem}h1{font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.16;margin:.18rem 0 0;font-weight:650}header small{font-size:.77rem}main{max-width:1600px;margin:.6rem auto;padding:0 .85rem}button,select,input{font:inherit;color:inherit}button{border:1px solid #afc2d0;background:#eef5fa;border-radius:5px;padding:.4rem .55rem;cursor:pointer;line-height:1.25}button:hover:not(:disabled){background:#dcebf4}button.primary{color:white;background:#1759a7;border-color:#1759a7}button.primary:hover{background:#124a8b}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1759a7;outline-offset:2px}input[type=range]{accent-color:#1759a7;width:100%;margin:0;min-width:0}input[type=text],select{border:1px solid #afc2d0;border-radius:4px;padding:.23rem .36rem;background:white;min-width:0}input[type=text]{text-align:right;width:100%;font-variant-numeric:tabular-nums}i{font-style:italic;font-weight:normal}sub,sup{font-size:.72em;line-height:0}sub{vertical-align:-.28em}sup{vertical-align:.48em}.vec{display:inline-block;position:relative;font-style:italic;line-height:1.15}.vec:before{content:"";position:absolute;left:0;right:0;top:-.12em;border-top:1px solid}.vec:after{content:"";position:absolute;right:0;top:-.23em;width:.22em;height:.22em;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}.panel{background:white;border:1px solid var(--border);border-radius:8px;min-width:0;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.32rem}h2{font-size:1.03rem;line-height:1.25;margin:0;color:var(--navy);font-weight:bold}.experiment{display:grid;grid-template-columns:minmax(265px,24fr) minmax(0,76fr);gap:.65rem;align-items:stretch;min-height:0}.col{display:flex;flex-direction:column;gap:.65rem;min-width:0;min-height:0}.grow{flex:1;min-height:0}.row{display:grid;grid-template-columns:minmax(0,1fr) 4.7rem;align-items:center;gap:.18rem .45rem;margin:.11rem 0}.row label{grid-column:1/-1}.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin-top:.18rem}.buttons.single{grid-template-columns:1fr}.hint{font-size:.82rem;color:var(--muted);margin:0;line-height:1.35}.read{font-variant-numeric:tabular-nums;line-height:1.45}.law{font-size:1.15rem;color:var(--navy);margin:.35rem 0 .4rem}.measure{margin:.25rem 0;line-height:1.45}.explain{margin:.3rem 0;line-height:1.45}.graphic{display:block;width:100%;height:0;min-height:120px;flex:1}.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.22fr) minmax(0,1fr);gap:.65rem;min-height:0}.plots .panel{min-height:0}.plots h2{font-size:.95rem}.mode{width:100%;font-size:.95rem}footer{margin-top:.45rem;background:#e6eef4;color:var(--muted);padding:.35rem .6rem;font-size:.79rem;min-height:2rem}svg text{user-select:none;pointer-events:none}svg{overflow:hidden}[hidden]{display:none!important}.green{color:var(--green)}.blue{color:var(--blue)}.red{color:var(--red)}
+@media(min-width:861px) and (max-height:850px){:root{font-size:14px}header{padding:.35rem 1rem}main{margin:.4rem auto}.panel{padding:.4rem .65rem;gap:.24rem}.experiment,.col,.plots{gap:.45rem}.graphic{min-height:110px}.row{margin:.06rem 0}.buttons{margin-top:.12rem}.hint{font-size:.77rem;line-height:1.3}button{padding:.3rem .35rem}footer{margin-top:.3rem}}
+@media(min-width:861px) and (min-height:681px){body{height:100vh;display:flex;flex-direction:column}header{flex:none}main{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}.experiment{flex:1;min-height:0}footer{flex:none}}
+@media(min-width:861px) and (max-height:680px){.graphic{height:230px;flex:none}}
+@media(max-width:860px){.experiment{grid-template-columns:1fr}.graphic{height:265px;flex:none}.plots{grid-template-rows:auto;gap:.45rem}.grow{flex:none}}
+@media(max-width:540px){main{padding:0 .45rem}.panel{padding:.55rem}.plots{grid-template-columns:1fr}.buttons button{font-size:.86rem}.graphic{height:250px}.law{font-size:1rem}}
+
+.experiment{grid-template-columns:minmax(255px,22fr) minmax(0,78fr)}.col .panel{gap:.23rem}.read p{margin:.4rem 0}.read .law{margin:.35rem 0}.plottext{font-size:.92rem;line-height:1.4}.quad{flex:1;min-height:0}.measure{margin:.32rem 0}.plottext p{margin:.4rem 0}.diagramLegend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.78rem;color:var(--ink)}.swatch{display:inline-block;width:1em;height:3px;vertical-align:middle;margin-right:.25rem;background:var(--blue)}.status{font-size:.79rem;min-height:1.1em}.graphic{min-height:120px}.mode{font-size:.9rem}.buttons button{white-space:nowrap}.plots .panel{overflow:hidden}.row{grid-template-columns:minmax(0,1fr) 5.4rem}
+@media(min-width:861px) and (max-height:850px){.read p{margin:.24rem 0}.plottext p{margin:.25rem 0}.graphic{min-height:105px}.row{margin:.04rem 0}.panel{padding:.38rem .55rem}.buttons{margin-top:.1rem}}
+@media(max-width:860px){.experiment{grid-template-columns:1fr}.quad{min-height:230px}.plots{grid-template-rows:auto}.graphic{height:250px;min-height:250px}.plots .panel{min-height:245px}}
+</style></head>
+<body><header><a href="https://kn-rbg.github.io/Physik_Simulationen/" rel="noopener">← Physik-Simulationen</a><h1>05 – Michelson-Interferometer</h1><small>Kursstufe JG1/JG2 · Interferenzphänomene · Doppelter Spiegelweg und Interferenzringe</small></header>
+<main><section class="experiment">
+<div class="col"><section class="panel"><h2>Versuch</h2><select id="mode" class="mode" aria-label="Versuch"><option value="0">1 · Ultraschall – Mitte</option><option value="1">2 · Laser – Interferenzringe</option></select><h2>Versuchsparameter</h2><div id="parameters"></div><h2>Animation und Messung</h2><div id="animControls"></div><div class="buttons"><button id="play" class="primary">Start</button><button id="rewind">Anfang</button><button id="reset">Startwerte</button></div><div class="buttons single"><button id="mark">Messnullpunkt setzen</button></div><p class="hint">Tempo 1: ein Intensitätszyklus je Sekunde. Direktes Verschieben auch zurück. Gleiche kohärente Armamplituden.</p><p id="info" class="hint green status" role="status"></p></section></div>
+<section class="plots">
+<section class="panel"><h2>Strahlengang – schematisch</h2><svg id="setup" class="graphic" role="img" aria-label="Michelson-Strahlengang"></svg></section>
+<section class="panel"><h2 id="titleB">Wellenlängenmessung</h2><div id="measure" class="read quad"></div><svg id="ring" class="graphic" role="img" aria-label="Interferenzringe auf Schirm" hidden></svg></section>
+<section class="panel"><h2 id="titleC">Intensität beim Spiegelweg</h2><div id="legendC" class="diagramLegend"></div><svg id="chartC" class="graphic" role="img" aria-label="Messkurve oder virtuelle Quellen"></svg></section>
+<section class="panel"><h2 id="titleD">Auswertung und Modell</h2><div id="explain" class="plottext quad"></div><div id="legendD" class="diagramLegend" hidden></div><svg id="chartD" class="graphic" role="img" aria-label="Radialer Schnitt" hidden></svg></section>
+</section></section><footer>Idealisierte kohärente Armbeiträge · Keine absolute Leistungs- oder Dämpfungsrechnung.</footer></main>
+<script>"use strict"; const $=id=>document.getElementById(id),BLUE="#246da3",RED="#c83d42",GREEN="#21815e",INK="#253946",GRAY="#6e8492",NAVY="#16384d",GRID="#d9e3eb",BORDER="#d4dfe8",GOLD="#c58b30";
+function fmt(v,d=3){if(!Number.isFinite(v))return "—";if(Math.abs(v)<5e-14)v=0;return Number(v.toFixed(d)).toString().replace(".",",").replace("-","−")}
+function sci(v,d=3){if(!Number.isFinite(v))return "undefiniert";if(v===0)return "0";let e=Math.floor(Math.log10(Math.abs(v)));return e>=-2&&e<=3?fmt(v,d):fmt(v/10**e,d)+" · 10<sup>"+fmt(e,0)+"</sup>"}
+function parse(s){s=String(s).trim().replaceAll("−","-").replaceAll(",",".");if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)||!Number.isFinite(Number(s)))throw Error("Ungültige Eingabe");return Number(s)}
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),roundEven=q=>{const a=Math.floor(q);return q-a===.5?a+(a%2):Math.round(q)};
+function dims(svg){return [Math.max(100,svg.clientWidth),Math.max(100,svg.clientHeight)]}
+function txt(x,y,s,c=GRAY,size=11,anchor="middle",extra=""){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" '+extra+'>'+s+'</text>'}
+function it(s){return '<tspan font-style="italic">'+s+'</tspan>'}
+function sub(s){return '<tspan baseline-shift="sub" font-size="9">'+s+'</tspan>'}
+function line(a,b,c=INK,w=1.5,dash=""){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function path(points,c=INK,w=1.5,dash="",fill="none"){return '<path d="'+points.map((a,i)=>(i?'L':'M')+a[0].toFixed(2)+' '+a[1].toFixed(2)).join(' ')+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function circle(x,y,r,fill="none",stroke=INK,sw=1,dash=""){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function arrow(a,b,c,w=1.5){let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<.3)return "";let h=Math.min(7,l*.48),q=h*.45,ux=dx/l,uy=dy/l,base=[b[0]-h*ux,b[1]-h*uy];return line(a,base,c,w)+'<polygon points="'+b.join(',')+' '+[base[0]-q*uy,base[1]+q*ux].join(',')+' '+[base[0]+q*uy,base[1]-q*ux].join(',')+'" fill="'+c+'"/>'}
+function niceStep(span,n){const raw=span/n,e=10**Math.floor(Math.log10(raw));return ([1,2,2.5,5,10].find(a=>a*e>=raw)||10)*e}
+function ticks(lo,hi,n){let step=niceStep(hi-lo,n),a=[];for(let x=Math.ceil((lo-1e-12)/step)*step;x<=hi+1e-10;x+=step){a.push(Math.abs(x)<1e-14?0:x);if(a.length>50)break}return a}
+function graphBase(svg,xlo,xhi,ylo,yhi,xlabel,ylabel,equal=false){let [w,h]=dims(svg),l=47,r=w-16,t=12,b=h-34;if(equal){let scale=Math.min((r-l)/(xhi-xlo),(b-t)/(yhi-ylo)),neww=scale*(xhi-xlo),newh=scale*(yhi-ylo);l+=(r-l-neww)/2;r=l+neww;t+=(b-t-newh)/2;b=t+newh}
+ let X=x=>l+(x-xlo)/(xhi-xlo)*(r-l),Y=y=>b-(y-ylo)/(yhi-ylo)*(b-t);svg.setAttribute("viewBox","0 0 "+w+" "+h);let s="";
+ for(let y of ticks(ylo,yhi,4))s+=line([l,Y(y)],[r,Y(y)],GRID,.8)+txt(l-7,Y(y)+4,fmt(y,3),INK,10,"end");
+ for(let x of ticks(xlo,xhi,5))s+=line([X(x),t],[X(x),b],GRID,.8)+txt(X(x),b+14,fmt(x,3),INK,10);
+ s+=line([l,t],[l,b],"#a7b6c3")+line([l,b],[r,b],"#a7b6c3")+txt((l+r)/2,b+28,xlabel,INK,12)+txt(l-34,(t+b)/2,ylabel,INK,11,"middle",'transform="rotate(-90 '+(l-34)+' '+((t+b)/2)+')"');
+ return {w,h,l,r,t,b,X,Y,s,scale:(r-l)/(xhi-xlo)}
+}
+const PARAMS=[
+ [["w","Wellenlänge","λ","mm",4,15,.025,8.575],["d","Spiegelverschiebung","Δs","mm",-60,60,.025,0],["p","Bezugsphase","φ<sub>0</sub>","°",-180,180,5,0]],
+ [["w","Wellenlänge","λ","nm",380,780,1,633],["d","Spiegelverschiebung","Δs","µm",-120,120,.025,25],["a","Schirmabstand","a","cm",20,80,1,35],["r","Schirmradius","ρ<sub>max</sub>","cm",5,15,.5,12],["p","Bezugsphase","φ<sub>0</sub>","°",-180,180,5,0]]
+];const SPEED=["speed","Wiedergabetempo","","×",.25,2,.25,1], SCALE=[1e-3,1e-6],C_SOUND=343;
+function seq(a,b,n){return Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1))}
+function defaults(m){return Object.fromEntries(PARAMS[m].map(x=>[x[0],x[7]]))}
+function wavelength(m,p){return p.w*(m===0?1e-3:1e-9)}
+function displacement(m,p){return p.d*SCALE[m]}
+function pathDifference(r,a,d){if(a<=Math.abs(d))throw Error("Quellen müssen vor Schirm liegen");return 4*a*d/(Math.hypot(a+d,r)+Math.hypot(a-d,r))}
+function intensity(delta,w,p=0){if(w<=0)throw Error("Wellenlänge");let q=delta/w+p/360;q=q-Math.floor(q);return Math.cos(Math.PI*q)**2}
+function ringCurve(r,a,d,w,p=0){return intensity(pathDifference(r,a,d),w,p)}
+function fringes(d,d0,w){let c=2*(d-d0)/w;return (c>=0?1:-1)*Math.floor(Math.abs(c)+1e-10)}
+function lastEqualPhase(d,d0,w){let n=fringes(d,d0,w);return [n,d0+n*w/2]}
+let mode=0,p=defaults(mode),marker=p.d,running=false,speed=1,last=performance.now(),raf=0,prevDraw=0,msg="",building=false;
+function value(k){return k==="speed"?speed:p[k]}
+function row([k,d,s,u,lo,hi,st]){let v=value(k);return '<div class="row"><label id="'+k+'-label" for="'+k+'-range">'+d+(s?' <i>'+s+'</i>':'')+' / '+u+'</label><input id="'+k+'-range" type="range" min="'+lo+'" max="'+hi+'" step="any" value="'+v+'" aria-labelledby="'+k+'-label"><input id="'+k+'-field" type="text" inputmode="decimal" value="'+fmt(v,5)+'" aria-labelledby="'+k+'-label"></div>'}
+function buildControls(){
+ building=true;$("mode").value=mode;$("parameters").innerHTML=PARAMS[mode].map(row).join("");$("animControls").innerHTML=row(SPEED);
+ for(let [k,d,s,u,lo,hi,st] of [...PARAMS[mode],SPEED]){
+  const r=$(k+"-range"),e=$(k+"-field");
+  r.addEventListener("input",()=>change(k,clamp(lo+roundEven((+r.value-lo)/st)*st,lo,hi)));
+  r.addEventListener("keydown",ev=>{let v=+r.value,delta=({ArrowLeft:-st,ArrowDown:-st,ArrowRight:st,ArrowUp:st,PageUp:10*st,PageDown:-10*st})[ev.key];if(delta!==undefined||ev.key==="Home"||ev.key==="End"){ev.preventDefault();change(k,ev.key==="Home"?lo:ev.key==="End"?hi:clamp(lo+roundEven((v+delta-lo)/st)*st,lo,hi))}});
+  e.addEventListener("change",()=>{if(!building&&e===$(k+"-field"))commit(k,lo,hi)});e.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!building&&e===$(k+"-field")){ev.preventDefault();commit(k,lo,hi)}})
+ }$("play").textContent=running?"Pause":"Start";building=false;
+}
+function sync(k){$(k+"-range").value=value(k);$(k+"-field").value=fmt(value(k),5)}
+function commit(k,lo,hi){if(building)return;let e=$(k+"-field");if(e.value===fmt(value(k),5))return;try{let v=clamp(parse(e.value),lo,hi);if(Math.abs(v-value(k))<=1e-11){sync(k);return}change(k,v)}catch(err){sync(k);msg="Ungültige Eingabe – letzter gültiger Wert bleibt.";draw()}}
+function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;$("play").textContent="Start"}
+function change(k,v,automatic=false){if(k==="speed")speed=v;else{p[k]=v;if(k==="d"&&!automatic)stop();if(k==="w"||k==="p"){marker=p.d;msg="Messnullpunkt wegen Parameteränderung neu gesetzt."}}if(k!=="w"&&k!=="p"&&!automatic)msg="";sync(k);draw()}
+function reset(){stop();p=defaults(mode);marker=p.d;speed=1;msg="";buildControls();draw()}
+function rewind(){stop();marker=0;p.d=0;msg="";sync("d");draw()}
+function mark(){marker=p.d;msg="Messnullpunkt gesetzt.";draw()}
+function toggle(){if(running){stop();draw();return}if(p.d>=PARAMS[mode][1][5])rewind();running=true;last=performance.now();prevDraw=last;$("play").textContent="Pause";raf=requestAnimationFrame(tickFrame)}
+function tickFrame(now){raf=0;if(!running)return;let max=PARAMS[mode][1][5];p.d=Math.min(max,p.d+wavelength(mode,p)/2/SCALE[mode]*speed*(now-last)/1000);last=now;if(now-prevDraw>=80||p.d>=max){sync("d");draw();prevDraw=now}if(p.d>=max)stop();else raf=requestAnimationFrame(tickFrame)}
+$("mode").addEventListener("change",()=>{mode=Number($("mode").value);reset()});$("play").addEventListener("click",toggle);$("reset").addEventListener("click",reset);$("rewind").addEventListener("click",rewind);$("mark").addEventListener("click",mark);
+const hI=s=>'<i>'+s+'</i>',subH=s=>'<sub>'+s+'</sub>';
+function rect(x,y,w,h,fill,stroke="none",sw=1){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}
+function setView(svg){let [w,h]=dims(svg);svg.setAttribute("viewBox","0 0 "+w+" "+h);return [w,h]}
+function legend(el,items){el.innerHTML=items.map(([name,color,type="line"])=>'<span><span class="swatch" style="'+(type==="dot"?"width:8px;height:8px;border-radius:50%;background:"+color:type==="open"?"width:8px;height:8px;border-radius:50%;background:none;border:1.5px solid "+color:type==="dash"?"height:0;background:none;border-top:2px dashed "+color:"background:"+color)+'"></span>'+name+'</span>').join("")}
+function drawSetup(){
+ let svg=$("setup"),[w,h]=setView(svg),scale=Math.min(w/10,h/7),offx=(w-10*scale)/2,offy=(h-7*scale)/2,X=x=>offx+x*scale,Y=y=>offy+(7-y)*scale,P=(x,y)=>[X(x),Y(y)],s="",shift=.38*p.d/PARAMS[mode][1][5];
+ s+=rect(X(.45),Y(3.8),1.25*scale,.6*scale,"#ecd08b",GOLD,1.3)+txt(X(1.1),Y(4.02),"Quelle",INK,11);
+ s+=line(P(4.7,6.35),P(5.3,6.35),INK,4)+txt(X(5.5),Y(6.35)+4,"Spiegel 1",INK,11,"start");
+ s+=line(P(8.9+shift,3.07),P(8.9+shift,3.93),INK,4)+txt(X(8.7),Y(4.35),"Spiegel 2",INK,11);
+ s+=line(P(4.67,3.17),P(5.33,3.83),"#86a8b8",5)+txt(X(3),Y(4.52),"Strahlteiler",INK,11)+line(P(3.8,4.37),P(4.72,3.8),"#86a8b8",1);
+ for(let [a,b,c] of [[[1.7,3.5],[4.86,3.5],GOLD],[[4.92,3.63],[4.92,6.23],GREEN],[[5.08,6.23],[5.08,3.62],GREEN],[[5.15,3.58],[8.78+shift,3.58],RED],[[8.78+shift,3.42],[5.15,3.42],RED],[[4.92,3.4],[4.92,1.15],GREEN],[[5.08,3.4],[5.08,1.15],RED],[[8.3,2.85],[9.45,2.85],BLUE]])s+=arrow(P(...a),P(...b),c,1.8);
+ s+=line(P(4.4,.98),P(5.6,.98),BLUE,5)+txt(X(5),Y(.45),"Detektor / Schirm",INK,11)+txt(X(8.84),Y(2.12),it("Δs"),BLUE,12);
+ s+=txt(X(.2),Y(1.62),"Je 50 % Leistung",INK,10,"start")+txt(X(7.5),Y(1.42),"Doppelter Weg",INK,10)+txt(X(7.5),Y(.88),it("δ")+sub("0")+" = 2"+it("Δs"),INK,11);
+ svg.innerHTML=s;svg.dataset.delta0=2*displacement(mode,p);svg.dataset.mirror=shift;
+}
+function measure(){
+ let w=wavelength(mode,p),d=displacement(mode,p),d0=marker*SCALE[mode],[n,last]=lastEqualPhase(d,d0,w),unit="mm",N=Math.abs(n);
+ $("measure").innerHTML='<p class="law"><i>δ</i><sub>0</sub> = 2<i>Δs</i></p><p><i>I</i>(0)/<i>I</i><sub>max</sub> = '+fmt(intensity(2*d,w,p.p))+'</p><p><i>N</i> = '+N+' vollständige Intensitätszyklen</p><p>|<i>Δs</i><sub>N</sub>| = '+fmt(Math.abs(last-d0)/SCALE[mode],4)+' '+unit+'</p><p><i>λ</i><sub>mess</sub> = 2|<i>Δs</i><sub>N</sub>|/<i>N</i>'+(N?' = '+fmt(2*Math.abs(last-d0)/N/SCALE[mode],4)+' '+unit:'')+'</p><p class="hint">Messwert am letzten vollständigen Zyklus; virtuelle Messung ohne Ablesefehler.</p>';
+ $("measure").dataset.n=N;$("measure").dataset.measurement=N?2*Math.abs(last-d0)/N:NaN;
+}
+function phasePlot(){
+ let svg=$("chartC"),g=graphBase(svg,-60,60,-.04,1.08,it("Δs")+" / mm",it("I")+"(0)/"+it("I")+sub("max")),w=wavelength(mode,p),scale=SCALE[mode],points=seq(marker,p.d,Math.max(2,Math.floor(Math.abs(p.d-marker)*45)+2)).map(x=>[g.X(x),g.Y(intensity(2*x*scale,w,p.p))]),s=g.s;
+ s+=line([g.X(marker),g.t],[g.X(marker),g.b],GREEN,1,"5 4")+path(points,BLUE,1.6)+circle(g.X(p.d),g.Y(intensity(2*p.d*scale,w,p.p)),4,RED,RED,0);
+ let [n,last]=lastEqualPhase(p.d*scale,marker*scale,w);if(n)s+=circle(g.X(last/scale),g.Y(intensity(2*last,w,p.p)),5,"none",GREEN,1.4);
+ svg.innerHTML=s;svg.dataset.points=points.length;svg.dataset.value=intensity(2*p.d*scale,w,p.p);svg.dataset.last=last;
+ legend($("legendC"),[["Messkurve",BLUE],["aktuell",RED,"dot"],["Messnullpunkt",GREEN,"dash"],["letzter Zyklus",GREEN,"open"]]);
+}
+function explain(){
+ $("explain").innerHTML='<p>Schallgeschwindigkeit: 343 m/s</p><p><i>f</i> = '+fmt(C_SOUND/wavelength(mode,p)/1000)+' kHz</p><p class="law"><i>Δφ</i> = 2π<i>δ</i><sub>0</sub>/<i>λ</i> + <i>φ</i><sub>0</sub></p><p class="law"><i>I</i>/<i>I</i><sub>max</sub> = (1 + cos <i>Δφ</i>)/2</p><p>Gleiche kohärente Armamplituden. Bei gleicher Phase helle bzw. laute Mitte. Keine absolute Leistung oder Dämpfung.</p>';
+}
+let off=document.createElement("canvas");off.width=off.height=901;let ctx=off.getContext("2d"),radCache=null,ringKey="",ringURL="";
+function hue(l){return l<450?[130,87,206]:l<495?[65,149,225]:l<570?[60,191,117]:l<590?[216,204,37]:l<625?[237,148,59]:[239,69,69]}
+function ringRaster(){
+ let key=[p.w,p.d,p.a,p.r,p.p].join(";");if(key===ringKey)return ringURL;
+ let N=off.width,w=wavelength(1,p),d=displacement(1,p),a=p.a/100,R=p.r/100,col=hue(p.w),bg=[16,20,28],im=ctx.createImageData(N,N),b=im.data;
+ if(!radCache){radCache=new Float64Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)radCache[y*N+x]=Math.hypot(2*x/(N-1)-1,2*y/(N-1)-1)}
+ for(let i=0;i<radCache.length;i++){let rr=radCache[i],j=i*4;if(rr>1){b[j]=b[j+1]=b[j+2]=255;b[j+3]=255;continue}let I=ringCurve(rr*R,a,d,w,p.p);for(let k=0;k<3;k++)b[j+k]=Math.round(bg[k]+(col[k]-bg[k])*I);b[j+3]=255}
+ ctx.putImageData(im,0,0);ringKey=key;ringURL=off.toDataURL();return ringURL;
+}
+function ringPlot(){
+ let svg=$("ring"),R=p.r,g=graphBase(svg,-R,R,-R,R,it("x")+" / cm",it("y")+" / cm",true),s=g.s,uri=ringRaster();
+ s+='<image x="'+g.l+'" y="'+g.t+'" width="'+(g.r-g.l)+'" height="'+(g.b-g.t)+'" href="'+uri+'"/>';
+ s+=line([g.l,g.Y(0)],[g.r,g.Y(0)],"white",.8,"4 4");
+ svg.innerHTML=s;svg.dataset.center=intensity(2*displacement(1,p),wavelength(1,p),p.p);svg.dataset.radius=R;
+}
+function virtualSources(){
+ let svg=$("chartC"),[w,h]=setView(svg),scale=Math.min(w/10,h/4.5),xx=(w-10*scale)/2,yy=(h-4.5*scale)/2,X=x=>xx+x*scale,Y=y=>yy+(4.5-y)*scale,P=(x,y)=>[X(x),Y(y)],d=displacement(1,p),spr=1.2*Math.min(1,Math.abs(p.d)/30),sg=d<0?-1:1,x1=2.3-spr*sg,x2=2.3+spr*sg,s="";
+ s+=line(P(8.8,.45),P(8.8,4.2),BLUE,3)+line(P(.7,.85),P(8.8,.85),GRID,1,"5 4");
+ s+=line(P(x1,.85),P(8.8,3.4),GREEN,1.9)+line(P(x2,.85),P(8.8,3.4),RED,1.9)+circle(X(x1),Y(.85),4.5,GREEN,GREEN,0)+circle(X(x2),Y(.85),4.5,RED,RED,0);
+ if(d!==0)s+=txt(X(x1),Y(.54),it("Q")+sub("1"),GREEN,11)+txt(X(x2),Y(1.18),it("Q")+sub("2"),RED,11);else s+=txt(X(2.3),Y(.45),it("Q")+sub("1")+" = "+it("Q")+sub("2"),INK,11);
+ s+=circle(X(8.8),Y(3.4),3.5,INK,INK,0)+txt(X(8.55),Y(3.65),it("P"),INK,12,"end")+arrow(P(9.35,.85),P(9.35,3.4),BLUE,1.3)+arrow(P(9.35,3.4),P(9.35,.85),BLUE,1.3)+txt(X(9.55),Y(2.1),it("ρ"),BLUE,12);
+ s+=txt(X(.25),Y(4.15),it("δ")+"("+it("ρ")+") = "+it("s")+sub("1")+" − "+it("s")+sub("2"),INK,12,"start");
+ s+=txt(X(.25),Y(3.63),it("s")+sub("1,2")+" = √(("+it("a")+" ± "+it("Δs")+")² + "+it("ρ")+"²)",INK,12,"start");
+ s+=txt(X(.25),Y(3.12),it("δ")+sub("0")+" = "+fmt(2*d*1e6)+" µm · "+it("I")+"(0)/"+it("I")+sub("max")+" = "+fmt(intensity(2*d,wavelength(1,p),p.p)),INK,10,"start");
+ s+=txt(X(.25),Y(.1),"Abstände stark vergrößert; nicht maßstäblich.",GRAY,10,"start");
+ svg.innerHTML=s;svg.dataset.source1=x1;svg.dataset.source2=x2;
+}
+function radialPlot(){
+ let svg=$("chartD"),g=graphBase(svg,0,p.r,-.04,1.08,it("ρ")+" / cm",it("I")+"("+it("ρ")+")/"+it("I")+sub("max")),w=wavelength(1,p),d=displacement(1,p),a=p.a/100,points=seq(0,p.r,1401).map(x=>[g.X(x),g.Y(ringCurve(x/100,a,d,w,p.p))]),s=g.s+path(points,RED,1.6)+circle(g.X(0),g.Y(intensity(2*d,w,p.p)),3.7,BLUE,BLUE,0);
+ svg.innerHTML=s;svg.dataset.points=points.length;svg.dataset.center=intensity(2*d,w,p.p);legend($("legendD"),[["Intensität",RED],["Mitte",BLUE,"dot"]]);
+}
+function draw(){
+ let laser=mode===1;$("titleB").textContent=laser?"Schirmbild – normierte Intensität":"Wellenlängenmessung";$("titleC").textContent=laser?"Virtuelle Quellen und Messpunkt":"Intensität beim Spiegelweg";$("titleD").textContent=laser?"Radialer Schnitt – Schirmbild":"Auswertung und Modell";
+ $("measure").hidden=laser;$("ring").toggleAttribute("hidden",!laser);$("legendC").hidden=laser;$("explain").hidden=laser;$("chartD").toggleAttribute("hidden",!laser);$("legendD").hidden=!laser;
+ drawSetup();if(laser){ringPlot();virtualSources();radialPlot()}else{measure();phasePlot();explain()}
+ let n=fringes(displacement(mode,p),marker*SCALE[mode],wavelength(mode,p));$("info").textContent=(msg?msg+" ":"")+"Seit Messnullpunkt: "+Math.abs(n)+" vollständige Zyklen.";
+}
+let resizePending=false;new ResizeObserver(()=>{if(!resizePending){resizePending=true;requestAnimationFrame(()=>{resizePending=false;draw()})}}).observe($("setup"));buildControls();draw();
+window.if05={pathDifference,intensity,ringCurve,fringes,lastEqualPhase,wavelength,displacement,snapshot:()=>({mode,p:{...p},marker,running,speed}),rasterPixel:(x,y)=>Array.from(ctx.getImageData(x,y,1,1).data)};
+</script></body></html>

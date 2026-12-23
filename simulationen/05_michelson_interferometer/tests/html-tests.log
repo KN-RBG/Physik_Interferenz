@@ -1,0 +1,70 @@
+BROWSER 158.0.8127.0
+OK 1575 exact geometry and intensity cases vs Python + independent 60-digit decimal; max δ 5.42e-20 m / I 4.02e-13, parity 5.42e-20/3.56e-13
+OK 1350 signed measurement cycles vs independent counts + Python
+OK Zero displacement uniform bright/dark, central 2Δs, invalid lengths
+OK Initial ultrasound and parameters
+OK Local offline document and title
+OK Decimal comma, ten cycles, correct λ
+OK Progressive curve and center value
+OK Messnullpunkt
+OK Backwards one cycle
+OK Phase resets marker
+OK Dark at p=180
+OK Invalid value retained
+OK Clamped direct field
+OK Keyboard steps
+OK Mouse slider sync
+OK Anfang
+OK Actual timer
+OK Pause
+OK Ultrasound all start values
+OK Automatic end
+OK Laser defaults, mode panels visible
+OK Raster real image + synchronized radial curve
+OK Uniform bright center and edge
+OK Uniform dark canvas
+OK Source ordering reverses
+OK Laser controls
+OK Laser reset
+OK Laser timer
+OK Laser pause
+OK Laser Anfang
+OK Mode reset after focused field Ultraschall 1024×768 DPR 1
+LAYOUT 1024 768 {'width': 1024, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Ultraschall 1024×768 DPR 1
+OK Mode reset after focused field Laser 1024×768 DPR 1
+LAYOUT 1024 768 {'width': 1024, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Laser 1024×768 DPR 1
+OK Mode reset after focused field Ultraschall 1366×768 DPR 1.25
+LAYOUT 1366 768 {'width': 1366, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Ultraschall 1366×768 DPR 1.25
+OK Mode reset after focused field Laser 1366×768 DPR 1.25
+LAYOUT 1366 768 {'width': 1366, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Laser 1366×768 DPR 1.25
+OK Mode reset after focused field Ultraschall 1920×1080 DPR 1
+LAYOUT 1920 1080 {'width': 1920, 'height': 1080, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Ultraschall 1920×1080 DPR 1
+OK Mode reset after focused field Laser 1920×1080 DPR 1
+LAYOUT 1920 1080 {'width': 1920, 'height': 1080, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Laser 1920×1080 DPR 1
+OK Mode reset after focused field Ultraschall 1280×720 DPR 1.5
+LAYOUT 1280 720 {'width': 1280, 'height': 720, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Ultraschall 1280×720 DPR 1.5
+OK Mode reset after focused field Laser 1280×720 DPR 1.5
+LAYOUT 1280 720 {'width': 1280, 'height': 720, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Laser 1280×720 DPR 1.5
+OK Mode reset after focused field Ultraschall 1024×768 DPR 2
+LAYOUT 1024 768 {'width': 1024, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Ultraschall 1024×768 DPR 2
+OK Mode reset after focused field Laser 1024×768 DPR 2
+LAYOUT 1024 768 {'width': 1024, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Laser 1024×768 DPR 2
+OK Mode reset after focused field Ultraschall 390×844 DPR 2
+LAYOUT 390 844 {'width': 390, 'height': 1812, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Ultraschall 390×844 DPR 2
+OK Mode reset after focused field Laser 390×844 DPR 2
+LAYOUT 390 844 {'width': 390, 'height': 1959, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Laser 390×844 DPR 2
+OK No JS runtime or external network errors
+ERRORS [] REMOTE []
+RESULT 55/55
