@@ -1,6 +1,6 @@
 # IF05 – Michelson-Interferometer
 
-**Entwicklungsstand:** Python zur persönlichen Prüfung, noch keine HTML-Version oder offizielle Veröffentlichung. Kursstufe JG1/JG2, Skript 7.8 (S. 7-15 bis 7-25; PDF S. 21–31).
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026. Kursstufe JG1/JG2, Skript 7.8 (S. 7-15 bis 7-25; PDF S. 21–31).
 
 ## Ausführung
 
@@ -23,3 +23,5 @@ Optische Kohärenz und gleiche effektive Armamplituden sind idealisiert; keine D
 ## Tests
 
 `python michelson_interferometer.py --test` – Modelltests; `python tests/test_reference.py` – unabhängige hochpräzise Referenz; `bash tests/run_gui_tests.sh` – tatsächliche Tk-GUI-Tests auf Linux/Xvfb. Alternativ `python tests/test_gui.py` auf einem sichtbaren Desktop. Protokolle und Screenshots unter tests/, zusammengefasst in [TESTBERICHT.md](TESTBERICHT.md).
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/05_michelson_interferometer/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/05_michelson_interferometer/michelson_interferometer.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/05_michelson_interferometer/michelson_interferometer.py)

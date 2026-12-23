@@ -1,6 +1,6 @@
-# IF05 – Michelson-Interferometer (HTML-Testversion)
+# IF05 – Michelson-Interferometer (HTML-Version)
 
-**Stand:** Persönlich freigegebene Python-Grundlage SHA-256 `b63cb63585a95e091d475e29eaf3f8dc0c8ea538967ebd43e365cdd56224c7b4`; HTML zur persönlichen Prüfung, noch nicht offiziell veröffentlicht.
+**Stand:** Persönlich freigegebene Python-Grundlage SHA-256 `b63cb63585a95e091d475e29eaf3f8dc0c8ea538967ebd43e365cdd56224c7b4`; HTML persönlich freigegeben und veröffentlicht am 23.12.2026.
 
 `simulation.html` lokal im Browser öffnen; keine externen Bibliotheken, Installation oder Netzwerkverbindung erforderlich. Die beiden Python-Modi, Regler, direkte Eingaben, Start/Pause, Anfang/Startwerte und Messnullpunkt sind erhalten. SVG/Canvas ersetzen Matplotlib/Tk und passen sich der PC-Fenstergröße an.
 
@@ -20,3 +20,7 @@ Siehe [HTML-Testbericht](TESTBERICHT_HTML.md) und [Modell-/Bedienprotokoll](test
 55/55 vollständige Offline-Chromium-Regressionsprüfgruppen und 213/213 zusätzliche Schirmbild-/DPI-/Pixel-/Resize-Prüfgruppen bestanden. 29 Vorher-/Nachher- und GUI-Screenshots visuell geprüft. HTML SHA-256: 41ac50926af1fc2ee77cf5a76bbf0dbedeca1a3410ce2eac4afb62a94b45c9eb
 
 Vorher-Vergleich reproduzierbar mit einer lokal erhaltenen Datei der alten SHA d39ca3b81a1e303786618b074b0723cbc81d2fb1feae280f23edc055b481ef9f: `python tests/test_ring_pixels.py --html ALTE_DATEI.html --baseline`.
+
+Die korrigierte Schirmdarstellung wurde am 23.12.2026 persönlich nachgeprüft und freigegeben. 268/268 Browser-Prüfgruppen (55 + 213) bestanden.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/05_michelson_interferometer/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/05_michelson_interferometer/michelson_interferometer.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/05_michelson_interferometer/michelson_interferometer.py)

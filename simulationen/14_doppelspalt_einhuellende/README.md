@@ -1,6 +1,6 @@
 # IF14 – Doppelspalt: Einfluss des Einzelspalts
 
-**Python-Testversion zur persönlichen Prüfung, nicht veröffentlicht.**
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
 Eigenständiger Nachbau der als Anhang übergebenen Python-Datei doppelspalt_animation(1).py (313 Zeilen). Der didaktische Schwerpunkt ist die animierte Veränderung der Einhüllenden sowie das deckungsgleiche Fernfeld-Beugungsbild der beiden Einzelspalte. Ergänzung zu IF03 (allgemeiner Einzel-/Doppel-/Mehrfachspalt), keine Kopie dieser Simulation.
 
@@ -28,3 +28,5 @@ Die nominalen Interferenzordnungen erfüllen g sin α = k λ, Einzelspaltminima 
 ## Tests
 
 python tests/test_reference.py (unabhängige numerische Apertur-Quadratur und Grenzfälle), python tests/test_gui.py (tatsächliche Tk-Sitzung), python tests/test_entrypoint.py (X11/Direktstart), bash tests/run_gui_tests.sh (Xvfb), python tests/test_export.py (echter CLI-Export). Ergebnisse und bekannte Grenzen: TESTBERICHT.md.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/14_doppelspalt_einhuellende/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/14_doppelspalt_einhuellende/doppelspalt_einhuellende.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/14_doppelspalt_einhuellende/doppelspalt_einhuellende.py)

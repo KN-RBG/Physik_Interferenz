@@ -1,6 +1,6 @@
 # IF02 – Huygenssches Prinzip und Beugung
 
-**Entwicklungsstand:** Python-Prototyp getestet, persönliche Python-Freigabe ausstehend; keine HTML-Version, nicht offiziell veröffentlicht.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
 Skriptbezug: Kapitel 7.2, S. 7-4 (PDF-Seite 10), Vorbereitung der Interferenz am Doppelspalt (7.3).
 
@@ -17,3 +17,5 @@ Python 3 mit NumPy, Matplotlib, Pillow und Tkinter. Start: [huygens_beugung.py](
 [Testbericht](TESTBERICHT.md) · [Enger Spalt](tests/IF02_Eng_1320x716.png) · [Breiter Spalt](tests/IF02_Breit_1320x716.png) · [Elementarwellen](tests/IF02_Elementarwellen_1320x716.png) · [Doppelspalt](tests/IF02_Doppelspalt_1320x716.png) · [Doppelspalt mit Elementarwellen](tests/IF02_Doppel_Elementarwellen_1320x716.png)
 
 **Testergebnis:** 9/9 interne Modell-, 8/8 unabhängige Referenz- und 36/36 tatsächliche GUI-Prüfgruppen bestanden. Neun reale Screenshots, drei Fenstergrößen visuell überprüft. Direkter Dateistart unter absichtlich gesperrtem SciPy nachgewiesen; SciPy nur für optionalen unabhängigen Referenztest erforderlich. Persönlicher Windows-Test offen.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/02_huygens_beugung/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/02_huygens_beugung/huygens_beugung.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/02_huygens_beugung/huygens_beugung.py)

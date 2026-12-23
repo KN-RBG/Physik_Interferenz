@@ -1,6 +1,6 @@
 # 06 – Wellenoptik, Fermat und Cornu-Spirale (JG1/JG2)
 
-**Entwicklungsstand:** Python-Prototyp getestet, persönliche Python-Freigabe ausstehend.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
 Datei `cornu_fermat.py` lokal mit Python 3 starten. Benötigt NumPy, Matplotlib, Pillow und Tkinter. Keine Netzwerkverbindung oder weiteren Projektdateien erforderlich.
 
@@ -32,3 +32,5 @@ python tests/test_reference.py
 ```
 
 Der unabhängige Referenztest benötigt zusätzlich SciPy. Die bereitgestellten Linux-Shellprogramme der Tests verwenden die Cloud-Werkzeuge Xvfb und xauth; die eigentliche Simulation läuft eigenständig. Der Testbericht enthält Ergebnisse, Screenshots und Grenzen.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/06_cornu_fermat/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/06_cornu_fermat/cornu_fermat.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/06_cornu_fermat/cornu_fermat.py)

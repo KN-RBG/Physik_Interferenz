@@ -1,8 +1,8 @@
 # IF03 – Interferenz am Einzel-, Doppel- und Mehrfachspalt
 
-**Python-Testversion zur persönlichen Prüfung, nicht veröffentlicht.**
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
-Bezug: Unterrichtsskript Kapitel 7, Abschnitte 7.3–7.5 und 7.7. Modernisierung der bestehenden Simulation (kein zusätzlicher Portaleintrag vorgesehen), unter Berücksichtigung der Originaldateien im privaten Repository `KN-RBG/Interferenz-am-Mehrfachspalt`: `Mehrfachspalt_GUI.py` und `Mehrfachspalte im Vergleich.py`. Die bestehenden öffentlichen Dateien, der Portaleintrag und der QR-Code bleiben bis zur Veröffentlichungsfreigabe unverändert.
+Bezug: Unterrichtsskript Kapitel 7, Abschnitte 7.3–7.5 und 7.7. Modernisierung der bestehenden Simulation (kein zusätzlicher Portaleintrag vorgesehen), unter Berücksichtigung der Originaldateien im privaten Repository `KN-RBG/Interferenz-am-Mehrfachspalt`: `Mehrfachspalt_GUI.py` und `Mehrfachspalte im Vergleich.py`. Der Portaleintrag wird modernisiert, die historische URL samt QR-Code über einen Kompatibilitäts-Wrapper erhalten; die ältere Python-Datei bleibt unverändert.
 
 ## Bedienung
 
@@ -28,3 +28,9 @@ Mit q = g·sin(α)/λ, δ = g·sin(α), α = arctan(x/a) beim ebenen Schirm, x =
 Prüfprogramme: `python tests/test_reference.py`, `python tests/test_gui.py` bei sichtbarer Tk-Sitzung, alternativ `bash tests/run_gui_tests.sh` mit Xvfb. Die Dokumentation der endgültigen Prüfungen steht in TESTBERICHT.md.
 
 Der bisherige Matplotlib-Export bleibt über »Diagramm speichern« (PNG, PDF, SVG) verfügbar. Der Schirmausschnitt lässt sich über die beiden Bereichsgrenzen direkt verschieben oder vergrößern/verkleinern.
+
+**Versionshinweis:** Neue Simulation IF03 mit N = 1–200 (ältere Version bis 2.000); IF04 mit N = 2–2.000. Historische URL und QR-Code bleiben per Wrapper erhalten; ältere Python-Datei unverändert. Browser-PDF-Export rasterbasiert statt Matplotlib-Vektor.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/03_mehrfachspalt/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/03_mehrfachspalt/mehrfachspalt.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/03_mehrfachspalt/mehrfachspalt.py)
+
+Historische Adresse: [Mehrfachspalt im Portal](https://kn-rbg.github.io/Physik_Simulationen/simulationen/mehrfachspalt/index.html). Der [bisherige QR-Code](https://kn-rbg.github.io/Physik_Simulationen/assets/qr/mehrfachspalt.svg) behält sein Ziel; der [historische Python-Download](https://kn-rbg.github.io/Physik_Simulationen/downloads/python/mehrfachspalt/Mehrfachspalt_GUI.py) bleibt bytegleich. Die neue kanonische HTML-Version ist unter [IF03](https://kn-rbg.github.io/Physik_Interferenz/simulationen/03_mehrfachspalt/simulation.html) erreichbar.

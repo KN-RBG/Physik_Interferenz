@@ -1,4 +1,6 @@
-# IF09 – Polarisation des Lichts (HTML-Testversion)
+# IF09 – Polarisation des Lichts (HTML-Version)
+
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
 Einzelne Datei `simulation.html` lokal im modernen Browser öffnen. Keine Serverinstallation, kein Internet, keine externen Bibliotheken. Port der bytegleich freigegebenen Python-Datei `lichtpolarisation.py`, SHA-256 619b5487ed23c7486312636d793dd1ceba4f935cad36b33fba4a349813427fbd.
 
@@ -9,3 +11,5 @@ Physikalische Gleichungen, Parameter und Grenzen wie im Python-README. Gerundete
 Abweichungen: SVG statt Matplotlib, etwas andere Browser-Skalierung und Beschriftungs-/Achsenanordnung. Keine fachphysikalischen oder funktionalen Abweichungen festgestellt. Der Rücklink zum Portal ist lediglich Navigation, zum lokalen Ausführen nicht erforderlich.
 
 Tests: `python tests/test_HTML.py` mit NumPy, Playwright und Chromium; `CHROMIUM_PATH` auf lokale Chromium-Datei setzen. Python-Referenz wird aus dem benachbarten Verzeichnis 09 geladen.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/09_lichtpolarisation/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/09_lichtpolarisation/lichtpolarisation.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/09_lichtpolarisation/lichtpolarisation.py)

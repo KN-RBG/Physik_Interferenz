@@ -1,6 +1,6 @@
 # IF11 – Röntgenspektrum
 
-**Python-Testversion zur persönlichen Prüfung, nicht veröffentlicht.**
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
 Bezug: Unterrichtsskript Kapitel 7.14, Röntgenstrahlung und Bragg-Reflexion (Abschnitte zu Grenzwellenlänge, Bremsspektrum, charakteristischen Linien und Materialabhängigkeit). Die Simulation behandelt ausschließlich die **Emissionsphysik**, nicht die Apparatur, Detektion, Dosis oder praktische Betriebsbedingungen.
 
@@ -34,3 +34,5 @@ Python 3, NumPy, matplotlib, Pillow und Tkinter. Start: roentgenspektrum.py ausf
 - Prüfscripte: python tests/test_reference.py (zusätzlich SciPy); python tests/test_gui.py bei verfügbarer grafischer Sitzung; python tests/test_entrypoint.py auf X11 für direkten Programmstart oder bash tests/run_gui_tests.sh.
 
 **Grenzen:** rein konzeptionelles Modell; keine reale Röhrenspannungswahl, kein Hardwareentwurf, keine Dosimetrie, Sicherheitsempfehlungen, Betriebsplanung, Messwerte oder absolute Intensitäten. Materialeffekte auf die Bremsstrahlung (außer ihrer normierten relativen Form) sind bewusst nicht enthalten.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/11_roentgenspektrum/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/11_roentgenspektrum/roentgenspektrum.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/11_roentgenspektrum/roentgenspektrum.py)

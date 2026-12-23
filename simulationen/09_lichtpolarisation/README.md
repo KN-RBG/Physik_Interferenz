@@ -1,5 +1,7 @@
 # 09 – Polarisation des Lichts
 
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
+
 Kursstufe, JG1/JG2. Skript § 7.12 (S. 7-34, PDF-Seite 40), Anwendung Polarimetrie (S. 7-35, PDF-Seite 41). Abgrenzung zu EW09: ideal **absorbierende Polarisationsfolien**, unpolarisiertes Eingangslicht; keine reflektierende Drahtgitteranordnung.
 
 ## Start und Bedienung
@@ -21,3 +23,5 @@ I_Schirm/I₀ = (1/2) cos²(β_A − β_P − α). Dunkelstellung β_A = β_P + 
 ## Prüfungen
 
 `python tests/test_model.py` und unter Linux im Projektworkspace `bash tests/run_gui_tests.sh` (virtueller X-Server). Siehe TESTBERICHT.md.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/09_lichtpolarisation/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/09_lichtpolarisation/lichtpolarisation.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/09_lichtpolarisation/lichtpolarisation.py)

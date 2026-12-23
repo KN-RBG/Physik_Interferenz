@@ -16,4 +16,6 @@ Für Senderabstand d gilt s₁ = √((x+d/2)²+y²), s₂ = √((x−d/2)²+y²)
 
 Stetige, monochromatische, bereits eingeschwungene Wellen; keine Einschaltfront, Reflexionen, Dämpfung oder Dispersion. Für gleich große Amplituden idealisierter didaktischer Grenzfall; 1/r approximiert kugelförmige Schallausbreitung im freien Raum, nicht die Wellenwanne. Im 1/r-Modus ist der Nahbereich r<0,15 m ausgeblendet und am Messpunkt ggf. nicht definiert. Farbskala des Momentanbildes bei −2…2 und der Amplitudenkarte bei 0…2 fest (größere 1/r-Werte farblich gesättigt). I/I₀ ist eine theoretische relative Intensitätsbeziehung, nicht im Momentanbild dargestellt und kein logarithmischer Schalldruckpegel. Die Zeitkurven werden bei Parameter-/Ortsänderungen für den neuen Messpunkt neu bestimmt, keine historische Aufzeichnung.
 
-Status: Python-Testfassung, keine HTML- oder Veröffentlichungsfreigabe.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/01_interferenz_im_raum/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/01_interferenz_im_raum/interferenz_im_raum.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/01_interferenz_im_raum/interferenz_im_raum.py)

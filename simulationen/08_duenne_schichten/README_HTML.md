@@ -1,4 +1,4 @@
-# IF08 – Interferenz an dünnen Schichten (HTML-Testversion)
+# IF08 – Interferenz an dünnen Schichten (HTML-Version)
 
 Start: simulation.html in einem aktuellen Browser öffnen, auch ohne Internet. Keine externen Bibliotheken. Grundlage ist die persönlich freigegebene Python-Fassung SHA-256 cb26b98dfdc277fc6ff06824cfc08a17d2ab036ce1cba0a7adc1797c19a5feea.
 
@@ -6,4 +6,6 @@ Alle acht Parameter und drei Kohärenzmodi, vier Schirmmuster und zwei Lichtquel
 
 Browser-Canvas statt Matplotlib, zusätzlich kompakte Modellwerte links. Keine fachliche Abweichung festgestellt. Keine Animation in dieser stationären Simulation (entspricht Python).
 
-Status: HTML-Testfassung, keine offizielle Veröffentlichung.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/08_duenne_schichten/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/08_duenne_schichten/duenne_schichten.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/08_duenne_schichten/duenne_schichten.py)

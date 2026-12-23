@@ -1,6 +1,6 @@
 # 10 – Dispersion am Prisma im Vergleich zum Gitter (JG1/JG2)
 
-**Entwicklungsstand:** Python-Prototyp getestet, persönliche Python-Freigabe ausstehend.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
 Datei `dispersion.py` mit Python 3 starten. Benötigt NumPy, Matplotlib, Pillow und Tkinter. Keine Netzwerkverbindung oder weiteren Projektdateien nötig.
 
@@ -36,3 +36,5 @@ python tests/test_reference.py
 ```
 
 Die beiden Shellprogramme der GUI-/Startprüfung nutzen Xvfb und xauth in der Linux-Testumgebung. Die eigentliche Python-Datei läuft unabhängig davon. Siehe TESTBERICHT.md.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/10_dispersion/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/10_dispersion/dispersion.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/10_dispersion/dispersion.py)

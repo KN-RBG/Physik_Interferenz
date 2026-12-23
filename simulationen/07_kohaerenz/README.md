@@ -1,5 +1,7 @@
 # 07 – Räumliche und zeitliche Kohärenz des Lichts
 
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
+
 Kursstufe, JG1/JG2. Skript § 7.10 (S. 7-31/32, PDF-Seiten 37–38) und die Kohärenzbegründung in § 7.11 (S. 7-33, PDF-Seite 39). Nicht mit der späteren Dünnschichtsimulation zu verwechseln.
 
 ## Start
@@ -36,3 +38,5 @@ Zeitlich: Der rote Abtaststrich läuft in beiden Wellenzug- und Überlappungsdia
 ## Prüfungen
 
 `python tests/test_model.py` und unter Linux im Projektworkspace `bash tests/run_gui_tests.sh` (virtueller X-Server). Dateien im tests-Verzeichnis dienen der Reproduktion der Prüfung; siehe TESTBERICHT.md.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/07_kohaerenz/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/07_kohaerenz/kohaerenz.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/07_kohaerenz/kohaerenz.py)

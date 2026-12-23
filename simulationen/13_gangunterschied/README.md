@@ -22,4 +22,6 @@ s₁=√((x+d/2)²+y²), s₂=√((x−d/2)²+y²).
 
 Die Simulation ist ausschließlich geometrisch. Sie enthält bewusst keine farbige Wellenkarte, Wellenlänge, Interferenzintensität, Fernfeldnäherung oder Schallausbreitungsmodell; diese Aspekte finden sich in den anderen Simulationen des Kapitels. Kreisfahrt bewegt den Messpunkt, nicht die Quellen. Gleichheitsklassifizierung anhand exakter Koordinaten und nicht gerundeter Anzeigewerte.
 
-Status: Python-Testfassung zur persönlichen Prüfung, keine HTML- oder Veröffentlichungsfreigabe.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/13_gangunterschied/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/13_gangunterschied/gangunterschied.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/13_gangunterschied/gangunterschied.py)

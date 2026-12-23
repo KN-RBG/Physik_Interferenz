@@ -1,6 +1,6 @@
-# IF06 – Wellenoptik, Fermat und Cornu-Spirale – HTML-Testversion (JG1/JG2)
+# IF06 – Wellenoptik, Fermat und Cornu-Spirale – HTML-Version (JG1/JG2)
 
-**Status:** HTML getestet. Persönliche HTML-/Veröffentlichungsfreigabe ausstehend.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
 Datei `simulation.html` lokal speichern und in einem modernen Browser öffnen. Alles ist in dieser einen Datei enthalten; kein Netzwerkzugriff für die Simulation. Der Portal-Link benötigt nur beim Anklicken eine Verbindung.
 
@@ -17,3 +17,5 @@ Optische Weglänge ℓ = n₁L₁+n₂L₂; t = ℓ/c. Fermat-Punkt ist in diese
 ## Tests
 
 `tests/test_HTML.py` mit NumPy, SciPy, Playwright, Chromium und freigegebenem Python-Prototyp ausführen (Nachbarordner 06 oder neben der HTML-Datei als cornu_fermat.py).
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/06_cornu_fermat/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/06_cornu_fermat/cornu_fermat.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/06_cornu_fermat/cornu_fermat.py)

@@ -1,6 +1,6 @@
 # IF04 – Gitterspektren und Auflösungsvermögen
 
-**Entwicklungsstand:** Python-Prototyp getestet, persönliche Python-Freigabe ausstehend; keine HTML-Version, nicht offiziell veröffentlicht.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
 Skriptbezug: Kapitel 7.6, S. 7-11 bis 7-13 (PDF-Seiten 17–19).
 
@@ -34,3 +34,7 @@ Die Tabellenintensitäten sind nur repräsentative relative Gewichtungen innerha
 Python 3 mit NumPy, Matplotlib, Pillow und Tkinter. Start: [gitterspektren.py](gitterspektren.py) ausführen. Prüfungen: `python gitterspektren.py --test`, `python tests/test_reference.py`, `python tests/test_gui.py` (grafische Sitzung).
 
 [Testbericht](TESTBERICHT.md) · [Weißlicht](tests/IF04_Weisslicht_1320x716.png) · [Hg-Linien](tests/IF04_Hg_1320x716.png) · [Rayleigh-Grenze](tests/IF04_Rayleigh_1320x716.png) · [Unaufgelöste Linien](tests/IF04_Unaufgeloest_1320x716.png) · [Na-Zoom mit 300 Spalten](tests/IF04_Na_Zoom_1320x716.png) · [Gleicher Zoom mit 2000 Spalten](tests/IF04_Na_Zoom_2000_1320x716.png)
+
+**Spaltzahl:** N = 2–2.000 beleuchtete Spalte.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/04_gitterspektren/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/04_gitterspektren/gitterspektren.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/04_gitterspektren/gitterspektren.py)

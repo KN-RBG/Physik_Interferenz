@@ -26,4 +26,6 @@ Inkohärent werden die mehrfach reflektierten Intensitäten addiert: R_inc = R�
 - Ringbilder idealisierte Parameterkarten, keine vollständige optische Abbildung, keine Linsen, räumlichen Kohärenz- oder Schirmabstandseffekte. Bei Neigungsringen wächst θ radial bis zum eingestellten Winkel, bei Dickenringen d quadratisch. Dicke der Variation kann über die maximal direkt einstellbare Dicke hinausgehen.
 - Änderungen von Spektralprofil, temperaturabhängiger Linienbreite und Kohärenz können die Sichtbarkeit beeinflussen. Eine generelle Verkürzung der Hg-Wellenlängen durch Erwärmung wird nicht behauptet.
 
-Status: Python-Testfassung, keine HTML- oder Veröffentlichungsfreigabe.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/08_duenne_schichten/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/08_duenne_schichten/duenne_schichten.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/08_duenne_schichten/duenne_schichten.py)

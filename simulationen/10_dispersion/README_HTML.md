@@ -1,6 +1,6 @@
-# IF10 – Dispersion am Prisma im Vergleich zum Gitter – HTML-Testversion (JG1/JG2)
+# IF10 – Dispersion am Prisma im Vergleich zum Gitter – HTML-Version (JG1/JG2)
 
-**Status:** HTML getestet. Persönliche HTML-/Veröffentlichungsfreigabe ausstehend.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026.
 
 Datei `simulation.html` lokal speichern und in einem modernen Browser öffnen. Alles ist in dieser einen Datei enthalten; kein Netzwerkzugriff für die eigentliche Simulation. Der Portal-Link benötigt nur beim Anklicken eine Verbindung.
 
@@ -20,3 +20,5 @@ Exakte Snell-Brechung an Eintritts- und Austrittsfläche: r₁=arcsin(sin i/n), 
 ## Tests
 
 `tests/test_HTML.py` mit NumPy, Playwright, Chromium und freigegebenem Python-Prototyp ausführen (Nachbarordner 10 oder als dispersion.py neben HTML).
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/10_dispersion/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/10_dispersion/dispersion.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/10_dispersion/dispersion.py)

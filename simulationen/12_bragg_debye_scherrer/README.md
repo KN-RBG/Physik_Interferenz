@@ -1,6 +1,6 @@
 # IF12 – Bragg-Reflexion und Debye-Scherrer
 
-**Entwicklungsstand:** Python-Prototyp zur persönlichen Prüfung, keine HTML-Version oder offizielle Veröffentlichung. Kursstufe JG1/JG2, Unterrichtsskript 7.14 (S. 7-37 bis 7-45, PDF S. 43–51). Der Abschnitt Röntgenspektrum wird in IF11 separat behandelt.
+**Veröffentlicht:** Python- und HTML-Version persönlich freigegeben am 23.12.2026. Kursstufe JG1/JG2, Unterrichtsskript 7.14 (S. 7-37 bis 7-45, PDF S. 43–51). Der Abschnitt Röntgenspektrum wird in IF11 separat behandelt.
 
 ## Ausführung
 
@@ -37,3 +37,5 @@ Kinematisches kohärentes Lehrmodell identischer Ebenen, ohne Streufaktoren, Abs
 ## Tests
 
 `python bragg_debye_scherrer.py --test`, `python tests/test_reference.py`, `bash tests/run_gui_tests.sh` (Linux/Xvfb), alternativ `python tests/test_gui.py` auf sichtbarem Desktop. [Testbericht](TESTBERICHT.md), Testprotokolle und Screenshots unter tests/.
+
+[HTML-Version öffnen](https://kn-rbg.github.io/Physik_Interferenz/simulationen/12_bragg_debye_scherrer/simulation.html) · [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/12_bragg_debye_scherrer/bragg_debye_scherrer.py) · [Python auf Pages](https://kn-rbg.github.io/Physik_Interferenz/simulationen/12_bragg_debye_scherrer/bragg_debye_scherrer.py)
