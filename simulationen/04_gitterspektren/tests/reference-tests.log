@@ -2,5 +2,7 @@ OK 1152 direct phasor cases; max 3.5694e-13
 OK 135 analytic Fourier bin-average cases; max 6.717e-05
 OK 1224 exact screen-coordinate cases incl. forbidden orders
 OK 12 adaptive two-peak/Rayleigh cases
-OK 6 stable additive spectra, symmetry incl. high N
-FINAL 5/5 bestanden
+OK 16 stable additive spectra, symmetry incl. high N
+OK 6 gas sources, weights normalized, 18 zoomed bins independently verified
+OK zoom recomputes narrow peak at fixed incident-intensity normalization
+FINAL 7/7 bestanden

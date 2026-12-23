@@ -40,9 +40,22 @@ for N in (2,33,300,2000):
    assert abs(m.grating(q,N))<1e-18
   v,i,j,t=m.resolution(p);assert np.nanmax(i)>.999999 and np.nanmax(j)>.999999;assert len(v)>1000;cnt+=1
 print(f'OK {cnt} adaptive two-peak/Rayleigh cases')
-for mode in ('white','hg','pair'):
+for mode in m.MODE_NAMES:
  for N in (2,2000):
   p=m.Params(mode=mode,N=N,density=100);x,I,rgb=m.screen(p,401)
   assert np.all(np.isfinite(I)) and np.all(I>=-1e-12);assert np.allclose(I,I[::-1],atol=2e-12);assert np.allclose(rgb,rgb[::-1],atol=2e-12);assert I[200]>0
-print('OK 6 stable additive spectra, symmetry incl. high N')
-print('FINAL 5/5 bestanden')
+print(f'OK {2*len(m.MODE_NAMES)} stable additive spectra, symmetry incl. high N')
+for mode in m.GAS_LINES:
+ p=m.Params(mode=mode,N=2000);w,a=m.source(p);assert np.all((w>=380)&(w<=780)) and np.all(a>0) and abs(a.sum()-1)<1e-12
+ # Compare a fine screen bin to independent analytic Fourier primitive.
+ x0,x1=.3812,.3831;center,I,rgb=m.screen(p,21,bounds=(x0,x1));edges=np.linspace(x0,x1,22);j=np.arange(1,p.N,dtype=float)
+ F=lambda q:q/p.N+np.sum((p.N-j)/(np.pi*j*p.N*p.N)*np.sin(2*np.pi*j*q))
+ for i in (0,10,20):
+  q0=p.g*edges[i]/math.hypot(1,edges[i])/w;q1=p.g*edges[i+1]/math.hypot(1,edges[i+1])/w
+  exact=sum(weight*(F(v)-F(u))/(v-u) for u,v,weight in zip(q0,q1,a))
+  assert abs(I[i]-exact)<.001
+print('OK 6 gas sources, weights normalized, 18 zoomed bins independently verified')
+p=m.Params(mode="pair",N=2000);pos=m.position(p.g,p.lam,p.order,1)[1]
+x,I,rgb=m.screen(p,1001,bounds=(pos-.0001,pos+.0001));assert I.max()>.49 and I.max()<=1.00001
+print('OK zoom recomputes narrow peak at fixed incident-intensity normalization')
+print('FINAL 7/7 bestanden')

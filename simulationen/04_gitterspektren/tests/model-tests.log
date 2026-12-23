@@ -7,6 +7,6 @@ test_symmetry (__main__.ModelTests.test_symmetry) ... ok
 test_zero (__main__.ModelTests.test_zero) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.100s
+Ran 7 tests in 0.080s
 
 OK
