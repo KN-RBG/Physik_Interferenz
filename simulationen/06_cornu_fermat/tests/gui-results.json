@@ -1,0 +1,192 @@
+[
+  {
+    "name": "Tk-Start, alle Startparameter und vollständige Cornu-Kette",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Drei Diagramme plus 2. Zeitachse",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Gleichmäßige Gewichte der tatsächlichen gezeichneten Kette",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe a",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe b",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe yq",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe yz",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe center",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe width",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe N",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Nichtganzzahliges N verworfen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültige Wellenlänge verworfen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "NaN verworfen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron a",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron b",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron width",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider synchron N",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Reflexion: Ziel auf Quellenseite, gleicher Winkel",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Brechung: n1/n2 sichtbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Brechungsindizes Eingabe und Snell",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "n2 Slider",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Fermat-Punkt gesperrt, klare Kennzeichnung",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Fenster um Fermat-Punkt zentriert",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Klick auf Grenzfläche setzt Fenstermitte",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zeigeraufbau-Regler",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zeigeraufbau-Direkteingabe",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Vollständig",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Echter Start und Pause beim progressiven Aufbau",
+    "passed": true,
+    "detail": "(0.16666666666666666, False, 67)"
+  },
+  {
+    "name": "Pause hält Aufbau",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Vollständiger Reset",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Aliasing-Warnung bei grober Phasenabtastung",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Alle Bedienelemente in 1000×690 sichtbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Achsenbeschriftungen in 1000×690 innerhalb der Figur",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Alle Bedienelemente in 1880×1020 sichtbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Achsenbeschriftungen in 1880×1020 innerhalb der Figur",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Keine Tk-Callback-Ausnahmen",
+    "passed": true,
+    "detail": "[]"
+  }
+]

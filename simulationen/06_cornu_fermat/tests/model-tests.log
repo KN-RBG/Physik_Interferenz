@@ -1,0 +1,11 @@
+test_delay (__main__.ModelTests.test_delay) ... ok
+test_delta (__main__.ModelTests.test_delta) ... ok
+test_equal_media (__main__.ModelTests.test_equal_media) ... ok
+test_gap (__main__.ModelTests.test_gap) ... ok
+test_snell (__main__.ModelTests.test_snell) ... ok
+test_weights (__main__.ModelTests.test_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.039s
+
+OK
