@@ -1,0 +1,13 @@
+Independent complex aperture sum: 14400 points; max intensity error 4.917066753762356e-12 phase 7.142129042924804e-12 quadrature 9.248027692883323e-15
+OK N=1 without envelope constant
+OK Central maximum exact
+OK ROI normalization no above envelope
+OK N=200 principal maxima present, sample spacing resolves zeros
+OK N=200 all main peaks unity
+OK N−1 minima, next peak, lost order 4
+OK Missing orders formula
+OK Exact angle relation
+OK Measure wavelength exact at nonzero maxima
+OK Contiguous apertures equivalence to one aperture width N*g
+OK Invalid parameters rejected
+11 edge-case checks passed
