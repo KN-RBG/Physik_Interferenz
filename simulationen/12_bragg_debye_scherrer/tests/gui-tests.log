@@ -1,0 +1,54 @@
+OK Initial Bragg
+OK Standard axes
+OK Standard controls
+OK First peak
+SCREEN IF12_Bragg_1336x738.png 1336 738
+OK Decimal comma synchronization
+OK Second order
+OK Inverse measurement
+OK Equality at 90 degrees
+SCREEN IF12_Bragg_90Grad_1336x738.png 1336 738
+OK Impossible order
+OK One plane flat
+OK One plane message
+OK No peak select for N=1
+OK Sixteen exact orders
+OK Fine grid exact peaks
+SCREEN IF12_Bragg_VieleEbenen_1336x738.png 1336 738
+OK At zero no measurement
+OK Invalid value preserved
+OK Clamped max
+OK Integer N slider
+OK Anfang resets scan
+OK Actual scan advances
+OK Pause
+OK Full reset
+OK Auto end
+OK Powder mode
+OK Standard powder axes
+OK Standard powder controls
+SCREEN IF12_Pulver_1336x738.png 1336 738
+OK Family 3 selected
+OK Backward no flat projection
+OK No family possible
+OK No powder peaks
+SCREEN IF12_Pulver_KeinMaximum_1336x738.png 1336 738
+OK Powder reset
+OK Powder timer
+OK Powder pause
+OK Powder Anfang
+OK Bragg axes 1000x660
+OK Bragg controls 1000x660
+SCREEN IF12_Bragg_1000x660.png 1000 660
+OK Pulver axes 1000x660
+OK Pulver controls 1000x660
+SCREEN IF12_Pulver_1000x660.png 1000 660
+OK Bragg axes 1600x900
+OK Bragg controls 1600x900
+SCREEN IF12_Bragg_1600x900.png 1600 900
+OK Pulver axes 1600x900
+OK Pulver controls 1600x900
+SCREEN IF12_Pulver_1600x900.png 1600 900
+OK No Tk callback exceptions
+ERRORS []
+FINAL 43 / 43

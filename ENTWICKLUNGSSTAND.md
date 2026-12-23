@@ -15,6 +15,6 @@ Stand 23.12.2026. Entwicklungsdateien im Main-Branch sind keine offizielle Verö
 | 09 | Polarisation des Lichts | Python wartet auf persönliche Freigabe | [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/09_lichtpolarisation/lichtpolarisation.py) | — | 247/247 unabhängige Modellchecks, 45/45 reale Tk-GUI, 9 Screenshots; [Testbericht](simulationen/09_lichtpolarisation/TESTBERICHT.md) | Drei Folien und Zucker-POLARIMETRIE mit NIST-Kalibrierwert, schematisches ideales Modell; persönliche Python-Freigabe offen. |
 | 10 | Dispersion am Prisma im Vergleich zum Gitter | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
 | 11 | Röntgenspektrum | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
-| 12 | Bragg-Reflexion und Debye-Scherrer | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
+| 12 | Bragg-Reflexion und Debye-Scherrer | Python wartet auf persönliche Freigabe | [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/12_bragg_debye_scherrer/bragg_debye_scherrer.py) | — | 9/9 Modell, 13.014 unabhängige komplexe Zeigersummenfälle, 410 weitere Ordnungs-/Mess-/Grenzfälle, 43/43 Tk-GUI, 9 Screenshots, direkter Start; [Testbericht](simulationen/12_bragg_debye_scherrer/TESTBERICHT.md) | Kinematisches idealisiertes N-Ebenenmodell, Pulverfamilien und Linienhöhen illustrativ; persönliche Python-Freigabe offen. |
 
 [Projektplan](PROJEKTPLAN.md).

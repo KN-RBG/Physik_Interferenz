@@ -1,0 +1,14 @@
+test_bragg (__main__.ModelTests.test_bragg) ... ok
+test_complex (__main__.ModelTests.test_complex) ... ok
+test_invalid (__main__.ModelTests.test_invalid) ... ok
+test_measurement (__main__.ModelTests.test_measurement) ... ok
+test_minimum (__main__.ModelTests.test_minimum) ... ok
+test_one (__main__.ModelTests.test_one) ... ok
+test_orders (__main__.ModelTests.test_orders) ... ok
+test_powder (__main__.ModelTests.test_powder) ... ok
+test_zero (__main__.ModelTests.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.027s
+
+OK
