@@ -1,0 +1,28 @@
+9764 independent complex/quadrature positions; max I error 6.328271240363392e-15 field 4.822599622860188e-15
+OK Central normalization exact 1/4 + 1/4, incoherent 1/2, coherent 1
+OK Strict main-lobe count 10/100
+OK Missing/weak classification
+OK Strict main-lobe count 20/100
+OK Missing/weak classification
+OK Strict main-lobe count 40/100
+OK Missing/weak classification
+OK Strict main-lobe count 20/130
+OK Missing/weak classification
+OK Strict main-lobe count 20/40
+OK Missing/weak classification
+OK Strict main-lobe count 20/20
+OK Missing/weak classification
+OK Strict main-lobe count 31/101
+OK Missing/weak classification
+OK Strict main-lobe count 17/80
+OK Missing/weak classification
+OK Missing order 5 exactly
+OK Near suppression not marked exact
+OK Adaptive sampling < 1/47 order
+OK Spaltbreite smooth endpoints
+OK Spaltbreite valid across cycle
+OK Spaltabstand smooth endpoints
+OK Spaltabstand valid across cycle
+OK Exact sin inverse
+OK Invalid geometry rejected
+26 edge-case groups passed
