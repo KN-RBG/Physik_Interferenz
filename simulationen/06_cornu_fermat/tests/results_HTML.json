@@ -1,0 +1,307 @@
+[
+  {
+    "name": "Freigegebener Python-SHA",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Offline-Start, drei SVGs, vollständige Kette",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe a",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe b",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe yq",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe yz",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe center",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe width",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zahleingabe N",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Wert abgelehnt N",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Wert abgelehnt lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Wert abgelehnt width",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider a",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider b",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider width",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider lam",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Slider N",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Modus 0: tatsächlicher aktueller Weg/Phase/Zeiger synchron, Bankers rounding",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Modus 0: Nullaufbau ohne aktuelle Marker",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Modus 0: vollständiger Aufbau",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Modus 1: tatsächlicher aktueller Weg/Phase/Zeiger synchron, Bankers rounding",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Modus 1: Nullaufbau ohne aktuelle Marker",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Modus 1: vollständiger Aufbau",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Modus 2: tatsächlicher aktueller Weg/Phase/Zeiger synchron, Bankers rounding",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Modus 2: Nullaufbau ohne aktuelle Marker",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Modus 2: vollständiger Aufbau",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Brechzahlen frei einstellbar",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Brechzahl-Slider",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Fermat-Weg gesperrt",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Zentrier-Preset",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Echter Maus-Klick auf Fläche",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Prozentdirekteingabe",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Ungültiger Prozentwert verworfen",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Echte Animation und Pause, synchron",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Pause hält Zustand",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Reset alle Parameter und aktueller letzter Weg",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Warnung Unterabtastung",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Python-Parität 380/380",
+    "passed": true,
+    "detail": "max complex sum 6.24117e-15"
+  },
+  {
+    "name": "Unabhängige Fermat-/Snell-/Phasenfälle 380/380",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Unabhängige Kontinuumsintegration 12/12",
+    "passed": true,
+    "detail": "1.903496072552069e-05"
+  },
+  {
+    "name": "Layout 1024x768 DPR1",
+    "passed": true,
+    "detail": "{'w': 1024, 'h': 768, 'sw': 1024, 'sh': 768, 'ss': [[319.265625, 207.890625, 319.265625, 207.890625], [319.265625, 207.890625, 319.265625, 207.890625], [651.71875, 288.671875, 651.71875, 288.671875]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1024x768",
+    "passed": true,
+    "detail": "768"
+  },
+  {
+    "name": "Synchronisation DPR 1",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 1366x768 DPR1.25",
+    "passed": true,
+    "detail": "{'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 207.890625, 462.84375, 207.890625], [462.859375, 207.890625, 462.859375, 207.890625], [938.890625, 288.671875, 938.890625, 288.671875]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1366x768",
+    "passed": true,
+    "detail": "768"
+  },
+  {
+    "name": "Synchronisation DPR 1.25",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 1366x768 DPR1.5",
+    "passed": true,
+    "detail": "{'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 207.890625, 462.84375, 207.890625], [462.859375, 207.890625, 462.859375, 207.890625], [938.890625, 288.671875, 938.890625, 288.671875]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1366x768",
+    "passed": true,
+    "detail": "768"
+  },
+  {
+    "name": "Synchronisation DPR 1.5",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 1366x768 DPR2",
+    "passed": true,
+    "detail": "{'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 207.890625, 462.84375, 207.890625], [462.859375, 207.890625, 462.859375, 207.890625], [938.890625, 288.671875, 938.890625, 288.671875]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1366x768",
+    "passed": true,
+    "detail": "768"
+  },
+  {
+    "name": "Synchronisation DPR 2",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 1920x1080 DPR1",
+    "passed": true,
+    "detail": "{'w': 1920, 'h': 1080, 'sw': 1920, 'sh': 1080, 'ss': [[615.71875, 326.640625, 615.71875, 326.640625], [615.734375, 326.640625, 615.734375, 326.640625], [1245.453125, 449.5, 1245.453125, 449.5]]}"
+  },
+  {
+    "name": "PC vollständige Höhe 1920x1080",
+    "passed": true,
+    "detail": "1080"
+  },
+  {
+    "name": "Synchronisation DPR 1",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Layout 390x844 DPR2",
+    "passed": true,
+    "detail": "{'w': 390, 'h': 844, 'sw': 390, 'sh': 1704, 'ss': [[347, 215.6875, 347, 215.6875], [347, 215.6875, 347, 215.6875], [347, 215.6875, 347, 215.6875]]}"
+  },
+  {
+    "name": "Synchronisation DPR 2",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Live-Resize ohne Zustandsverlust",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "Keine JS-Fehler",
+    "passed": true,
+    "detail": "[]"
+  },
+  {
+    "name": "Keine externen Ressourcen offline",
+    "passed": true,
+    "detail": "['file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html']"
+  }
+]

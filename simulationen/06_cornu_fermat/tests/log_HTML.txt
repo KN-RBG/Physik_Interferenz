@@ -1,0 +1,62 @@
+OK Freigegebener Python-SHA 
+OK Offline-Start, drei SVGs, vollständige Kette 
+OK Zahleingabe a 
+OK Zahleingabe b 
+OK Zahleingabe yq 
+OK Zahleingabe yz 
+OK Zahleingabe center 
+OK Zahleingabe width 
+OK Zahleingabe lam 
+OK Zahleingabe N 
+OK Ungültiger Wert abgelehnt N 
+OK Ungültiger Wert abgelehnt lam 
+OK Ungültiger Wert abgelehnt width 
+OK Slider a 
+OK Slider b 
+OK Slider width 
+OK Slider lam 
+OK Slider N 
+OK Modus 0: tatsächlicher aktueller Weg/Phase/Zeiger synchron, Bankers rounding 
+OK Modus 0: Nullaufbau ohne aktuelle Marker 
+OK Modus 0: vollständiger Aufbau 
+OK Modus 1: tatsächlicher aktueller Weg/Phase/Zeiger synchron, Bankers rounding 
+OK Modus 1: Nullaufbau ohne aktuelle Marker 
+OK Modus 1: vollständiger Aufbau 
+OK Modus 2: tatsächlicher aktueller Weg/Phase/Zeiger synchron, Bankers rounding 
+OK Modus 2: Nullaufbau ohne aktuelle Marker 
+OK Modus 2: vollständiger Aufbau 
+OK Brechzahlen frei einstellbar 
+OK Brechzahl-Slider 
+OK Fermat-Weg gesperrt 
+OK Zentrier-Preset 
+OK Echter Maus-Klick auf Fläche 
+OK Prozentdirekteingabe 
+OK Ungültiger Prozentwert verworfen 
+OK Echte Animation und Pause, synchron 
+OK Pause hält Zustand 
+OK Reset alle Parameter und aktueller letzter Weg 
+OK Warnung Unterabtastung 
+OK Python-Parität 380/380 max complex sum 6.24117e-15
+OK Unabhängige Fermat-/Snell-/Phasenfälle 380/380 
+OK Unabhängige Kontinuumsintegration 12/12 1.903496072552069e-05
+OK Layout 1024x768 DPR1 {'w': 1024, 'h': 768, 'sw': 1024, 'sh': 768, 'ss': [[319.265625, 207.890625, 319.265625, 207.890625], [319.265625, 207.890625, 319.265625, 207.890625], [651.71875, 288.671875, 651.71875, 288.671875]]}
+OK PC vollständige Höhe 1024x768 768
+OK Synchronisation DPR 1 
+OK Layout 1366x768 DPR1.25 {'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 207.890625, 462.84375, 207.890625], [462.859375, 207.890625, 462.859375, 207.890625], [938.890625, 288.671875, 938.890625, 288.671875]]}
+OK PC vollständige Höhe 1366x768 768
+OK Synchronisation DPR 1.25 
+OK Layout 1366x768 DPR1.5 {'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 207.890625, 462.84375, 207.890625], [462.859375, 207.890625, 462.859375, 207.890625], [938.890625, 288.671875, 938.890625, 288.671875]]}
+OK PC vollständige Höhe 1366x768 768
+OK Synchronisation DPR 1.5 
+OK Layout 1366x768 DPR2 {'w': 1366, 'h': 768, 'sw': 1366, 'sh': 768, 'ss': [[462.84375, 207.890625, 462.84375, 207.890625], [462.859375, 207.890625, 462.859375, 207.890625], [938.890625, 288.671875, 938.890625, 288.671875]]}
+OK PC vollständige Höhe 1366x768 768
+OK Synchronisation DPR 2 
+OK Layout 1920x1080 DPR1 {'w': 1920, 'h': 1080, 'sw': 1920, 'sh': 1080, 'ss': [[615.71875, 326.640625, 615.71875, 326.640625], [615.734375, 326.640625, 615.734375, 326.640625], [1245.453125, 449.5, 1245.453125, 449.5]]}
+OK PC vollständige Höhe 1920x1080 1080
+OK Synchronisation DPR 1 
+OK Layout 390x844 DPR2 {'w': 390, 'h': 844, 'sw': 390, 'sh': 1704, 'ss': [[347, 215.6875, 347, 215.6875], [347, 215.6875, 347, 215.6875], [347, 215.6875, 347, 215.6875]]}
+OK Synchronisation DPR 2 
+OK Live-Resize ohne Zustandsverlust 
+OK Keine JS-Fehler []
+OK Keine externen Ressourcen offline ['file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html', 'file:///workspace/scratch/e706dc0bfea3/kapitel-interferenz/html06/simulation.html']
+FINAL 61 / 61
