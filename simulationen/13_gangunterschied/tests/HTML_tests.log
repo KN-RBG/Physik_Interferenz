@@ -1,0 +1,119 @@
+PASS 1024 direct file open
+PASS 175 exact Python geometry/equality cases
+PASS independent Decimal roots and bound
+PASS 75 circle cases incl cardinal angles
+PASS 16 presets
+PASS 1024x768_DPR1 Layout
+PASS d input 1024x768_DPR1
+PASS x input 1024x768_DPR1
+PASS y input 1024x768_DPR1
+PASS invalid
+PASS clamp
+PASS slider
+PASS actual drag with snap
+PASS preset bisector
+PASS preset equality bisector
+PASS preset between
+PASS preset equality between
+PASS preset left
+PASS preset equality left
+PASS preset right
+PASS preset equality right
+PASS circle start
+PASS pause
+PASS cardinal 90
+PASS cardinal 180
+PASS cardinal 0
+PASS animated angle
+PASS pause stable
+PASS 1024x768_DPR1 circle Layout
+PASS drag exits circle
+PASS coincident case
+PASS full reset
+PASS 1366 direct file open
+PASS 1366x768_DPR1 Layout
+PASS d input 1366x768_DPR1
+PASS x input 1366x768_DPR1
+PASS y input 1366x768_DPR1
+PASS invalid
+PASS clamp
+PASS slider
+PASS actual drag with snap
+PASS preset bisector
+PASS preset equality bisector
+PASS preset between
+PASS preset equality between
+PASS preset left
+PASS preset equality left
+PASS preset right
+PASS preset equality right
+PASS circle start
+PASS pause
+PASS cardinal 90
+PASS cardinal 180
+PASS cardinal 0
+PASS animated angle
+PASS pause stable
+PASS 1366x768_DPR1 circle Layout
+PASS drag exits circle
+PASS coincident case
+PASS full reset
+PASS 1920 direct file open
+PASS 1920x1080_DPR1 Layout
+PASS d input 1920x1080_DPR1
+PASS x input 1920x1080_DPR1
+PASS y input 1920x1080_DPR1
+PASS invalid
+PASS clamp
+PASS slider
+PASS actual drag with snap
+PASS preset bisector
+PASS preset equality bisector
+PASS preset between
+PASS preset equality between
+PASS preset left
+PASS preset equality left
+PASS preset right
+PASS preset equality right
+PASS circle start
+PASS pause
+PASS cardinal 90
+PASS cardinal 180
+PASS cardinal 0
+PASS animated angle
+PASS pause stable
+PASS 1920x1080_DPR1 circle Layout
+PASS drag exits circle
+PASS coincident case
+PASS full reset
+PASS 1366 direct file open
+PASS 1366x768_DPR2 Layout
+PASS d input 1366x768_DPR2
+PASS x input 1366x768_DPR2
+PASS y input 1366x768_DPR2
+PASS invalid
+PASS clamp
+PASS slider
+PASS actual drag with snap
+PASS preset bisector
+PASS preset equality bisector
+PASS preset between
+PASS preset equality between
+PASS preset left
+PASS preset equality left
+PASS preset right
+PASS preset equality right
+PASS circle start
+PASS pause
+PASS cardinal 90
+PASS cardinal 180
+PASS cardinal 0
+PASS animated angle
+PASS pause stable
+PASS 1366x768_DPR2 circle Layout
+PASS drag exits circle
+PASS coincident case
+PASS full reset
+PASS no JS error
+PASS offline no external requests
+118/118 PASS

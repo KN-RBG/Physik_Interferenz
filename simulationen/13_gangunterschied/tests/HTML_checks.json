@@ -1,0 +1,478 @@
+{
+  "checks": [
+    [
+      "1024 direct file open",
+      true
+    ],
+    [
+      "175 exact Python geometry/equality cases",
+      true
+    ],
+    [
+      "independent Decimal roots and bound",
+      true
+    ],
+    [
+      "75 circle cases incl cardinal angles",
+      true
+    ],
+    [
+      "16 presets",
+      true
+    ],
+    [
+      "1024x768_DPR1 Layout",
+      true
+    ],
+    [
+      "d input 1024x768_DPR1",
+      true
+    ],
+    [
+      "x input 1024x768_DPR1",
+      true
+    ],
+    [
+      "y input 1024x768_DPR1",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "actual drag with snap",
+      true
+    ],
+    [
+      "preset bisector",
+      true
+    ],
+    [
+      "preset equality bisector",
+      true
+    ],
+    [
+      "preset between",
+      true
+    ],
+    [
+      "preset equality between",
+      true
+    ],
+    [
+      "preset left",
+      true
+    ],
+    [
+      "preset equality left",
+      true
+    ],
+    [
+      "preset right",
+      true
+    ],
+    [
+      "preset equality right",
+      true
+    ],
+    [
+      "circle start",
+      true
+    ],
+    [
+      "pause",
+      true
+    ],
+    [
+      "cardinal 90",
+      true
+    ],
+    [
+      "cardinal 180",
+      true
+    ],
+    [
+      "cardinal 0",
+      true
+    ],
+    [
+      "animated angle",
+      true
+    ],
+    [
+      "pause stable",
+      true
+    ],
+    [
+      "1024x768_DPR1 circle Layout",
+      true
+    ],
+    [
+      "drag exits circle",
+      true
+    ],
+    [
+      "coincident case",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "1366 direct file open",
+      true
+    ],
+    [
+      "1366x768_DPR1 Layout",
+      true
+    ],
+    [
+      "d input 1366x768_DPR1",
+      true
+    ],
+    [
+      "x input 1366x768_DPR1",
+      true
+    ],
+    [
+      "y input 1366x768_DPR1",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "actual drag with snap",
+      true
+    ],
+    [
+      "preset bisector",
+      true
+    ],
+    [
+      "preset equality bisector",
+      true
+    ],
+    [
+      "preset between",
+      true
+    ],
+    [
+      "preset equality between",
+      true
+    ],
+    [
+      "preset left",
+      true
+    ],
+    [
+      "preset equality left",
+      true
+    ],
+    [
+      "preset right",
+      true
+    ],
+    [
+      "preset equality right",
+      true
+    ],
+    [
+      "circle start",
+      true
+    ],
+    [
+      "pause",
+      true
+    ],
+    [
+      "cardinal 90",
+      true
+    ],
+    [
+      "cardinal 180",
+      true
+    ],
+    [
+      "cardinal 0",
+      true
+    ],
+    [
+      "animated angle",
+      true
+    ],
+    [
+      "pause stable",
+      true
+    ],
+    [
+      "1366x768_DPR1 circle Layout",
+      true
+    ],
+    [
+      "drag exits circle",
+      true
+    ],
+    [
+      "coincident case",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "1920 direct file open",
+      true
+    ],
+    [
+      "1920x1080_DPR1 Layout",
+      true
+    ],
+    [
+      "d input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "x input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "y input 1920x1080_DPR1",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "actual drag with snap",
+      true
+    ],
+    [
+      "preset bisector",
+      true
+    ],
+    [
+      "preset equality bisector",
+      true
+    ],
+    [
+      "preset between",
+      true
+    ],
+    [
+      "preset equality between",
+      true
+    ],
+    [
+      "preset left",
+      true
+    ],
+    [
+      "preset equality left",
+      true
+    ],
+    [
+      "preset right",
+      true
+    ],
+    [
+      "preset equality right",
+      true
+    ],
+    [
+      "circle start",
+      true
+    ],
+    [
+      "pause",
+      true
+    ],
+    [
+      "cardinal 90",
+      true
+    ],
+    [
+      "cardinal 180",
+      true
+    ],
+    [
+      "cardinal 0",
+      true
+    ],
+    [
+      "animated angle",
+      true
+    ],
+    [
+      "pause stable",
+      true
+    ],
+    [
+      "1920x1080_DPR1 circle Layout",
+      true
+    ],
+    [
+      "drag exits circle",
+      true
+    ],
+    [
+      "coincident case",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "1366 direct file open",
+      true
+    ],
+    [
+      "1366x768_DPR2 Layout",
+      true
+    ],
+    [
+      "d input 1366x768_DPR2",
+      true
+    ],
+    [
+      "x input 1366x768_DPR2",
+      true
+    ],
+    [
+      "y input 1366x768_DPR2",
+      true
+    ],
+    [
+      "invalid",
+      true
+    ],
+    [
+      "clamp",
+      true
+    ],
+    [
+      "slider",
+      true
+    ],
+    [
+      "actual drag with snap",
+      true
+    ],
+    [
+      "preset bisector",
+      true
+    ],
+    [
+      "preset equality bisector",
+      true
+    ],
+    [
+      "preset between",
+      true
+    ],
+    [
+      "preset equality between",
+      true
+    ],
+    [
+      "preset left",
+      true
+    ],
+    [
+      "preset equality left",
+      true
+    ],
+    [
+      "preset right",
+      true
+    ],
+    [
+      "preset equality right",
+      true
+    ],
+    [
+      "circle start",
+      true
+    ],
+    [
+      "pause",
+      true
+    ],
+    [
+      "cardinal 90",
+      true
+    ],
+    [
+      "cardinal 180",
+      true
+    ],
+    [
+      "cardinal 0",
+      true
+    ],
+    [
+      "animated angle",
+      true
+    ],
+    [
+      "pause stable",
+      true
+    ],
+    [
+      "1366x768_DPR2 circle Layout",
+      true
+    ],
+    [
+      "drag exits circle",
+      true
+    ],
+    [
+      "coincident case",
+      true
+    ],
+    [
+      "full reset",
+      true
+    ],
+    [
+      "no JS error",
+      true
+    ],
+    [
+      "offline no external requests",
+      true
+    ]
+  ],
+  "errors": [],
+  "external": []
+}

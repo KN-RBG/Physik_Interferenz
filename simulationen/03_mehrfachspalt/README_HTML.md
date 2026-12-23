@@ -1,0 +1,7 @@
+# IF03 – Interferenz am Einzel-, Doppel- und Mehrfachspalt (HTML-Testversion)
+
+Einzeldatei simulation.html direkt lokal im Browser öffnen; keine externen Bibliotheken. Modernisierung des bestehenden Mehrfachspaltmodells gemäß persönlicher Python-Freigabe. Die veröffentlichte ältere Simulationskarte und deren bisherige URL sowie QR-Code bleiben bis zur Veröffentlichungsfreigabe unverändert.
+
+N = 1–200, Breite, Mittenabstand, Wellenlänge, Schirmabstand und freier Schirmbereich. Direkte Eingabe und Regler, Vergleich (2, 3, 4, 5, 10, 20), mikrowellenanaloges Doppelspalt-/Winkelmodell, Einspaltfaktor und separate Hülle, Messordnung, anklickbare Messposition, Zeigeraddition und Hauptordnungs-/fehlende-Ordnungs-Markierungen, vollständiger Reset. Das Schirmbild ist auf dieselbe Ortsachse wie das Profil abgebildet. Normierung auf I(0), nicht auf das Maximum des Ausschnitts. Modell, Grenzen und Parameter wie freigegebene Python-Version.
+
+Browser statt Tk/Matplotlib: responsive SVG- und Rastergrafik, deutlich sichtbare Legenden. Sehr dichte Kurven werden zur Darstellung pixelweise mittels Minimum/Maximum komprimiert; die Rechenwerte und exakten Nullstellen/Hauptmaxima bleiben unverändert. Diagrammexport SVG, PNG, PDF direkt im Browser; PDF bettet ein Rasterbild des gesamten Diagramms ein, anders als der Matplotlib-Vektorexport. Keine Netzwerkabhängigkeit, ausgenommen freiwilliger Portal-Rücklink.

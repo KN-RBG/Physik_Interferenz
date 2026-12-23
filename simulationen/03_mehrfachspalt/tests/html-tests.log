@@ -1,0 +1,42 @@
+OK Offline default
+parity positions 7200 max Python delta 9.162670622231417e-13 independent intensity 3.0347946378128654e-13
+OK Python and independent complex sum
+OK Adaptive N=200 grid
+OK Asymmetric ROI below envelope
+OK Input n
+OK Input b
+OK Input g
+OK Input a
+OK Input wave
+OK Input lo
+OK Input hi
+OK Input x
+OK N=1 constant without diffraction
+OK Single slit and envelope separate
+OK b>g rejected
+OK N slider
+OK Compare selected 2/3/4
+OK Toggle compare N20
+OK Missing fourth, no measurement
+OK Click selects center
+OK Microwave preset / hidden inappropriate controls
+OK Microwave order 1
+OK Expanded screen slider
+OK Export SVG
+OK Export PNG
+OK Export PDF
+OK Full reset
+OK Layout 1024x768 DPR1
+OK Layout 1024x768 DPR1.25
+OK Layout 1024x768 DPR1.5
+OK Layout 1024x768 DPR2
+OK Layout 1366x768 DPR1
+OK Layout 1366x768 DPR1.25
+OK Layout 1366x768 DPR1.5
+OK Layout 1366x768 DPR2
+OK Layout 1920x1080 DPR1
+OK Layout 1920x1080 DPR1.25
+OK Layout 1920x1080 DPR1.5
+OK Layout 1920x1080 DPR2
+OK No JS errors or HTTP requests
+40 Prüfgruppen bestanden
