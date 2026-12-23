@@ -1,0 +1,20 @@
+# Entwicklungsstand – Interferenzphänomene
+
+Stand 23.12.2026. Entwicklungsdateien im Main-Branch sind keine offizielle Veröffentlichung. Bestehende produktive Simulationen bleiben unverändert.
+
+| Nr. | Simulation | Entwicklungsstand | Python-Datei | HTML-Version | Testergebnisse | Freigaben / bekannte Probleme |
+|---|---|---|---|---|---|---|
+| 01 | Interferenz im Raum | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
+| 02 | Huygenssches Prinzip und Beugung | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
+| 03 | Interferenz am Einzel-, Doppel- und Mehrfachspalt | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
+| 04 | Gitterspektren und Auflösungsvermögen | Geplant | — | — | — | Python-Freigabe ausstehend |
+| 05 | Michelson-Interferometer | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
+| 06 | Wellenoptik, Fermat und Cornu-Spirale | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
+| 07 | Räumliche und zeitliche Kohärenz des Lichts | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
+| 08 | Interferenz an dünnen Schichten | Geplant | — | — | — | Python-Freigabe ausstehend |
+| 09 | Polarisation des Lichts | Geplant | — | — | — | Python-Freigabe ausstehend |
+| 10 | Dispersion am Prisma im Vergleich zum Gitter | Geplant | — | — | — | Python-Freigabe ausstehend |
+| 11 | Röntgenspektrum | Geplant | — | — | — | Python-Freigabe ausstehend |
+| 12 | Bragg-Reflexion und Debye-Scherrer | Geplant | — | — | — | Python-Freigabe ausstehend |
+
+[Projektplan](PROJEKTPLAN.md).
