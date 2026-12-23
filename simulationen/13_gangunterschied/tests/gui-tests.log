@@ -1,0 +1,73 @@
+PASS controls visible 1000
+PASS entry d
+PASS entry x
+PASS entry y
+PASS bad entry
+PASS clamp
+PASS slider
+PASS field drag and axial snap
+PASS preset bisector
+PASS preset between
+PASS preset left
+PASS exact maximum left
+PASS preset right
+PASS exact maximum right
+PASS start circle
+PASS pause
+PASS circle at 90
+PASS circle at 180
+PASS circle at 0
+PASS animated angle
+PASS pause stable
+PASS drag exits circle
+PASS coincident
+PASS full reset
+PASS controls visible 1336
+PASS entry d
+PASS entry x
+PASS entry y
+PASS bad entry
+PASS clamp
+PASS slider
+PASS field drag and axial snap
+PASS preset bisector
+PASS preset between
+PASS preset left
+PASS exact maximum left
+PASS preset right
+PASS exact maximum right
+PASS start circle
+PASS pause
+PASS circle at 90
+PASS circle at 180
+PASS circle at 0
+PASS animated angle
+PASS pause stable
+PASS drag exits circle
+PASS coincident
+PASS full reset
+PASS controls visible 1600
+PASS entry d
+PASS entry x
+PASS entry y
+PASS bad entry
+PASS clamp
+PASS slider
+PASS field drag and axial snap
+PASS preset bisector
+PASS preset between
+PASS preset left
+PASS exact maximum left
+PASS preset right
+PASS exact maximum right
+PASS start circle
+PASS pause
+PASS circle at 90
+PASS circle at 180
+PASS circle at 0
+PASS animated angle
+PASS pause stable
+PASS drag exits circle
+PASS coincident
+PASS full reset
+72/72 PASS

@@ -1,0 +1,13 @@
+test_axis (__main__.Test.test_axis) ... ok
+test_bisector (__main__.Test.test_bisector) ... ok
+test_circle (__main__.Test.test_circle) ... ok
+test_coincident (__main__.Test.test_coincident) ... ok
+test_off_axis (__main__.Test.test_off_axis) ... ok
+test_presets (__main__.Test.test_presets) ... ok
+test_reference (__main__.Test.test_reference) ... ok
+test_symmetry (__main__.Test.test_symmetry) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+OK
