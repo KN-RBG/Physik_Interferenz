@@ -1,0 +1,9 @@
+# IF14 – tatsächlicher HTML-Testbericht
+
+Freigegebene Python-Referenz SHA-256 a7ee750c4c1f8699426be8047d35f841a34535219a43ef08cc054b0ac21ec406. 57/57 tatsächliche Offline-Chromium-Prüfgruppen bestanden. Vergleich mit 9.840 Positionen × fünf Python-Intensitätswerten: maximaler absoluter Fehler 6,61·10⁻¹⁵; unabhängige komplexe Aperturquadratur (Gesamtintensität, 9.764 geeignete Ortswerte) maximal 7,72·10⁻¹⁵. Zentralnormierung, exakte/nahe fehlende Ordnungen und strikte Hauptkeulenordnung für acht Verhältnisse geprüft. Tatsächlicher Start, Pause, Fortsetzen und beide Sweeps; Direkteingaben, Regler, Überlappungsfehler, sämtliche Sichtbarkeiten sowie vollständiger Reset geprüft.
+
+Tatsächliche Exportdateien: PNG 1000×680 (separat visuell geprüft); WebM VP9 und MP4 H.264 (der eingesetzte Browser unterstützte beide), jeweils 1000×680 und per unabhängigen ffprobe 161 dekodierte Frames. ffmpeg bestätigte, dass Anfangs- und mittlere Frames unterschiedliche Bildinhalte haben. Der frühere 160-Sollphasen-Zyklus wird reproduziert; der Recorder kann einen zusätzlichen Anfangsframe bzw. abweichende Dauer erzeugen. Browser-GIF nicht implementiert, Python-GIF bleibt unverändert. Zustand nach Export wiederhergestellt. Legende im Export ergänzt und vollständige Browserregression wiederholt.
+
+12 tatsächliche PC-Auflösungs-/DPR-Kombinationen bei 1024×768, 1366×768, 1920×1080 und DPR 1/1,25/1,5/2, pixelgleich ausgerichtete Profil-/Schirmausrichtung getestet. Neun Browser-Screenshots und ein direkt exportiertes PNG visuell geprüft. Keine JS-Konsolen-/Laufzeitfehler und keine HTTP-Netzwerkanfragen. Browser-Testprogramm, Test des tatsächlichen exportierten PNG und Protokolle im Verzeichnis tests.
+
+Persönliche Browserprüfung und Veröffentlichung ausstehend; GitHub und Portal unverändert. Modellgrenzen identisch zur Python-Version.

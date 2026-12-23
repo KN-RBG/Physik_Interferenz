@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 – Bragg-Reflexion und Debye-Scherrer | Physik Kursstufe</title><style>
+:root{font:15px/1.35 Arial,"DejaVu Sans",sans-serif;color:#253946;background:#f5f7fa;--ink:#253946;--navy:#193c58;--blue:#246da3;--green:#21815e;--red:#c83d42;--muted:#6e8492;--grid:#d9e3eb;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:.55rem clamp(.8rem,2.7vw,2rem) .6rem}header a{color:#c5eafa;font-size:.81rem}h1{font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.16;margin:.18rem 0 0;font-weight:650}header small{font-size:.77rem}main{max-width:1600px;margin:.6rem auto;padding:0 .85rem}button,select,input{font:inherit;color:inherit}button{border:1px solid #afc2d0;background:#eef5fa;border-radius:5px;padding:.4rem .55rem;cursor:pointer;line-height:1.25}button:hover:not(:disabled){background:#dcebf4}button.primary{color:white;background:#1759a7;border-color:#1759a7}button.primary:hover{background:#124a8b}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1759a7;outline-offset:2px}input[type=range]{accent-color:#1759a7;width:100%;margin:0;min-width:0}input[type=text],select{border:1px solid #afc2d0;border-radius:4px;padding:.23rem .36rem;background:white;min-width:0}input[type=text]{text-align:right;width:100%;font-variant-numeric:tabular-nums}i{font-style:italic;font-weight:normal}sub,sup{font-size:.72em;line-height:0}sub{vertical-align:-.28em}sup{vertical-align:.48em}.vec{display:inline-block;position:relative;font-style:italic;line-height:1.15}.vec:before{content:"";position:absolute;left:0;right:0;top:-.12em;border-top:1px solid}.vec:after{content:"";position:absolute;right:0;top:-.23em;width:.22em;height:.22em;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}.panel{background:white;border:1px solid var(--border);border-radius:8px;min-width:0;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.32rem}h2{font-size:1.03rem;line-height:1.25;margin:0;color:var(--navy);font-weight:bold}.experiment{display:grid;grid-template-columns:minmax(265px,24fr) minmax(0,76fr);gap:.65rem;align-items:stretch;min-height:0}.col{display:flex;flex-direction:column;gap:.65rem;min-width:0;min-height:0}.grow{flex:1;min-height:0}.row{display:grid;grid-template-columns:minmax(0,1fr) 4.7rem;align-items:center;gap:.18rem .45rem;margin:.11rem 0}.row label{grid-column:1/-1}.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin-top:.18rem}.buttons.single{grid-template-columns:1fr}.hint{font-size:.82rem;color:var(--muted);margin:0;line-height:1.35}.read{font-variant-numeric:tabular-nums;line-height:1.45}.law{font-size:1.15rem;color:var(--navy);margin:.35rem 0 .4rem}.measure{margin:.25rem 0;line-height:1.45}.explain{margin:.3rem 0;line-height:1.45}.graphic{display:block;width:100%;height:0;min-height:120px;flex:1}.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.22fr) minmax(0,1fr);gap:.65rem;min-height:0}.plots .panel{min-height:0}.plots h2{font-size:.95rem}.mode{width:100%;font-size:.95rem}footer{margin-top:.45rem;background:#e6eef4;color:var(--muted);padding:.35rem .6rem;font-size:.79rem;min-height:2rem}svg text{user-select:none;pointer-events:none}svg{overflow:hidden}[hidden]{display:none!important}.green{color:var(--green)}.blue{color:var(--blue)}.red{color:var(--red)}
+@media(min-width:861px) and (max-height:850px){:root{font-size:14px}header{padding:.35rem 1rem}main{margin:.4rem auto}.panel{padding:.4rem .65rem;gap:.24rem}.experiment,.col,.plots{gap:.45rem}.graphic{min-height:110px}.row{margin:.06rem 0}.buttons{margin-top:.12rem}.hint{font-size:.77rem;line-height:1.3}button{padding:.3rem .35rem}footer{margin-top:.3rem}}
+@media(min-width:861px) and (min-height:681px){body{height:100vh;display:flex;flex-direction:column}header{flex:none}main{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}.experiment{flex:1;min-height:0}footer{flex:none}}
+@media(min-width:861px) and (max-height:680px){.graphic{height:230px;flex:none}}
+@media(max-width:860px){.experiment{grid-template-columns:1fr}.graphic{height:265px;flex:none}.plots{grid-template-rows:auto;gap:.45rem}.grow{flex:none}}
+@media(max-width:540px){main{padding:0 .45rem}.panel{padding:.55rem}.plots{grid-template-columns:1fr}.buttons button{font-size:.86rem}.graphic{height:250px}.law{font-size:1rem}}
+
+.experiment{grid-template-columns:minmax(255px,22fr) minmax(0,78fr)}.col .panel{gap:.23rem}.read p{margin:.4rem 0}.read .law{margin:.35rem 0}.plottext{font-size:.92rem;line-height:1.4}.quad{flex:1;min-height:0}.measure{margin:.32rem 0}.plottext p{margin:.4rem 0}.diagramLegend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.78rem;color:var(--ink)}.swatch{display:inline-block;width:1em;height:3px;vertical-align:middle;margin-right:.25rem;background:var(--blue)}.status{font-size:.79rem;min-height:1.1em}.graphic{min-height:120px}.mode{font-size:.9rem}.buttons button{white-space:nowrap}.plots .panel{overflow:hidden}.row{grid-template-columns:minmax(0,1fr) 5.4rem}
+@media(min-width:861px) and (max-height:850px){.read p{margin:.24rem 0}.plottext p{margin:.25rem 0}.graphic{min-height:105px}.row{margin:.04rem 0}.panel{padding:.38rem .55rem}.buttons{margin-top:.1rem}}
+@media(max-width:860px){.experiment{grid-template-columns:1fr}.quad{min-height:230px}.plots{grid-template-rows:auto}.graphic{height:250px;min-height:250px}.plots .panel{min-height:245px}}
+
+.lattice{display:block;width:100%;height:68px;border:1px solid var(--border);border-radius:4px;background:#fff;margin:.12rem 0}.family-table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}.family-table th{font-weight:normal;color:var(--ink);padding:.26rem .14rem;border-bottom:1px solid var(--grid)}.family-table td{text-align:center;padding:.34rem .1rem}.family-table tr.sel{font-weight:bold}.family-table tr.blue{color:var(--blue)}.family-table tr.red{color:var(--red)}.family-table tr.green{color:var(--green)}.row label i{font-weight:normal}.plottext .law{margin:.25rem 0}.plottext .measure{margin:.28rem 0}.formula{font-size:.98rem}.quad{min-height:0}.plots .panel{overflow:hidden}.legendwrap{font-size:.75rem}
+@media(min-width:861px) and (max-height:850px){.lattice{height:60px}.family-table td{padding:.2rem .1rem}.family-table th{padding:.18rem .1rem}.plottext p{margin:.18rem 0}.legendwrap{gap:.15rem .65rem}.row{margin:.015rem 0}}
+@media(max-width:860px){.quad{min-height:220px}.lattice{height:80px}}
+</style></head>
+<body><header><a href="https://kn-rbg.github.io/Physik_Simulationen/" rel="noopener">← Physik-Simulationen</a><h1>12 – Bragg-Reflexion und Debye-Scherrer</h1><small>Kursstufe JG1/JG2 · Interferenzphänomene · Netzebenen und Beugungswinkel</small></header>
+<main><section class="experiment">
+<div class="col"><section class="panel"><h2>Versuch</h2><select id="mode" class="mode" aria-label="Versuch"><option value="0">1 · Bragg-Reflexion</option><option value="1">2 · Debye-Scherrer (Pulver)</option></select><h2>Versuchsparameter</h2><div id="parameters"></div><h2>Winkelscan</h2><div id="animControls"></div><div class="buttons"><button id="play" class="primary">Start</button><button id="rewind">Anfang</button><button id="reset">Startwerte</button></div><div class="buttons single"><button id="maximum">Theoretisches Maximum einstellen</button></div><p id="hint" class="hint"></p><p id="info" class="hint green status" role="status"></p></section></div>
+<section class="plots">
+<section class="panel"><h2 id="titleA">Reflexion an Netzebenen</h2><svg id="setup" class="graphic" role="img" aria-label="Bragg-Strahlengang oder Kegelmantel"></svg></section>
+<section class="panel"><h2 id="titleB">Zeigersumme – normiert</h2><div id="legendB" class="diagramLegend legendwrap"></div><svg id="graphicB" class="graphic" role="img" aria-label="Zeigerpolygon oder Winkelkarte der Beugungsringe"></svg></section>
+<section class="panel"><h2 id="titleC">Winkelscan – Bragg-Reflexion</h2><div id="legendC" class="diagramLegend legendwrap"></div><svg id="chartC" class="graphic" role="img" aria-label="Winkelscan"></svg></section>
+<section class="panel"><h2 id="titleD">Bragg-Bedingung und Messung</h2><div id="readout" class="plottext quad"></div></section>
+</section></section><footer>Idealisierte kinematische Beugung · Keine reale Strahlungsleistung, keine quantitativen Materialdaten.</footer></main>
+<script>"use strict"; const $=id=>document.getElementById(id),BLUE="#246da3",RED="#c83d42",GREEN="#21815e",INK="#253946",GRAY="#6e8492",NAVY="#16384d",GRID="#d9e3eb",BORDER="#d4dfe8",GOLD="#c58b30";
+function fmt(v,d=3){if(!Number.isFinite(v))return "—";if(Math.abs(v)<5e-14)v=0;return Number(v.toFixed(d)).toString().replace(".",",").replace("-","−")}
+function sci(v,d=3){if(!Number.isFinite(v))return "undefiniert";if(v===0)return "0";let e=Math.floor(Math.log10(Math.abs(v)));return e>=-2&&e<=3?fmt(v,d):fmt(v/10**e,d)+" · 10<sup>"+fmt(e,0)+"</sup>"}
+function parse(s){s=String(s).trim().replaceAll("−","-").replaceAll(",",".");if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)||!Number.isFinite(Number(s)))throw Error("Ungültige Eingabe");return Number(s)}
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),roundEven=q=>{const a=Math.floor(q);return q-a===.5?a+(a%2):Math.round(q)};
+function dims(svg){return [Math.max(100,svg.clientWidth),Math.max(100,svg.clientHeight)]}
+function txt(x,y,s,c=GRAY,size=11,anchor="middle",extra=""){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" '+extra+'>'+s+'</text>'}
+function it(s){return '<tspan font-style="italic">'+s+'</tspan>'}
+function sub(s){return '<tspan baseline-shift="sub" font-size="9">'+s+'</tspan>'}
+function line(a,b,c=INK,w=1.5,dash=""){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function path(points,c=INK,w=1.5,dash="",fill="none"){return '<path d="'+points.map((a,i)=>(i?'L':'M')+a[0].toFixed(2)+' '+a[1].toFixed(2)).join(' ')+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function circle(x,y,r,fill="none",stroke=INK,sw=1,dash=""){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function arrow(a,b,c,w=1.5){let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<.3)return "";let h=Math.min(7,l*.48),q=h*.45,ux=dx/l,uy=dy/l,base=[b[0]-h*ux,b[1]-h*uy];return line(a,base,c,w)+'<polygon points="'+b.join(',')+' '+[base[0]-q*uy,base[1]+q*ux].join(',')+' '+[base[0]+q*uy,base[1]-q*ux].join(',')+'" fill="'+c+'"/>'}
+function niceStep(span,n){const raw=span/n,e=10**Math.floor(Math.log10(raw));return ([1,2,2.5,5,10].find(a=>a*e>=raw)||10)*e}
+function ticks(lo,hi,n){let step=niceStep(hi-lo,n),a=[];for(let x=Math.ceil((lo-1e-12)/step)*step;x<=hi+1e-10;x+=step){a.push(Math.abs(x)<1e-14?0:x);if(a.length>50)break}return a}
+function graphBase(svg,xlo,xhi,ylo,yhi,xlabel,ylabel,equal=false,xTicks=null){let [w,h]=dims(svg),l=47,r=w-16,t=12,b=h-34;if(equal){let scale=Math.min((r-l)/(xhi-xlo),(b-t)/(yhi-ylo)),neww=scale*(xhi-xlo),newh=scale*(yhi-ylo);l+=(r-l-neww)/2;r=l+neww;t+=(b-t-newh)/2;b=t+newh}
+ let X=x=>l+(x-xlo)/(xhi-xlo)*(r-l),Y=y=>b-(y-ylo)/(yhi-ylo)*(b-t);svg.setAttribute("viewBox","0 0 "+w+" "+h);let s="";
+ for(let y of ticks(ylo,yhi,4))s+=line([l,Y(y)],[r,Y(y)],GRID,.8)+txt(l-7,Y(y)+4,fmt(y,3),INK,10,"end");
+ for(let x of (xTicks??ticks(xlo,xhi,5)))s+=line([X(x),t],[X(x),b],GRID,.8)+txt(X(x),b+14,fmt(x,3),INK,10);
+ s+=line([l,t],[l,b],"#a7b6c3")+line([l,b],[r,b],"#a7b6c3")+txt((l+r)/2,b+28,xlabel,INK,12)+txt(l-34,(t+b)/2,ylabel,INK,11,"middle",'transform="rotate(-90 '+(l-34)+' '+((t+b)/2)+')"');
+ return {w,h,l,r,t,b,X,Y,s,scale:(r-l)/(xhi-xlo)}
+}
+const RATIOS=[1,1/Math.sqrt(2),1/Math.sqrt(3)],RAD=Math.PI/180;
+const PARAMS=[
+ [["w","Wellenlänge","λ","pm",50,250,1,154],["d","Netzebenenabstand","d","pm",80,400,1,200],["N","Netzebenen","N","",1,40,1,8],["theta","Glanzwinkel","θ","°",0,90,.1,22.643],["m","Ordnung","m","",1,16,1,1]],
+ [["w","Wellenlänge","λ","pm",50,250,1,154],["d","Netzebenenabstand","d","pm",80,400,1,200],["det","Detektorwinkel","2θ","°",0,180,.2,45.286],["family","Ebenenfamilie","","",1,3,1,1]]
+],SPEED=["speed","Wiedergabetempo","","×",.25,2,.25,1],intKeys=["N","m","family"];
+function seq(a,b,n){return Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1))}
+function pathDifference(theta,d){return 2*d*Math.sin(theta*RAD)}
+function phaseCycles(theta,d,w){if(d<=0||w<=0)throw Error("Positive Längen");return pathDifference(theta,d)/w}
+function sinc(x){if(x===0)return 1;return Math.sin(Math.PI*x)/(Math.PI*x)}
+function amplitude(theta,d,w,N){if(N<1||!Number.isInteger(N))throw Error("Positive ganze Ebenenzahl");let q=phaseCycles(theta,d,w),u=q-Math.floor(q),x=0,y=0;for(let i=0;i<N;i++){x+=Math.cos(2*Math.PI*u*i);y+=Math.sin(2*Math.PI*u*i)}return [x/N,y/N]}
+function intensity(theta,d,w,N){if(N<1||!Number.isInteger(N))throw Error("Positive ganze Ebenenzahl");let q=phaseCycles(theta,d,w),u=q+.5-Math.floor(q+.5)-.5;return (sinc(N*u)/sinc(u))**2}
+function glancingAngle(m,d,w){if(m<1||!Number.isInteger(m)||d<=0||w<=0)throw Error("Positive Ordnung und Längen");let x=m*w/(2*d);if(x>1+2e-15)return null;return Math.asin(Math.min(1,x))/RAD}
+function orders(d,w){return Array.from({length:Math.floor(2*d/w+2e-14)},(_,i)=>[i+1,glancingAngle(i+1,d,w)])}
+function inferredW(theta,d,m){return pathDifference(theta,d)/m}
+function inferredD(theta,w,m){let s=Math.sin(theta*RAD);return s>0?m*w/(2*s):null}
+function powderFamilies(d,w){return RATIOS.map((r,i)=>[i+1,d*r,glancingAngle(1,d*r,w)])}
+function screenRatio(det){return det>=0&&det<90-1e-10?Math.tan(det*RAD):null}
+function powderProfile(det,d,w){return powderFamilies(d,w).reduce((s,[i,di,t])=>s+(t===null?0:Math.exp(-.5*((det-2*t)/.7)**2)),0)}
+function defaults(mode){let p=Object.fromEntries(PARAMS[mode].map(x=>[x[0],x[7]])),t=glancingAngle(1,p.d,p.w);if(mode===0)p.theta=t;else p.det=2*t;return p}
+let mode=0,p=defaults(mode),scan=0,running=false,speed=1,last=performance.now(),raf=0,prevDraw=0,msg="",building=false;
+function value(k){return k==="speed"?speed:p[k]}function angleKey(){return mode===0?"theta":"det"}function limit(k){return [...PARAMS[mode],SPEED].find(x=>x[0]===k)}
+function row([k,d,s,u,lo,hi,st]){let v=value(k);return '<div class="row"><label id="'+k+'-label" for="'+k+'-range">'+d+(s?' <i>'+s+'</i>':'')+(u?' / '+u:'')+'</label><input id="'+k+'-range" type="range" min="'+lo+'" max="'+hi+'" step="any" value="'+v+'" aria-labelledby="'+k+'-label"><input id="'+k+'-field" type="text" inputmode="decimal" value="'+fmt(v,5)+'" aria-labelledby="'+k+'-label"></div>'+(k==="d"?'<svg id="lattice" class="lattice" role="img" aria-label="Netzebenenabstand senkrecht zwischen benachbarten Ebenen"></svg>':'')}
+function buildControls(){
+ building=true;$("mode").value=mode;$("parameters").innerHTML=PARAMS[mode].map(row).join("");$("animControls").innerHTML=row(SPEED);
+ for(let [k,d,s,u,lo,hi,st] of [...PARAMS[mode],SPEED]){
+  const r=$(k+"-range"),e=$(k+"-field");
+  r.addEventListener("input",()=>{if(!building&&r===$(k+"-range"))change(k,clamp(lo+roundEven((+r.value-lo)/st)*st,lo,hi))});
+  r.addEventListener("keydown",ev=>{let v=+r.value,delta=({ArrowLeft:-st,ArrowDown:-st,ArrowRight:st,ArrowUp:st,PageUp:10*st,PageDown:-10*st})[ev.key];if(delta!==undefined||ev.key==="Home"||ev.key==="End"){ev.preventDefault();change(k,ev.key==="Home"?lo:ev.key==="End"?hi:clamp(lo+roundEven((v+delta-lo)/st)*st,lo,hi))}});
+  e.addEventListener("change",()=>{if(!building&&e===$(k+"-field"))commit(k,lo,hi)});e.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!building&&e===$(k+"-field")){ev.preventDefault();commit(k,lo,hi)}})
+ }$("play").textContent=running?"Pause":"Start";$("hint").textContent=mode===0?"Tempo 1: 15°/s. Winkel zur Ebene.":"3 illustrative Familien, 1. Ordnung. Winkelkarte.";building=false;
+}
+function sync(k){$(k+"-range").value=value(k);$(k+"-field").value=fmt(value(k),5)}
+function commit(k,lo,hi){if(building)return;let e=$(k+"-field");if(e.value===fmt(value(k),5))return;try{let v=clamp(parse(e.value),lo,hi);if(intKeys.includes(k))v=roundEven(v);if(Math.abs(v-value(k))<=1e-11){sync(k);return}change(k,v)}catch(err){sync(k);msg="Ungültige Eingabe.";draw()}}
+function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;$("play").textContent="Start"}
+function change(k,v,automatic=false){if(intKeys.includes(k))v=roundEven(v);if(k==="speed")speed=v;else{p[k]=v;msg="";if(k===angleKey()){scan=v;if(!automatic)stop()}else if(["w","d","N"].includes(k))scan=p[angleKey()]}sync(k);draw()}
+function reset(){stop();p=defaults(mode);scan=0;speed=1;msg="";buildControls();draw()}
+function rewind(){stop();scan=0;p[angleKey()]=0;msg="";sync(angleKey());draw()}
+function selectMaximum(){let v;if(mode===0){if(p.N===1){msg="Kein Interferenzmaximum.";draw();return}v=glancingAngle(p.m,p.d,p.w)}else{let t=powderFamilies(p.d,p.w)[p.family-1][2];v=t===null?null:2*t}if(v===null){msg="Hier kein Winkel möglich.";draw();return}change(angleKey(),v);msg="Maximum eingestellt.";draw()}
+function toggle(){if(running){stop();draw();return}if(p[angleKey()]>=limit(angleKey())[5])rewind();running=true;last=performance.now();prevDraw=last;$("play").textContent="Pause";raf=requestAnimationFrame(tickFrame)}
+function tickFrame(now){raf=0;if(!running)return;let key=angleKey(),max=limit(key)[5];p[key]=Math.min(max,p[key]+15*speed*(now-last)/1000);scan=p[key];last=now;msg="";if(now-prevDraw>=65||p[key]>=max){sync(key);draw();prevDraw=now}if(p[key]>=max)stop();else raf=requestAnimationFrame(tickFrame)}
+$("mode").addEventListener("change",()=>{mode=Number($("mode").value);reset()});$("play").addEventListener("click",toggle);$("reset").addEventListener("click",reset);$("rewind").addEventListener("click",rewind);$("maximum").addEventListener("click",selectMaximum);
+function setView(svg){let [w,h]=dims(svg);svg.setAttribute("viewBox","0 0 "+w+" "+h);return [w,h]}
+function legend(el,items){el.innerHTML=items.map(([name,color,type="line"])=>'<span><span class="swatch" style="'+(type==="dot"?"width:8px;height:8px;border-radius:50%;background:"+color:type==="dash"?"height:0;background:none;border-top:2px dashed "+color:"background:"+color)+'"></span>'+name+'</span>').join("")}
+function mathnum(v){if(v===null||!Number.isFinite(v))return "—";if(v===0)return "0";if(Math.abs(v)>=1e5||Math.abs(v)<1e-3){let e=Math.floor(Math.log10(Math.abs(v)));return fmt(v/10**e)+" · 10<sup>"+fmt(e,0)+"</sup>"}return fmt(v)}
+function drawLattice(){
+ let svg=$("lattice"),w=Math.max(200,svg.clientWidth),h=Math.max(55,svg.clientHeight);svg.setAttribute("viewBox","0 0 "+w+" "+h);let x0=109,x1=w-9,mid=h/2,gap=p.d*(h-14)/800,rows=[mid-gap,mid,mid+gap],s=txt(7,12,"Netzebenen",INK,10,"start")+txt(7,33,fmt(p.d,2)+" pm",INK,13,"start",'class="d-value"')+txt(7,h-9,"senkrecht",BLUE,10,"start");
+ for(let y of rows){s+='<g class="lattice-plane" data-y="'+y+'">'+line([x0,y],[x1,y],"#9eb1bf",1)+'</g>';for(let x of seq(x0,x1,8))s+='<g class="lattice-atom">'+circle(x,y,2,"#6e8492","#6e8492",0)+'</g>'}
+ let x=97,a=rows[0],b=rows[1],ah=Math.min(5,gap*.35),q=Math.max(1.5,ah*.6);
+ for(let y of [a,b])s+=line([x-1,y],[x0,y],BLUE,1,"2 2");
+ s+='<g class="d-arrow" data-x1="'+x+'" data-y1="'+a+'" data-x2="'+x+'" data-y2="'+b+'">'+line([x,a],[x,b],BLUE,1.3)+'<polygon points="'+x+','+a+' '+(x-q)+','+(a+ah)+' '+(x+q)+','+(a+ah)+'" fill="'+BLUE+'"/><polygon points="'+x+','+b+' '+(x-q)+','+(b-ah)+' '+(x+q)+','+(b-ah)+'" fill="'+BLUE+'"/></g>'+txt(x-9,(a+b)/2+4,it("d"),BLUE,12);
+ svg.innerHTML=s;svg.dataset.d=p.d;svg.dataset.gap=gap;
+}
+function geometry(){
+ let svg=$("setup"),[w,h]=setView(svg),sc=Math.min(w/7.6,h/6),offx=w/2,offy=(h-6*sc)/2,Y=y=>offy+(3.2-y)*sc,X=x=>offx+x*sc,P=(x,y)=>[X(x),Y(y)],theta=p.theta*RAD,sn=Math.sin(theta),cs=Math.cos(theta),gap=.0045*p.d,s="";
+ for(let [j,y] of [0,-gap].entries()){s+='<g class="geometry-plane" data-y="'+y+'" opacity="'+(p.N===1&&j===1?.25:1)+'">'+line(P(-3.4,y),P(3.4,y),"#9eb1bf",1);for(let x of seq(-3.3,3.3,13))s+=circle(X(x),Y(y),3,"#92a5b5","#92a5b5",0);s+="</g>"}
+ s+=arrow(P(-3.25,0),P(-3.25,-gap),INK,1.3)+arrow(P(-3.25,-gap),P(-3.25,0),INK,1.3)+txt(X(-3.52),Y(-gap/2)+4,it("d"),INK,12);
+ let u=[cs,-sn],v=[cs,sn],b=[0,-gap],add=(a,b,k)=>[a[0]+k*b[0],a[1]+k*b[1]];
+ for(let [pt,col] of p.N===1?[[[0,0],BLUE]]:[[[0,0],BLUE],[b,GREEN]])s+=arrow(P(...add(pt,u,-2.7)),P(...pt),col,1.8)+arrow(P(...pt),P(...add(pt,v,2.7)),col,1.8);
+ let A=add(b,u,-gap*sn),C=add(b,v,gap*sn);
+ if(p.N>1&&sn>1e-4){s+=path([P(...A),P(...b),P(...C)],GOLD,3.3)+line(P(0,0),P(...A),GRID,1,"4 3")+line(P(0,0),P(...C),GRID,1,"4 3");for(let z of [A,b,C])s+=circle(...P(...z),2.6,GOLD,GOLD,0);
+ if(cs<.08)s+=txt(X(0),Y(.2),"A = C",GOLD,10);else if(sn>.18)s+=txt(X(A[0]-.12),Y(A[1]+.13),"A",GOLD,10,"end")+txt(X(C[0]+.12),Y(C[1]+.13),"C",GOLD,10,"start");
+ s+=txt(X(.05),Y(-gap-.27),"B",GOLD,10)}
+ s+=path(seq(0,theta,51).map(t=>P(.85*Math.cos(t),.85*Math.sin(t))),RED,1.5)+txt(X(1.02*Math.cos(theta/2)),Y(1.02*Math.sin(theta/2)+.18),it("θ"),RED,12);
+ s+=txt(X(-3.55),Y(2.77),"Einfall",BLUE,11,"start")+txt(X(0),Y(2.77),p.N>1?"Zwei Ebenen gezeigt":"Eine Ebene wirksam",INK,10)+txt(X(3.55),Y(2.77),"Ausfall",BLUE,11,"end");
+ s+=txt(X(-3.5),Y(-2.5),p.N>1?it("δ")+" = "+it("AB")+" + "+it("BC")+" = 2"+it("d")+" sin "+it("θ"):"Eine Ebene: kein Gangunterschied",INK,11,"start");
+ svg.innerHTML=s;svg.dataset.gap=gap;svg.dataset.delta=pathDifference(p.theta,p.d);svg.dataset.theta=p.theta;
+}
+function phasors(){
+ let svg=$("graphicB"),g=graphBase(svg,-1.05,1.05,-1.05,1.05,"Re("+it("E")+")/("+it("NE")+sub("0")+")","Im("+it("E")+")/("+it("NE")+sub("0")+")",true),q=phaseCycles(p.theta,p.d,p.w),u=q-Math.floor(q),z=[[0,0]],x=0,y=0;
+ for(let j=0;j<p.N;j++){x+=Math.cos(2*Math.PI*u*j)/p.N;y+=Math.sin(2*Math.PI*u*j)/p.N;z.push([x,y])}
+ let coords=z.map(([a,b])=>[g.X(a),g.Y(b)]),s=g.s+path(coords,BLUE,1.5);
+ if(Math.hypot(x,y)>1e-9)s+=arrow(coords[0],coords.at(-1),RED,2.6);
+ for(let j=0;j<p.N;j++)if(p.N<=12||j%Math.max(1,Math.floor(p.N/8))===0)s+=arrow(coords[j],coords[j+1],BLUE,1.1)+circle(coords[j+1][0],coords[j+1][1],1.6,BLUE,BLUE,0);
+ if(Math.hypot(x,y)<=1e-9)s+=circle(g.X(0),g.Y(0),4,RED,RED,0);
+ svg.innerHTML=s;svg.dataset.x=x;svg.dataset.y=y;svg.dataset.N=p.N;legend($("legendB"),[["Einzelzeiger",BLUE],["Resultierende",RED]]);
+}
+function braggPlot(){
+ let svg=$("chartC"),g=graphBase(svg,0,90,-.04,1.34,it("θ")+" / Grad",it("I")+"/"+it("I")+sub("max"),false,[0,15,30,45,60,75,90]),oo=p.N>1?orders(p.d,p.w):[],xx=[...new Set([...seq(0,90,12001),...oo.map(z=>z[1]).filter(x=>x!==null),p.theta])].sort((a,b)=>a-b),y=xx.map(x=>intensity(x,p.d,p.w,p.N)),s=g.s;
+ s+=path(xx.map((x,i)=>[g.X(x),g.Y(y[i])]),"#c8d6df",1);
+ let points=xx.map((x,i)=>[x,y[i]]).filter(v=>v[0]<=scan+1e-12);if(points.length)s+=path(points.map(([x,y])=>[g.X(x),g.Y(y)]),BLUE,1.5);
+ if(p.N>1){for(let [m,t] of oo)s+='<g class="order" data-order="'+m+'" data-theta="'+t+'">'+line([g.X(t),g.t],[g.X(t),g.b],GREEN,.8,"2 4")+'</g>';let sel=glancingAngle(p.m,p.d,p.w);if(sel!==null)s+=line([g.X(sel),g.t],[g.X(sel),g.b],GOLD,1.3,"5 4")}
+ s+=circle(g.X(p.theta),g.Y(intensity(p.theta,p.d,p.w,p.N)),4,RED,RED,0);
+ svg.innerHTML=s;svg.dataset.points=points.length;svg.dataset.preview=xx.length;svg.dataset.value=intensity(p.theta,p.d,p.w,p.N);svg.dataset.orders=oo.length;
+ legend($("legendC"),[["Vorschau","#c8d6df"],["Scan",BLUE],["aktuell",RED,"dot"],["gewählte Ordnung",GOLD,"dash"]]);
+}
+function measurement(){
+ let theta=p.theta,q=phaseCycles(theta,p.d,p.w),I=intensity(theta,p.d,p.w,p.N),m=p.m,t=glancingAngle(m,p.d,p.w),dw=inferredD(theta,p.w,m),lw=inferredW(theta,p.d,m);
+ let s='<p class="law">2<i>d</i> sin <i>θ</i> = <i>mλ</i> &nbsp; (<i>m</i> ≥ 1)</p><p><i>δ</i>/<i>λ</i> = '+mathnum(q)+' &nbsp; <i>I</i>/<i>I</i><sub>max</sub> = '+mathnum(I<1e-14?0:I)+'</p><p>2<i>θ</i> = '+mathnum(2*theta)+'° · Detektorwinkel</p>';
+ s+='<p>'+(p.N===1?"Eine Ebene: keine Interferenz.":t===null?"<i>mλ</i> &gt; 2<i>d</i> – keine Lösung.":"<i>θ</i><sub>m</sub> = "+mathnum(t)+"° · theoretisches Maximum")+'</p>';
+ s+='<p>'+(p.N===1?"Keine Wellenlängenmessung.":theta>0?"<i>λ</i><sub>mess</sub> = 2<i>d</i> sin <i>θ</i>/<i>m</i> = "+mathnum(lw)+" pm":"<i>λ</i><sub>mess</sub> – kein positiver Messwert")+'</p>';
+ s+='<p>'+(p.N===1?"Keine Abstandsmessung.":dw===null?"<i>d</i><sub>mess</sub> – bei <i>θ</i> = 0 undefiniert":"<i>d</i><sub>mess</sub> = <i>mλ</i>/(2 sin <i>θ</i>) = "+mathnum(dw)+" pm")+'</p><p class="hint">Messformeln nur am Hauptmaximum gewählter positiver Ordnung anwenden.</p>';
+ $("readout").innerHTML=s;$("readout").dataset.angle=t===null?"":t;$("readout").dataset.measuredW=lw;$("readout").dataset.measuredD=dw===null?"":dw;
+}
+function powderCones(){
+ let svg=$("setup"),[w,h]=setView(svg),sc=Math.min(w/6.6,h/6.05),xx=w/2,yy=(h-6.05*sc)/2,X=x=>xx+x*sc,Y=y=>yy+(2.9-y)*sc,P=(x,y)=>[X(x),Y(y)],s=arrow(P(-3,0),P(0,0),GOLD,2)+txt(X(-2.95),Y(.22),"Einfall",GOLD,11,"start")+circle(X(0),Y(0),5,INK,INK,0)+txt(X(-.2),Y(-.4),"Pulver",INK,10,"end"),cols=[BLUE,RED,GREEN];
+ for(let [i,di,t] of powderFamilies(p.d,p.w)){if(t===null)continue;let a=2*t*RAD;for(let sign of [-1,1])s+='<g class="cone" data-family="'+i+'" data-det="'+(2*t)+'">'+arrow(P(0,0),P(2.65*Math.cos(a),sign*2.65*Math.sin(a)),cols[i-1],1.7)+"</g>";
+ if(i===p.family){s+=path(seq(0,a,81).map(t=>P(.8*Math.cos(t),.8*Math.sin(t))),cols[i-1],1.3)+txt(X(1.05*Math.cos(a/2)),Y(1.05*Math.sin(a/2)+.13),"2"+it("θ"),cols[i-1],12)}}
+ let d=p.det*RAD;s+=arrow(P(0,0),P(2.9*Math.cos(d),2.9*Math.sin(d)),INK,1)+txt(X(2.8),Y(-2.95),"Kegelmantel um Einfallsachse",INK,10,"end");svg.innerHTML=s;
+}
+function powderMap(){
+ let svg=$("graphicB"),[w,h]=setView(svg),r=Math.max(20,Math.min(w-20,h-25)/2),cx=w/2,cy=r+3,s=circle(cx,cy,r,"#131b24",GRID,1)+circle(cx,cy,r/2,"none","#aebbc4",.9,"4 4"),cols=["#78bfe9","#ef7778","#66d7a4"];
+ for(let [i,di,t] of powderFamilies(p.d,p.w))if(t!==null)s+='<g class="powder-ring" data-family="'+i+'" data-det="'+2*t+'">'+circle(cx,cy,r*2*t/180,"none",cols[i-1],i===p.family?2.3:1.5)+"</g>";
+ s+=circle(cx,cy,r*p.det/180,"none","#e7d28a",1.3,"3 3")+circle(cx,cy,2.5,"white","white",0)+txt(cx,cy-r+13,"180°","white",10)+txt(cx,cy-r/2-3,"90°","white",10)+txt(cx,cy+r+16,"Radius entspricht 2"+it("θ")+" (Winkel)",INK,11);
+ svg.innerHTML=s;svg.dataset.rings=svg.querySelectorAll(".powder-ring").length;
+}
+function powderPlot(){
+ let svg=$("chartC"),fam=powderFamilies(p.d,p.w),peaks=fam.filter(z=>z[2]!==null).map(z=>2*z[2]),xx=[...new Set([...seq(0,180,3601),...peaks,p.det])].sort((a,b)=>a-b),yy=xx.map(x=>powderProfile(x,p.d,p.w)),g=graphBase(svg,0,180,-.04,Math.max(1.25,1.25*Math.max(...yy)),"2"+it("θ")+" / Grad","Relative Anzeige",false,[0,30,60,90,120,150,180]),s=g.s+path(xx.map((x,i)=>[g.X(x),g.Y(yy[i])]),"#c8d6df",1),points=xx.map((x,i)=>[x,yy[i]]).filter(z=>z[0]<=scan+1e-12);
+ if(points.length)s+=path(points.map(([x,y])=>[g.X(x),g.Y(y)]),BLUE,1.5);let cols=[BLUE,RED,GREEN];for(let [i,di,t] of fam)if(t!==null)s+=line([g.X(2*t),g.t],[g.X(2*t),g.b],cols[i-1],1,"2 4");
+ s+=circle(g.X(p.det),g.Y(powderProfile(p.det,p.d,p.w)),4,GOLD,GOLD,0);svg.innerHTML=s;svg.dataset.points=points.length;svg.dataset.peaks=peaks.length;svg.dataset.value=powderProfile(p.det,p.d,p.w);legend($("legendC"),[["Vorschau","#c8d6df"],["Scan",BLUE],["aktuell",GOLD,"dot"]])
+}
+function powderTable(){
+ let fam=powderFamilies(p.d,p.w),s='<p class="formula"><i>d</i><sub>1</sub> = <i>d</i>, &nbsp;<i>d</i><sub>2</sub> = <i>d</i>/√2, &nbsp;<i>d</i><sub>3</sub> = <i>d</i>/√3</p><table class="family-table"><thead><tr><th>Familie</th><th><i>d</i><sub>i</sub> / pm</th><th><i>θ</i><sub>i</sub> / °</th><th>2<i>θ</i><sub>i</sub> / °</th></tr></thead><tbody>';
+ for(let [i,di,t] of fam)s+='<tr class="'+["blue","red","green"][i-1]+(i===p.family?" sel":"")+'"><td>'+i+'</td><td>'+fmt(di,2)+'</td><td>'+(t===null?"—":fmt(t,2))+'</td><td>'+(t===null?"—":fmt(2*t,2))+'</td></tr>';
+ let est=inferredD(p.det/2,p.w,1),rr=screenRatio(p.det);s+='</tbody></table><p>'+(fam.every(z=>z[2]===null)?"Keine Linie: keine Messung möglich.":est===null?"Kein positiver Messwinkel.":"<i>d</i><sub>mess</sub> = "+mathnum(est)+" pm · aus Detektorwinkel")+'</p><p>'+(rr===null?"Keine Vorwärtsprojektion bei diesem Winkel.":"<i>R</i>/<i>a</i> = tan(2<i>θ</i>) = "+mathnum(rr)+" · ebener Schirm")+'</p><p class="hint">Nur am Linienmaximum messen; keine Materialdaten.</p>';
+ $("readout").innerHTML=s;$("readout").dataset.screen=rr===null?"":rr;
+}
+function draw(){
+ let powder=mode===1;$("titleA").textContent=powder?"Beugungskegel – Achsenschnitt":"Reflexion an Netzebenen";$("titleB").textContent=powder?"Winkelkarte – Detektor gold":"Zeigersumme – normiert";$("titleC").textContent=powder?"Pulver – schematische Linien":"Winkelscan – Bragg-Reflexion";$("titleD").textContent=powder?"Ebenenfamilien – 1. Ordnung":"Bragg-Bedingung und Messung";$("legendB").hidden=powder;
+ drawLattice();if(powder){powderCones();powderMap();powderPlot();powderTable()}else{geometry();phasors();braggPlot();measurement()}
+ $("info").textContent=msg||(powder?"Schematische Linienhöhen.":"Normiertes Lehrmodell.");
+}
+let resizePending=false;new ResizeObserver(()=>{if(!resizePending){resizePending=true;requestAnimationFrame(()=>{resizePending=false;draw()})}}).observe($("setup"));buildControls();draw();
+window.if12={pathDifference,phaseCycles,amplitude,intensity,glancingAngle,orders,inferredW,inferredD,powderFamilies,screenRatio,powderProfile,snapshot:()=>({mode,p:{...p},scan,running,speed})};
+</script></body></html>

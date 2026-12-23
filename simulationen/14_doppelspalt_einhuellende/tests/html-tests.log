@@ -1,0 +1,93 @@
+OK Offline default original presets
+OK Actual scale aperture
+parity positions 9840 max Python delta 6.6058269965196814e-15 independent 7.716050021144838e-15
+OK Full five-curve parity and independent complex quadrature
+OK Central 1/4 1/4 1/2 1 1
+OK Strict order classification (10, 100)
+OK Strict order classification (20, 100)
+OK Strict order classification (40, 100)
+OK Strict order classification (20, 130)
+OK Strict order classification (20, 40)
+OK Strict order classification (20, 20)
+OK Strict order classification (31, 101)
+OK Strict order classification (17, 80)
+OK Real width animation, pause
+OK Pause retains phase
+OK Resume
+OK Separation preset
+OK Real separation animation
+OK Input b
+OK Input g
+OK Input a
+OK Input wave
+OK Input xmax
+OK Input speed
+OK Overlap rejected
+OK Missing 5 visible
+OK Weak 5 visible and not exact
+OK Slider synchronization
+OK Toggle 0
+OK Toggle 1
+OK Toggle 2
+OK Toggle 3
+OK Toggle 4
+OK Toggle 5
+OK Full reset
+OK PNG actual export
+OK Export restores state png
+OK Video webm actual playable export
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "vp9",
+            "width": 1000,
+            "height": 680,
+            "nb_read_frames": "161"
+        }
+    ]
+}
+
+OK Video webm multiple decoded frames
+OK Video webm frame content changes
+OK Export restores state webm
+OK Video mp4 actual playable export
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1000,
+            "height": 680,
+            "nb_read_frames": "161"
+        }
+    ]
+}
+
+OK Video mp4 multiple decoded frames
+OK Video mp4 frame content changes
+OK Export restores state mp4
+OK Layout 1024x768 DPR1
+OK Layout 1024x768 DPR1.25
+OK Layout 1024x768 DPR1.5
+OK Layout 1024x768 DPR2
+OK Layout 1366x768 DPR1
+OK Layout 1366x768 DPR1.25
+OK Layout 1366x768 DPR1.5
+OK Layout 1366x768 DPR2
+OK Layout 1920x1080 DPR1
+OK Layout 1920x1080 DPR1.25
+OK Layout 1920x1080 DPR1.5
+OK Layout 1920x1080 DPR2
+OK No JS errors or HTTP requests
+57 Prüfgruppen bestanden

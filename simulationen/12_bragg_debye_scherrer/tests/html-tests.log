@@ -1,0 +1,86 @@
+BROWSER 158.0.8127.0
+OK 13014 direct complex sums + Python parity: I 2.16e-13, parity 4.44e-16, phasor 2.16e-13
+OK 320 orders and inverse measurement incl. boundary/none
+OK 75 powder family, angle and projection independent/Python cases
+OK 4525 powder line-profile parity points, max 1.17e-14
+OK 15 independent first zeros; N=1 constant and screen projection limits
+OK Offline document title and initial Bragg mode
+OK Initial lattice 3 planes, 24 atoms, perpendicular double arrow
+OK Minimum 80 pm lattice direct input
+OK Bragg beam plane gap synchronized at d=80 pm
+OK Maximum 400 pm via range
+OK Exact 5:1 lattice gap proportional to d
+OK Bragg beam plane gap synchronized at d=400 pm
+OK Lattice and full initial model reset
+OK First theoretical maximum
+OK Destructive polygon closes
+OK Decimal comma entry and scan
+OK Second-order maximum θ=30
+OK Inverse measured λ,d
+OK 90° border, 180° detector
+OK Bragg 90° axis endpoint explicitly shown
+OK Impossible order
+OK N=1 no interference
+OK N=1 no max selected
+OK 16 orders and fine sampled curve
+OK θ=0 no distance measurement
+OK Invalid value retained
+OK Clamped direct value
+OK Integer N via input
+OK Mouse N range integer and synced
+OK Anfang
+OK Real progressive scan
+OK Pause
+OK Full Bragg reset
+OK Automatic end
+OK Powder initial and base lattice
+OK Powder lattice synchronization
+OK Powder lattice reset
+OK Powder rings and actual cones
+OK Powder 180° axis endpoint explicitly shown
+OK Family 3 selected
+OK Backward no flat projection
+OK Impossible powder/no rings or peaks
+OK Powder full reset
+OK Powder actual scan
+OK Powder pause
+OK Powder Anfang
+OK Mode reset and lattice Bragg 1024×768 DPR 1
+LAYOUT 1024 768 {'width': 1024, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Bragg 1024×768 DPR 1
+OK Mode reset and lattice Pulver 1024×768 DPR 1
+LAYOUT 1024 768 {'width': 1024, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Pulver 1024×768 DPR 1
+OK Mode reset and lattice Bragg 1366×768 DPR 1.25
+LAYOUT 1366 768 {'width': 1366, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Bragg 1366×768 DPR 1.25
+OK Mode reset and lattice Pulver 1366×768 DPR 1.25
+LAYOUT 1366 768 {'width': 1366, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Pulver 1366×768 DPR 1.25
+OK Mode reset and lattice Bragg 1920×1080 DPR 1
+LAYOUT 1920 1080 {'width': 1920, 'height': 1080, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Bragg 1920×1080 DPR 1
+OK Mode reset and lattice Pulver 1920×1080 DPR 1
+LAYOUT 1920 1080 {'width': 1920, 'height': 1080, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Pulver 1920×1080 DPR 1
+OK Mode reset and lattice Bragg 1280×720 DPR 1.5
+LAYOUT 1280 720 {'width': 1280, 'height': 720, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Bragg 1280×720 DPR 1.5
+OK Mode reset and lattice Pulver 1280×720 DPR 1.5
+LAYOUT 1280 720 {'width': 1280, 'height': 720, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Pulver 1280×720 DPR 1.5
+OK Mode reset and lattice Bragg 1024×768 DPR 2
+LAYOUT 1024 768 {'width': 1024, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Bragg 1024×768 DPR 2
+OK Mode reset and lattice Pulver 1024×768 DPR 2
+LAYOUT 1024 768 {'width': 1024, 'height': 768, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Pulver 1024×768 DPR 2
+OK Mode reset and lattice Bragg 390×844 DPR 2
+LAYOUT 390 844 {'width': 390, 'height': 2036, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Bragg 390×844 DPR 2
+OK Mode reset and lattice Pulver 390×844 DPR 2
+LAYOUT 390 844 {'width': 390, 'height': 1967, 'overflow': [], 'controls': True, 'panels': True}
+OK Layout Pulver 390×844 DPR 2
+OK No JS runtime or external network errors
+ERRORS [] REMOTE []
+RESULT 71/71
