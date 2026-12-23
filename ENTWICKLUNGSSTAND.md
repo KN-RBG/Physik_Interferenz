@@ -10,7 +10,7 @@ Stand 23.12.2026. Entwicklungsdateien im Main-Branch sind keine offizielle Verö
 | 04 | Gitterspektren und Auflösungsvermögen | Geplant | — | — | — | Python-Freigabe ausstehend |
 | 05 | Michelson-Interferometer | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
 | 06 | Wellenoptik, Fermat und Cornu-Spirale | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
-| 07 | Räumliche und zeitliche Kohärenz des Lichts | Python in Entwicklung | — | — | — | Python-Freigabe ausstehend |
+| 07 | Räumliche und zeitliche Kohärenz des Lichts | Python wartet auf persönliche Freigabe | [Python-Download](https://raw.githubusercontent.com/KN-RBG/Physik_Interferenz/main/simulationen/07_kohaerenz/kohaerenz.py) | — | 92/92 unabhängige Modellprüfungen, 37/37 echte Tk-Interaktions-/Layoutchecks, 6 Screenshots; [Testbericht](simulationen/07_kohaerenz/TESTBERICHT.md) | Paraxiales Intensitätsmittel und idealisierte rechteckige Wellenzüge; persönliche Python-Freigabe offen. |
 | 08 | Interferenz an dünnen Schichten | Geplant | — | — | — | Python-Freigabe ausstehend |
 | 09 | Polarisation des Lichts | Geplant | — | — | — | Python-Freigabe ausstehend |
 | 10 | Dispersion am Prisma im Vergleich zum Gitter | Geplant | — | — | — | Python-Freigabe ausstehend |

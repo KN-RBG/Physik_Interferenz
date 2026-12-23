@@ -1,0 +1,38 @@
+PASS lam Eingabe
+PASS d Eingabe
+PASS a Eingabe
+PASS s Eingabe
+PASS L Eingabe
+PASS Punktquelle
+PASS erste Nullstelle
+PASS breite Quelle
+PASS NaN abgewehrt
+PASS Slider
+PASS Anfang
+PASS Start/Pause
+PASS Pause stabil
+PASS Modus
+PASS lam Eingabe zeitlich
+PASS lc Eingabe zeitlich
+PASS delta Eingabe zeitlich
+PASS kein Versatz
+PASS keine Überlappung
+PASS getrennt
+PASS Slider zeitlich
+PASS Scan zeitlich
+PASS Tempo
+PASS Startwerte vollständig
+PASS Diagrammbereich sichtbar IF07_raeumlich_1000x690
+PASS keine Tk-Fehler IF07_raeumlich_1000x690
+PASS Diagrammbereich sichtbar IF07_zeitlich_1000x690
+PASS keine Tk-Fehler IF07_zeitlich_1000x690
+PASS Diagrammbereich sichtbar IF07_raeumlich_1326x722
+PASS keine Tk-Fehler IF07_raeumlich_1326x722
+PASS Diagrammbereich sichtbar IF07_zeitlich_1326x722
+PASS keine Tk-Fehler IF07_zeitlich_1326x722
+PASS Diagrammbereich sichtbar IF07_raeumlich_1600x900
+PASS keine Tk-Fehler IF07_raeumlich_1600x900
+PASS Diagrammbereich sichtbar IF07_zeitlich_1600x900
+PASS keine Tk-Fehler IF07_zeitlich_1600x900
+PASS keine Callback-Ausnahmen
+37 passed

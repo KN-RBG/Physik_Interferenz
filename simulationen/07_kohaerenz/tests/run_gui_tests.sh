@@ -1,0 +1,27 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")/../../.."
+mkdir -p /tmp/if07-x /tmp/if07-cache /tmp/if07-mpl /tmp/if07-fontcache
+export XDG_CACHE_HOME=/tmp/if07-cache MPLCONFIGDIR=/tmp/if07-mpl PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+cat >/tmp/if07-fonts.conf <<'XML'
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+<dir>/usr/share/fonts/truetype/dejavu</dir>
+<dir>/usr/share/fonts/truetype/liberation2</dir>
+<cachedir>/tmp/if07-fontcache</cachedir>
+<alias><family>Arial</family><prefer><family>Liberation Sans</family><family>DejaVu Sans</family></prefer></alias>
+<alias><family>sans-serif</family><prefer><family>DejaVu Sans</family></prefer></alias>
+</fontconfig>
+XML
+export FONTCONFIG_FILE=/tmp/if07-fonts.conf
+export XAUTHORITY=/tmp/if07-x/Xauthority
+export IF07_DISPLAY=${IF07_DISPLAY:-177}
+export DISPLAY=127.0.0.1:$IF07_DISPLAY
+: > "$XAUTHORITY"; chmod 600 "$XAUTHORITY"
+cookie=$(python -c 'import secrets;print(secrets.token_hex(16))')
+xauth -f "$XAUTHORITY" add "$DISPLAY" MIT-MAGIC-COOKIE-1 "$cookie"
+sim05-local/tools/xvfb/usr/bin/Xvfb :$IF07_DISPLAY -screen 0 1920x1080x24 -listen tcp -nolisten unix -nolisten local -auth "$XAUTHORITY" -noreset > kapitel-interferenz/07/tests/xvfb.log 2>&1 & pid=$!
+trap 'kill "$pid" 2>/dev/null || true' EXIT
+sleep 2
+python -u kapitel-interferenz/07/tests/test_gui.py > kapitel-interferenz/07/tests/gui-tests.log 2>&1
