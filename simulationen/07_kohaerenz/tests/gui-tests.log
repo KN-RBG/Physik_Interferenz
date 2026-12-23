@@ -11,6 +11,10 @@ PASS Slider
 PASS Anfang
 PASS Start/Pause
 PASS Pause stabil
+PASS Quellpunkte bei fester Breite
+PASS aktiver Quellpunkt synchron
+PASS Animationsphase pausiert
+PASS Anfang bei festem Parameter
 PASS Modus
 PASS lam Eingabe zeitlich
 PASS lc Eingabe zeitlich
@@ -20,6 +24,8 @@ PASS keine Überlappung
 PASS getrennt
 PASS Slider zeitlich
 PASS Scan zeitlich
+PASS Abtastung bei festem Gangunterschied
+PASS Überlappungsanzeige synchron
 PASS Tempo
 PASS Startwerte vollständig
 PASS Diagrammbereich sichtbar IF07_raeumlich_1000x690
@@ -34,5 +40,9 @@ PASS Diagrammbereich sichtbar IF07_raeumlich_1600x900
 PASS keine Tk-Fehler IF07_raeumlich_1600x900
 PASS Diagrammbereich sichtbar IF07_zeitlich_1600x900
 PASS keine Tk-Fehler IF07_zeitlich_1600x900
+PASS Diagrammbereich sichtbar IF07_aktiver_Quellpunkt_1326x722
+PASS keine Tk-Fehler IF07_aktiver_Quellpunkt_1326x722
+PASS Diagrammbereich sichtbar IF07_Abtastung_1326x722
+PASS keine Tk-Fehler IF07_Abtastung_1326x722
 PASS keine Callback-Ausnahmen
-37 passed
+47 passed

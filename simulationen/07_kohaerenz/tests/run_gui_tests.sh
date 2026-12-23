@@ -24,4 +24,10 @@ xauth -f "$XAUTHORITY" add "$DISPLAY" MIT-MAGIC-COOKIE-1 "$cookie"
 sim05-local/tools/xvfb/usr/bin/Xvfb :$IF07_DISPLAY -screen 0 1920x1080x24 -listen tcp -nolisten unix -nolisten local -auth "$XAUTHORITY" -noreset > kapitel-interferenz/07/tests/xvfb.log 2>&1 & pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 sleep 2
+set +e
+timeout 5s python -u kapitel-interferenz/07/kohaerenz.py > kapitel-interferenz/07/tests/direct-start.log 2>&1
+rc=$?
+set -e
+if [ "$rc" != "124" ]; then echo "FAIL direct start: $rc" >> kapitel-interferenz/07/tests/direct-start.log; exit 1; fi
+echo "PASS direct start remained open for 5 s" >> kapitel-interferenz/07/tests/direct-start.log
 python -u kapitel-interferenz/07/tests/test_gui.py > kapitel-interferenz/07/tests/gui-tests.log 2>&1

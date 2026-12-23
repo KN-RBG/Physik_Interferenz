@@ -27,4 +27,13 @@ for lc in [2,10,30]:
   check(abs(temporal_gamma(d,lc)-overlap/lc)<1e-14,"Wellenzug-Intervallschnitt")
   ph=np.linspace(-math.pi,math.pi,10001);y=temporal_mean(ph,d,lc,550)
   check(abs((y.max()-y.min())/(y.max()+y.min())-overlap/lc)<1e-7,"Kontrast aus Extrema")
+check(active_source(0,0)[0:2]==(1,0.),"Punktquelle: nur Mittelpunkt aktiv")
+for k in range(9):
+ i,q,f=active_source(2.4,k+.25)
+ check(i==k%3 and q==(-1.2,0,1.2)[k%3] and abs(f-.25)<1e-14,"aktive Quellpunktfolge")
+ check(abs(patterns(0,q,550,.3,1,1.5)-(1+math.cos(source_phase(550,.3,1,q))))<1e-14,"Phase am markierten Punkt P")
+for lc,d in [(10,4),(10,0),(10,10),(10,20)]:
+ for f in [0,.2,.4,.6,.8,.99]:
+  pos,b1,b2=sample_packet(lc,d,f)
+  check(b1==(0<=pos<=lc) and b2==(0<=pos-d<=lc),"Abtastung Wellenzug-Intervall")
 print(n,"passed")

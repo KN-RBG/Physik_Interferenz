@@ -98,6 +98,16 @@ def patterns(x_mm,source_mm,lam_nm,d_mm,a_m,L_m):
     return 1+np.cos(2*np.pi*d_mm/(lam_nm*1e-3)*(np.asarray(x_mm)/L_m+np.asarray(source_mm)/a_m))
 def spatial_mean(x_mm,lam_nm,d_mm,a_m,s_mm,L_m):
     return 1+spatial_gamma(lam_nm,d_mm,a_m,s_mm)*np.cos(2*np.pi*d_mm*np.asarray(x_mm)/(lam_nm*1e-3*L_m))
+def active_source(s_mm,clock):
+    """Sample three source points; the analytic mean remains continuous."""
+    i=1 if s_mm==0 else int(math.floor(clock))%3
+    return i,(-s_mm/2,0.,s_mm/2)[i],clock%1.
+def source_phase(lam_nm,d_mm,a_m,q_mm):
+    return 2*math.pi*d_mm*q_mm/(lam_nm*1e-3*a_m)
+def sample_packet(lc_um,delta_um,clock):
+    end=max(lc_um+delta_um,2*lc_um)*1.05
+    pos=(clock%1.)*end
+    return pos,0<=pos<=lc_um,delta_um<=pos<=delta_um+lc_um
 def temporal_gamma(delta_um,lc_um):
     return max(0.,1.-abs(delta_um)/lc_um)
 def temporal_mean(phase_rad,delta_um,lc_um,lam_nm):
@@ -131,12 +141,13 @@ class App:
             self.radio[k]=ttk.Radiobutton(mode,text=t,value=k,variable=self.mode,command=self.change_mode);self.radio[k].pack(anchor="w")
         self.par=ttk.LabelFrame(left,text="Versuchsparameter",padding=5);self.par.pack(fill="x");self.par.columnconfigure(1,weight=1)
         self.pres=ttk.LabelFrame(left,text="Grenzfälle",padding=5);self.pres.pack(fill="x");[self.pres.columnconfigure(i,weight=1,uniform="pres") for i in range(3)]
-        self.anim=ttk.LabelFrame(left,text="Automatischer Parameterscan",padding=5);self.anim.pack(fill="x")
+        self.anim=ttk.LabelFrame(left,text="Animation und Parameterscan",padding=5);self.anim.pack(fill="x")
         bar=ttk.Frame(self.anim);bar.pack(fill="x")
         self.playbtn=ttk.Button(bar,text="Start",width=1,command=self.play);self.playbtn.grid(row=0,column=0,sticky="ew")
         self.rewindbtn=ttk.Button(bar,text="Anfang",width=1,command=self.rewind);self.rewindbtn.grid(row=0,column=1,sticky="ew",padx=3)
         self.resetbtn=ttk.Button(bar,text="Startwerte",width=1,command=self.reset);self.resetbtn.grid(row=0,column=2,sticky="ew");[bar.columnconfigure(i,weight=1,uniform="bar") for i in range(3)]
         self.info=tk.StringVar();MathLabel(self.anim,textvariable=self.info,size=9).pack(anchor="w",pady=2)
+        self.scanvar=tk.BooleanVar(value=True);self.scancheck=ttk.Checkbutton(self.anim,text="Parameter automatisch mitführen",variable=self.scanvar,command=self.change_scan);self.scancheck.pack(anchor="w")
         self.speedframe=ttk.Frame(self.anim); self.speedframe.pack(fill="x");self.speedframe.columnconfigure(1,weight=1)
         self.read=tk.StringVar();lf=ttk.LabelFrame(left,text="Auswertung",padding=5);lf.pack(fill="x")
         MathLabel(lf,textvariable=self.read,size=10).pack(anchor="w")
@@ -145,7 +156,7 @@ class App:
         gs=self.fig.add_gridspec(2,2,height_ratios=[1,1]);self.ax0=self.fig.add_subplot(gs[0,0]);self.ax1=self.fig.add_subplot(gs[0,1]);self.ax2=self.fig.add_subplot(gs[1,0]);self.ax3=self.fig.add_subplot(gs[1,1])
         self.canvas=FigureCanvasTkAgg(self.fig,master=body);self.canvas.get_tk_widget().pack(side="left",fill="both",expand=True)
         self.params={"spatial":{z[0]:z[-1] for z in SPATIAL},"temporal":{z[0]:z[-1] for z in TEMPORAL}}
-        self.running=False;self.job=None;self.busy=False;self.speed=1.;self.vars={};self.entries={};self.scales={};self.specs={};self.presets={}
+        self.running=False;self.job=None;self.busy=False;self.speed=1.;self.clock=0.;self.vars={};self.entries={};self.scales={};self.specs={};self.presets={}
         self.change_mode();root.protocol("WM_DELETE_WINDOW",self.close)
     @property
     def p(self):return self.params[self.mode.get()]
@@ -157,7 +168,7 @@ class App:
         e=self.ttk.Entry(parent,width=8,justify="right",textvariable=v);e.grid(row=i,column=2);self.entries[k]=e
         e.bind("<Return>",lambda ev,k=k:self.commit(k));e.bind("<FocusOut>",lambda ev,k=k:self.commit(k))
     def change_mode(self):
-        self.stop();self.busy=True
+        self.stop();self.clock=0.;self.busy=True
         for parent in (self.par,self.pres,self.speedframe):
             for w in parent.winfo_children():w.destroy()
         self.vars={};self.entries={};self.scales={};self.specs={};self.presets={}
@@ -166,9 +177,15 @@ class App:
         self.buildrow(self.speedframe,0,SPEED)
         for i,(tag,label) in enumerate(([("zero","Punktquelle"),("one","Nullstelle"),("wide","Breit")] if spatial else [("zero","Kein Versatz"),("one","Grenzfall"),("wide","Getrennt")])):
             w=self.ttk.Button(self.pres,text=label,width=1,command=lambda tag=tag:self.preset(tag));w.grid(row=0,column=i,sticky="ew",padx=1,pady=1);self.presets[tag]=w
-        self.info.set(r"Scan: Beleuchtungsbreite $s$ wächst." if spatial else r"Scan: Gangunterschied $\Delta$ wächst.")
+        self.update_scan_label()
         self.explain.set("Kursstufe JG1/JG2 · Inkohärente Quellpunkte: Intensitäten mitteln, nicht Feldamplituden." if spatial else "Kursstufe JG1/JG2 · Rechteckige Wellenzüge: Nur ihre Überlappung trägt zur Interferenz bei.")
         self.busy=False;self.sync();self.render()
+    def update_scan_label(self):
+        spatial=self.mode.get()=="spatial"
+        if self.scanvar.get():self.info.set(r"Quellpunkte + Breite $s$" if spatial else r"Abtastung + Gangunterschied $\Delta$")
+        else:self.info.set("Quellpunkte bei fester Breite" if spatial else "Abtastung bei festem Gangunterschied")
+    def change_scan(self):
+        self.update_scan_label()
     def sync(self):
         self.busy=True
         for k,v in self.vars.items():
@@ -207,13 +224,21 @@ class App:
         self.job=None
         if not self.running:return
         now=time.monotonic();dt=now-self.last;self.last=now;k="s" if self.mode.get()=="spatial" else "delta";hi=self.specs[k][3]
-        val=min(hi,self.p[k]+dt*hi/10*self.speed);self.set(k,val,True)
-        if val>=hi:self.stop()
-        else:self.job=self.root.after(70,self.tick)
+        self.clock+=dt*.65*self.speed
+        if self.scanvar.get():
+            val=min(hi,self.p[k]+dt*hi/10*self.speed);self.set(k,val,True)
+            if val>=hi:self.stop();return
+        else:self.render()
+        # Complete pending Tk drawing before scheduling the next frame, so the
+        # event queue remains responsive even on slower classroom PCs.
+        self.root.update_idletasks()
+        self.job=self.root.after(70,self.tick)
     def rewind(self):
-        self.set("s" if self.mode.get()=="spatial" else "delta",0)
+        self.clock=0.
+        if self.scanvar.get():self.set("s" if self.mode.get()=="spatial" else "delta",0)
+        else:self.stop();self.render()
     def reset(self):
-        self.stop();self.params={"spatial":{z[0]:z[-1] for z in SPATIAL},"temporal":{z[0]:z[-1] for z in TEMPORAL}};self.speed=1;self.mode.set("spatial");self.change_mode()
+        self.stop();self.params={"spatial":{z[0]:z[-1] for z in SPATIAL},"temporal":{z[0]:z[-1] for z in TEMPORAL}};self.speed=1;self.clock=0.;self.scanvar.set(True);self.mode.set("spatial");self.change_mode()
     def close(self):self.stop();self.root.destroy()
     def axes(self,a,title,xlab,ylab,grid=True):
         a.clear();a.set_title(title,fontsize=11,color=NAVY,pad=8);a.set_xlabel(xlab,fontsize=10);a.set_ylabel(ylab,fontsize=10)
@@ -227,38 +252,52 @@ class App:
         self.canvas.draw_idle()
     def render_spatial(self):
         p=self.p;lam,d,a,s,L=(p[k] for k in ("lam","d","a","s","L"));g=spatial_gamma(lam,d,a,s);one=lam*1e-3*a/d;period=lam*1e-3*L/d
-        x=np.linspace(-2.2*period,2.2*period,701);sources=[-s/2,0,s/2]
-        ax=self.ax0;ax.clear();ax.set_title("Beleuchtung und Doppelspalt (Schema)",fontsize=11,color=NAVY,pad=8);ax.set_xlim(-.20,2.18);ax.set_ylim(-1.48,1.3);ax.axis("off")
-        src_y=[-.8,0,.8] if s>0 else [0,0,0]
+        x=np.linspace(-2.2*period,2.2*period,701);sources=[-s/2,0,s/2];idx,q,frac=active_source(s,self.clock);active=COLORS[idx];phase=source_phase(lam,d,a,q);self.active_index=idx;self.active_q=q;self.active_phase=phase
+        ax=self.ax0;ax.clear();ax.set_title("Beleuchtung und Doppelspalt (Schema)",fontsize=11,color=NAVY,pad=8);ax.set_xlim(-.20,2.18);ax.set_ylim(-1.48,1.52);ax.axis("off")
+        height=.22+.58*min(1,s/max(one,1e-12)) if s>0 else 0.
+        src_y=[-height,0,height]
         ax.plot([0,0],[-1.2,1.2],color=INK,lw=3);ax.plot([0,0],[src_y[0],src_y[-1]],color="white",lw=5)
-        for sy,c,name in zip(src_y,COLORS,("A","M","B")):
-            ax.scatter([0],[sy],c=c,s=32,zorder=5)
-            if s>0:ax.text(-.04,sy,name,ha="right",va="center",color=c,fontsize=9)
-            for sl in [-.35,.35]:ax.plot([0,1],[sy,sl],c=c,alpha=.55,lw=1.2)
+        for i,(sy,c,name) in enumerate(zip(src_y,COLORS,("A","M","B"))):
+            if s>0 or i==idx:
+                ax.scatter([0],[sy],c=c,s=65 if i==idx else 24,zorder=5,alpha=1 if i==idx else .65)
+                ax.text(-.04,sy,name if s>0 else "M",ha="right",va="center",color=c,fontsize=9,weight="bold" if i==idx else "normal")
+            for sl in [-.35,.35]:ax.plot([0,1],[sy,sl],c=c,alpha=.18 if i!=idx else .95,lw=1 if i!=idx else 2.4)
         for y0,y1 in [(-1.2,-.44),(-.26,.26),(.44,1.2)]:ax.plot([1,1],[y0,y1],color=INK,lw=4)
         for sl in [-.35,.35]:
-            ax.plot([1,2],[sl,-.65],c=BLUE,alpha=.4);ax.plot([1,2],[sl,.65],c=BLUE,alpha=.4)
+            ax.plot([1,2],[sl,-.65],c=MUTED,alpha=.16);ax.plot([1,2],[sl,.65],c=MUTED,alpha=.16)
+            ax.plot([1,2],[sl,0],c=active,lw=2.4,alpha=.95)
+            # Moving markers follow the selected schematic paths, not a light-speed scale.
+            f=2*frac
+            px,py=(f,src_y[idx]+f*(sl-src_y[idx])) if f<1 else (f,sl*(2-f))
+            ax.scatter([px],[py],s=44,facecolor="white",edgecolor=active,linewidth=1.5,zorder=7)
+        ax.scatter([2],[0],s=45,c=active,zorder=7);ax.text(2.04,0,"P",color=active,fontsize=9,va="center")
+        ax.text(1,1.31,("Aktiv: "+("A","M","B")[idx] if s>0 else "Punktquelle")+"  ·  "+r"$\varphi_P$ = "+fmt(phase,2)+" rad",ha="center",color=active,fontsize=9,weight="bold")
         ax.plot([2,2],[-1.1,1.1],color=INK,lw=2);ax.text(0,-1.26,"Quelle",ha="center",va="top",fontsize=9);ax.text(1,-1.26,"Doppelspalt",ha="center",va="top",fontsize=9);ax.text(2,-1.26,"Schirm",ha="center",va="top",fontsize=9)
         ax.text(.5,1.05,r"$a$",ha="center",fontsize=10);ax.text(1.5,1.05,r"$L$",ha="center",fontsize=10);ax.text(1.03,0,r"$d$",fontsize=9,va="center");ax.text(.04,.99,r"$s$",fontsize=9)
         ax=self.ax1;self.axes(ax,"Einzelne Quellpunkte",r"$x$ / mm",r"$I/I_\mathrm{m}$")
-        for q,c,i in zip(sources,COLORS,["A","M","B"]):ax.plot(x,patterns(x,q,lam,d,a,L),c=c,label=i,lw=1.5)
-        ax.legend(loc="upper right",fontsize=8,ncol=3);ax.set_ylim(-.05,2.25)
+        for j,(source,c,i) in enumerate(zip(sources,COLORS,["A","M","B"])):
+            ax.plot(x,patterns(x,source,lam,d,a,L),c=c,label=i,lw=1.1 if j!=idx else 2.7,alpha=.35 if j!=idx else 1,zorder=3 if j==idx else 2)
+        ax.scatter(0,patterns(0,q,lam,d,a,L),c=active,s=33,zorder=5);ax.axvline(0,c=MUTED,lw=.8,ls=":");ax.legend(loc="upper right",fontsize=8,ncol=3);ax.set_ylim(-.05,2.25)
         ax=self.ax2;self.axes(ax,"Zeitlich gemitteltes Schirmbild",r"$x$ / mm",r"$I/I_\mathrm{m}$")
         mean=spatial_mean(x,lam,d,a,s,L);ax.imshow(np.tile(mean,(10,1)),extent=[x.min(),x.max(),0,.2],aspect="auto",cmap="gray",vmin=0,vmax=2);ax.plot(x,mean,c=GREEN,lw=2);ax.set_ylim(0,2.2);ax.axhline(1,c=MUTED,lw=.8,ls=":")
         ax=self.ax3;self.axes(ax,"Sichtbarkeit",r"$s$ / mm",r"$V$")
         end=max(6,one*1.1);z=np.linspace(0,end,601);ax.plot(z,np.abs(np.sinc(z/one)),c=GREEN);ax.scatter(s,abs(g),c=RED,zorder=3);ax.axvline(one,c=MUTED,ls=":",lw=1);ax.set(xlim=(0,end),ylim=(-.03,1.06))
         self.read.set("Sichtbarkeit  $V$ = "+fmt(abs(g),4)+"\n1. Nullstelle  $s_1$ = "+fmt(one,4)+" mm\nStreifenabstand  $\\Delta x$ = "+fmt(period,4)+" mm\n$ I_\\mathrm{max}/I_\\mathrm{m}$ = "+fmt(1+abs(g),3)+";  $ I_\\mathrm{min}/I_\\mathrm{m}$ = "+fmt(1-abs(g),3))
     def render_temporal(self):
-        p=self.p;lam,lc,delta=(p[k] for k in ("lam","lc","delta"));g=temporal_gamma(delta,lc);wave=lam*1e-3
+        p=self.p;lam,lc,delta=(p[k] for k in ("lam","lc","delta"));g=temporal_gamma(delta,lc);wave=lam*1e-3;pos,in1,in2=sample_packet(lc,delta,self.clock);self.packet_cursor=pos;self.packet_overlap=in1 and in2 and delta<lc
         ax=self.ax0;self.axes(ax,"Wellenzüge am Beobachtungspunkt",r"$ct$ / µm","Feld (versetzt, normiert)")
         t=np.linspace(0,max(lc+delta,2*lc)*1.05,9000);u=np.where((t>=0)&(t<=lc),np.cos(2*np.pi*t/wave),np.nan);v=np.where((t>=delta)&(t<=delta+lc),np.cos(2*np.pi*(t-delta)/wave),np.nan)
         ax.plot(t,u+1.5,c=BLUE,lw=.8,label="Zug 1");ax.plot(t,v-1.5,c=ORANGE,lw=.8,label="Zug 2")
         if delta<lc:ax.axvspan(delta,lc,color=GREEN,alpha=.18,label="Überlappung")
-        ax.set_ylim(-2.7,2.7);ax.set_yticks([-1.5,1.5],["2","1"]);ax.legend(loc="upper right",fontsize=7)
+        ax.axvline(pos,color=RED,lw=1.5,ls="--",label="Abtastung")
+        if in1:ax.scatter(pos,1.5+np.cos(2*np.pi*pos/wave),c=BLUE,s=30,zorder=5)
+        if in2:ax.scatter(pos,-1.5+np.cos(2*np.pi*(pos-delta)/wave),c=ORANGE,s=30,zorder=5)
+        ax.set_xlim(0,max(lc+delta,2*lc)*1.05);ax.set_ylim(-2.7,2.7);ax.set_yticks([-1.5,1.5],["2","1"]);ax.legend(loc="upper right",fontsize=7)
         ax=self.ax1;self.axes(ax,"Überlappung (Weglängenskala)",r"$ct$ / µm","Wellenzug")
         ax.barh([1,0],[lc,lc],left=[0,delta],height=.3,color=[BLUE,ORANGE]);ax.set_yticks([0,1],["2","1"]);ax.set_ylim(-.55,1.55)
         if delta<lc:ax.axvspan(delta,lc,color=GREEN,alpha=.22)
-        ax.set_xlim(0,max(lc+delta,2*lc)*1.05)
+        ax.axvline(pos,c=RED,lw=1.5,ls="--");ax.set_xlim(0,max(lc+delta,2*lc)*1.05)
+        ax.set_title("Abtastung: "+("beide Züge" if self.packet_overlap else "Grenze" if in1 and in2 else "ein Zug" if in1 or in2 else "kein Zug"),fontsize=11,color=NAVY,pad=8)
         ax=self.ax2;self.axes(ax,"Interferenz bei zusätzlicher Phase",r"$\varphi$ / rad",r"$I/I_\mathrm{m}$")
         ph=np.linspace(-2*np.pi,2*np.pi,601);ax.plot(ph,temporal_mean(ph,delta,lc,lam),c=GREEN,lw=2);ax.axhline(1,c=MUTED,ls=":",lw=.8);ax.set_ylim(0,2.15)
         ax=self.ax3;self.axes(ax,"Sichtbarkeit",r"$|\Delta|/l_\mathrm{c}$",r"$V$")

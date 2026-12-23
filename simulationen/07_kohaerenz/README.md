@@ -26,7 +26,12 @@ Modell zweier Kopien gleich langer rechteckiger Wellenzüge mit Gangunterschied 
 - φ ist eine zusätzliche unabhängige Abtastphase (z. B. Schirmphase), kein weiterer Wellenzug-Gangunterschied. Dadurch können Maximum/Minimum bei festem Δ abgelesen werden.
 - Ideales Rechteck-Hüllkurvenmodell mit optischer Trägerperioden-Mittelung, kein empirisches Spektralprofil, keine Simulation einzelner statistischer Emissionsereignisse. Reale Kohärenzfunktion hängt vom Spektrum ab.
 
-Der automatische Parameterscan erhöht die Breite bzw. den Gangunterschied; dies ist keine physikalische Zeitrafferbewegung einer Quelle, sondern ein gekennzeichneter Vergleich statischer Zustände. Anfang setzt nur den gescannten Parameter auf null; Startwerte setzt beide Modi und Tempo vollständig zurück.
+## Animation
+Start/Pause schaltet die didaktische Animation ein bzw. aus. Räumlich: A, M, B werden nacheinander aktiviert; die beiden Wege vom jeweiligen Quellpunkt durch den Doppelspalt zum zentralen Schirmpunkt P, die zugehörige Einzelintensitätskurve und ihr Wert bei P sind gemeinsam farbig hervorgehoben. Weiße Markierungen laufen auf den beiden ausgewählten Wegen. Der am Schema angezeigte Phasenunterschied bei P ist φ(P)=2π d u/(λ a) in derselben Vorzeichenkonvention wie die analytische Formel. Die Markierungen sind **keine maßstäbliche Lichtlaufzeit oder getaktete Emission**. Die drei Beispiele repräsentieren verschiedene Quellorte; das gesamte zeitliche Mittel bleibt die korrekte analytische Integration über die kontinuierliche inkohärente Quelle, kein Mittel aus nur den drei gezeichneten Punkten.
+
+Zeitlich: Der rote Abtaststrich läuft in beiden Wellenzug- und Überlappungsdiagrammen synchron über ct; die jeweils vorhandenen Trägerwerte werden markiert, und die Überschrift zeigt, ob dort kein, ein oder beide Züge vorhanden sind. Die grüne Fläche bezeichnet die tatsächlich zeitlich überlappende Strecke. Die Abtastung ist eine beschleunigte **Illustration des statischen Modells**, keine realzeitliche Lichtbewegung; die Sichtbarkeit bleibt die integrierte Hüllkurven-Autokorrelation.
+
+„Parameter automatisch mitführen“ ist standardmäßig aktiv (bisheriger Scan): Die Breite s bzw. der Gangunterschied Δ wächst zusätzlich; beim oberen Parametergrenzwert stoppt die Animation. Abwahl ermöglicht die fortlaufende Betrachtung bei einem festen Parameterwert. Mit Start/Pause und Tempo steuert man beide Varianten; „Anfang“ setzt die Abtastphase zurück, bei aktivem Scan zusätzlich den gescannten Parameter auf null. „Startwerte“ setzt beide Modi, Tempo, Abtastphase und Scan-Checkbox vollständig zurück.
 
 ## Prüfungen
 
