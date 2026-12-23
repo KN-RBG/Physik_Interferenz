@@ -12,8 +12,8 @@ Skriptbezug: Kapitel 7.2, S. 7-4 (PDF-Seite 10), Vorbereitung der Interferenz am
 
 Das Modell ist eine idealisierte skalare 2D-Huygens-Superposition über die bekannte Apertur mit Hankel-Kern und Vorwärtsgewichtung; keine exakte Wasserwellen-Hydrodynamik. Vor dem Spalt wird nur die einfallende Welle gezeigt, Reflexion am Schirm ist nicht Bestandteil. Die unmittelbare Zone kleiner als 0,18 Wellenlängen hinter dem Spalt bleibt im Bild unaufgelöst. Die Darstellung verwendet eine feste normierte Farbsättigung; der Messschnitt zeigt die tatsächlichen normierten Werte. Die angenommene Phasengeschwindigkeit beträgt 12 cm/s, eine didaktische Konstante.
 
-Python 3 mit NumPy, SciPy, Matplotlib, Pillow und Tkinter. Start: [huygens_beugung.py](huygens_beugung.py) ausführen. Prüfungen: `python huygens_beugung.py --test`, `python tests/test_reference.py`, `python tests/test_gui.py` (grafische Sitzung).
+Python 3 mit NumPy, Matplotlib, Pillow und Tkinter. Start: [huygens_beugung.py](huygens_beugung.py) ausführen. Prüfungen: `python huygens_beugung.py --test`, `python tests/test_reference.py`, `python tests/test_gui.py` (grafische Sitzung).
 
 [Testbericht](TESTBERICHT.md) · [Enger Spalt](tests/IF02_Eng_1320x716.png) · [Breiter Spalt](tests/IF02_Breit_1320x716.png) · [Elementarwellen](tests/IF02_Elementarwellen_1320x716.png)
 
-**Testergebnis:** 6/6 interne Modell-, 4/4 unabhängige Referenz- und 22/22 tatsächliche GUI-Prüfgruppen bestanden. Sechs reale Screenshots, drei Fenstergrößen visuell überprüft. Persönlicher Windows-Test offen.
+**Testergebnis:** 6/6 interne Modell-, 6/6 unabhängige Referenz- und 23/23 tatsächliche GUI-Prüfgruppen bestanden. Sechs reale Screenshots, drei Fenstergrößen visuell überprüft. Direkter Dateistart unter absichtlich gesperrtem SciPy nachgewiesen; SciPy nur für optionalen unabhängigen Referenztest erforderlich. Persönlicher Windows-Test offen.

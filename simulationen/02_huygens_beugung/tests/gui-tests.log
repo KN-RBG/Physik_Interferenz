@@ -1,3 +1,4 @@
+OK Kein SciPy geladen
 OK Start und Defaultwerte
 OK Auslenkung links/rechts korrekt
 OK Start und zeitlicher Verlauf
@@ -21,4 +22,4 @@ OK Vollständige Rücksetzung
 OK Kompakt: relevante Steuerelemente sichtbar
 OK Keine Callback-Ausnahmen
 []
-FINAL 22 / 22
+FINAL 23 / 23

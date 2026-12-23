@@ -2,13 +2,18 @@
 
 Prüfstatus: vorbereitet zur persönlichen Prüfung, nicht veröffentlicht.
 
+## Überarbeitung nach persönlicher Prüfung
+
+„Gleiches A“ durch verständliche Modellnamen und direkt sichtbare Erläuterung der Amplituden ersetzt; Farbskala für vorzeichenbehaftete Momentanauslenkung (blau negativ, weiß null, rot positiv; ausdrücklich keine Intensität) und separate Skala für Schwingungsamplitude hinzugefügt. AB-Intensitätsdiagramm entfernt und Wellenbild vergrößert, AB-Mikrofon und übrige Funktionen erhalten.
+
 ## Tatsächlich ausgeführte Prüfungen
 
-- **7/7 unabhängige Modelltestgruppen** erfolgreich: 300 Fälle gegen I/I₀ = 2+2 cos(φ₂−2πΔs/λ) und Dreiecksungleichung; 1-Sender-Grenzfall; 1/r-Amplitude und Maskierung; 7 exakte Linienzahl-Grenzfälle; 40 Kombinationen von Abstand, Phase und Linienart mit Hunderte-Stützpunkt-Prüfung je Linie; d=0 für φ₂=0°/180°; Linksdrehung.
-- **57/57 reale Tk-GUI-Prüfungen** bestanden (19 je 1000×690, 1336×738, 1600×900). Eingabe per Return mit Dezimalkomma, ungültige NaN-Eingabe, Begrenzung, Scale-Synchronisation, Klick im Feld/AB, Schallmodus, Einzelquellenkurven, Zeitfortschritt, Start/Pause, Anfang, vollständiger Reset und Anzeige des Grenzfalls.
+- **8/8 unabhängige Modelltestgruppen** erfolgreich: 300 Fälle gegen I/I₀ = 2+2 cos(φ₂−2πΔs/λ) und Dreiecksungleichung; 1-Sender-Grenzfall; 1/r-Amplitude und Maskierung; 7 exakte Linienzahl-Grenzfälle; 40 Kombinationen von Abstand, Phase und Linienart mit Hunderte-Stützpunkt-Prüfung je Linie; d=0 für φ₂=0°/180°; Linksdrehung; vorzeichengetreue Farbzuordnung (blau negativ, rot positiv, weiß null) mit tatsächlichem Matplotlib-Farbmodell.
+- **72/72 reale Tk-GUI-Prüfungen** bestanden (24 je 1000×690, 1336×738, 1600×900). Eingabe per Return mit Dezimalkomma, ungültige NaN-Eingabe, Begrenzung, Scale-Synchronisation, Klick im Feld und AB-Fixierung im Feld, neue Amplitudenerklärung und Farbskalen, Entfernung des Intensitätsdiagramms, Schallmodus, Einzelquellenkurven, Zeitfortschritt, Start/Pause, Anfang, vollständiger Reset und Anzeige des Grenzfalls.
 - **9 echte Tk-Screenshots** dreier Auflösungen und Zustände persönlich visuell gesichtet: Wellenwanne, 1/r-Schallkarte und vollständige Auslöschung bei d=0/180°. Nach dem ersten Versuch abgeschnittenen Knopf/Titel korrigiert, anschließend robuste Timer-Reihenfolge gegen langsame Zeichenzyklen; alle betroffenen Prüfungen vollständig wiederholt. Abschließend keine abgeschnittenen Steuerelemente, Diagramm-/Achsentitel oder Legenden beobachtet.
-- Prüfnachweis: tests/test_model.py, tests/model-tests.log, tests/test_gui.py, tests/gui-tests.log, tests/run_gui.sh, tests/IF01_*.png.
-- Python SHA-256: `b891ed01579626c4000d1ed8b9bfb31a15cd98b4b1e646d9207de52110163027`.
+- **1/1 tatsächlicher Direktstart** der Python-Einstiegsdatei mit `python interferenz_im_raum.py` erfolgreich, reales Fenster und Screenshot IF01_Direktstart.png, keine Laufzeitfehler im Log. Alle zehn Screenshots visuell geprüft.
+- Prüfnachweis: tests/test_model.py, tests/model-tests.log, tests/test_gui.py, tests/gui-tests.log, tests/run_gui.sh, tests/run_direct.sh, tests/direct-start.log, tests/direct-app.log, tests/IF01_*.png.
+- Python SHA-256: `f29310c0e6db90c2726111ff31b023125c01bd45117a8887080b5a4c3f683396`.
 
 ## Sollwerte
 

@@ -34,6 +34,14 @@ class Model(unittest.TestCase):
     def test_coincident(self):
         a,b=phasors(1,1,0,.8,180);self.assertAlmostEqual(abs(a+b),0)
         a,b=phasors(1,1,0,.8,0);self.assertAlmostEqual(abs(a+b),2)
+    def test_signed_displacement_color(self):
+        from matplotlib import colormaps
+        from matplotlib.colors import Normalize
+        color=colormaps["RdBu_r"];norm=Normalize(-2,2)
+        neg,zero,pos=[color(norm(v)) for v in (-2,0,2)]
+        self.assertGreater(neg[2],neg[0]);self.assertGreater(pos[0],pos[2]);self.assertTrue(min(zero[:3])>.95)
+        z1,z2=phasors(0,0,0,.8,0);self.assertAlmostEqual((z1+z2).real,2)
+        self.assertAlmostEqual(((z1+z2)*np.exp(1j*np.pi)).real,-2)
     def test_rotation(self):
         a,b=phasors(0,1,1,.8,0);z=a+b
         self.assertAlmostEqual((z*np.exp(1j*math.pi/2)/z).imag,1)

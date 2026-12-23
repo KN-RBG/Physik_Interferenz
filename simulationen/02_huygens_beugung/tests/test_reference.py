@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,importlib.util,math
 import numpy as np
 from scipy.integrate import quad
-from scipy.special import hankel1
+from scipy.special import hankel1, roots_legendre
 src=Path(__file__).resolve().parents[1]/'huygens_beugung.py'
 spec=importlib.util.spec_from_file_location('if02',src);m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
 err=0.;cases=0
@@ -37,4 +37,13 @@ for lam in (.8,2.5):
  for ratio in (.25,6):
   x=np.linspace(.18*lam,20,45);y=np.linspace(-10,10,40);u=m.field(x[None,:],y[:,None],lam,lam*ratio);assert np.all(np.isfinite(u));assert np.max(abs(u))<2
 print('OK finite stable grid, four parameter corners')
-print('FINAL 4/4 bestanden')
+args=np.unique(np.r_[np.geomspace(.01,500,5000),np.linspace(11.9,12.1,1001),np.linspace(1.13,250,2000)])
+ref=hankel1(1,args);actual=m.hankel1_order1(args);absolute=np.max(np.abs(actual-ref));relative=np.max(np.abs(actual-ref)/np.abs(ref))
+assert absolute<2e-8 and relative<2e-8,(absolute,relative)
+print(f'OK {len(args)} independent Hankel values; max absolute {absolute:.5g}, relative {relative:.5g}')
+ne=0;we=0
+for n in (48,144,360,2400):
+ x,w=m.nodes(n);refx,refw=roots_legendre(n);ne=max(ne,np.max(abs(x-refx)));we=max(we,np.max(abs(w-refw)));assert abs(w.sum()-2)<1e-12
+assert ne<1e-12 and we<1e-10
+print(f'OK Gaussian quadrature nodes and weights, max {ne:.5g}, {we:.5g}')
+print('FINAL 6/6 bestanden')

@@ -3,10 +3,11 @@ test_counts (__main__.Model.test_counts) ... ok
 test_equal_source (__main__.Model.test_equal_source) ... ok
 test_loci (__main__.Model.test_loci) ... ok
 test_rotation (__main__.Model.test_rotation) ... ok
+test_signed_displacement_color (__main__.Model.test_signed_displacement_color) ... ok
 test_single (__main__.Model.test_single) ... ok
 test_spread (__main__.Model.test_spread) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.082s
+Ran 8 tests in 0.051s
 
 OK

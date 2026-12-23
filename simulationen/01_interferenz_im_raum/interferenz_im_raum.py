@@ -14,7 +14,7 @@ matplotlib.rcParams.update({"font.family":"DejaVu Sans","mathtext.fontset":"deja
 NAVY="#16384d"; INK="#253946"; BLUE="#246da3"; RED="#c83d42"; GREEN="#21815e"; GOLD="#bb751b"
 LIGHT="#f1f6fa"; BG="#e8eff4"; GRID="#d9e3eb"
 XAB=2.4; YAB=2.1; RMIN=.15
-MODES=("Wellenwanne · gleiches A","Schall · gleiches A","Schall · 1/r-Abnahme")
+MODES=("Wellenwanne (idealisiert)","Schall (idealisiert)","Schall (mit Abnahme)")
 DEFAULT={"d":1.2,"lam":.8,"phase":0.,"px":1.1,"py":1.3,"speed":1.}
 SPEC=(("d","Senderabstand","d","m",0,2.4,.05),("lam","Wellenlänge","λ","m",.3,1.8,.05),
       ("phase","Anfangsphase 2","φ₂","°",-180,180,5),("px","Messpunkt","x","m",-3,3,.05),
@@ -69,15 +69,16 @@ class App:
         body=ttk.Frame(root,padding=6);body.pack(fill="both",expand=True);body.grid_rowconfigure(0,weight=1);body.grid_columnconfigure(1,weight=1)
         self.left=ttk.Frame(body,padding=4,width=260);self.left.grid(row=0,column=0,sticky="nsew");self.left.pack_propagate(False)
         self.fig=Figure(figsize=(8,6),facecolor="white",layout="constrained")
-        gs=self.fig.add_gridspec(2,2,width_ratios=[1.45,1],height_ratios=[1.25,1])
-        self.field=self.fig.add_subplot(gs[0,0]);self.vec=self.fig.add_subplot(gs[0,1]);self.profile=self.fig.add_subplot(gs[1,0]);self.graph=self.fig.add_subplot(gs[1,1])
+        gs=self.fig.add_gridspec(3,2,width_ratios=[1.45,1],height_ratios=[1.2,1,.10])
+        self.field=self.fig.add_subplot(gs[:2,0]);self.vec=self.fig.add_subplot(gs[0,1]);self.color_scale=self.fig.add_subplot(gs[2,0]);self.graph=self.fig.add_subplot(gs[1:,1])
         self.canvas=FigureCanvasTkAgg(self.fig,master=body);self.canvas.get_tk_widget().grid(row=0,column=1,sticky="nsew",padx=(6,0))
         self.canvas.get_tk_widget().bind("<Configure>",lambda e:root.after_idle(self.resize),add="+")
         self.p=dict(DEFAULT);self.cycles=0.;self.running=False;self.pending=None;self.syncing=False;self.drag=False;self.last=time.monotonic()
         self.mode=tk.StringVar(value=MODES[0]);self.n=tk.IntVar(value=2);self.lines=tk.BooleanVar(value=True)
         self.show=tk.StringVar(value="Momentanbild");self.lock=tk.BooleanVar(value=False)
-        self.input_status=tk.StringVar(value="")
+        self.input_status=tk.StringVar(value="");self.model_note=tk.StringVar()
         cb=ttk.Combobox(self.left,textvariable=self.mode,values=MODES,state="readonly",width=28);cb.pack(fill="x");cb.bind("<<ComboboxSelected>>",self.mode_change);self.mode_box=cb
+        self.note_label=ttk.Label(self.left,textvariable=self.model_note,wraplength=246,justify="left",font=("DejaVu Sans",9));self.note_label.pack(anchor="w",fill="x",pady=(2,0))
         row=ttk.Frame(self.left);row.pack(fill="x",pady=2)
         for k in (1,2):ttk.Radiobutton(row,text=f"{k} Sender",variable=self.n,value=k,command=self.request_draw).pack(side="left")
         row=ttk.Frame(self.left);row.pack(fill="x")
@@ -157,14 +158,12 @@ class App:
             self.draw(immediate=True)
         self.last=now;self.root.after(90,self.timer)
     def press(self,e):
-        if e.button==1 and e.inaxes in (self.field,self.profile):
+        if e.button==1 and e.inaxes==self.field:
             self.drag=True;self.move(e)
     def move(self,e):
         if not self.drag or e.xdata is None or e.ydata is None:return
         if e.inaxes==self.field:
             x=XAB if self.lock.get() else float(np.clip(e.xdata,-3,3));y=float(np.clip(e.ydata,-2.1,2.1))
-        elif e.inaxes==self.profile:
-            self.lock.set(True);self.lock_change();x=XAB;y=float(np.clip(e.xdata,-2.1,2.1))
         else:return
         self.p.update(px=x,py=y);self.sync("px",x);self.sync("py",y);self.request_draw()
     def release(self,e):self.drag=False
@@ -179,6 +178,7 @@ class App:
         self.pending=None
         d,lam,phase,x,y=(self.p[k] for k in ("d","lam","phase","px","py"))
         n=self.n.get();spread=self.mode.get()==MODES[2];theta=2*np.pi*self.cycles
+        self.model_note.set("Beide Sender gleich stark; Amplitude nimmt mit dem Abstand ab (1/r)." if spread else "Gleich große Amplituden der Einzelwellen, ohne Abnahme mit dem Abstand.")
         z1,z2=phasors(x,y,d,lam,phase,n,spread);z=z1+z2;z1,z2,z=(complex(v) for v in (z1,z2,z))
         r1,r2=(float(v) for v in distances(x,y,d));delta=r2-r1;diff=phase/360-delta/lam
         ax=self.field;self.common(ax,r"$x\,/\,\mathrm{m}$",r"$y\,/\,\mathrm{m}$")
@@ -199,7 +199,7 @@ class App:
         ax.scatter([x],[y],s=60,facecolor="white",edgecolor=INK,zorder=6);ax.annotate("P",(x,y),xytext=(5,6),textcoords="offset points",color=INK)
         ax.set(xlim=(-3,3),ylim=(-2.2,2.2));ax.set_aspect("equal",adjustable="box")
         maxn=len(conditions(d,lam,phase));minn=len(conditions(d,lam,phase,.5))
-        title="Amplitude (0…2)" if amplitude else "Momentanbild (−2…2)"
+        title="Amplitude" if amplitude else "Momentanbild"
         if n==1:title+=" · ein Sender"
         elif d<1e-12:title+=" · überall gleiche Phase" if abs(phase)<1e-9 else " · überall gleiche Phasendifferenz"
         else:title+=f" · {maxn} Max. / {minn} Min." if not spread else f" · {maxn} gleich / {minn} gegen"
@@ -221,13 +221,14 @@ class App:
         detail=(r"$\Delta s="+fmt(delta).replace(",",r"{,}")+r"\,\mathrm{m},\quad \Delta\varphi="+fmt(diff*360,1).replace(",",r"{,}")+r"^\circ$") if n==2 else "Keine Interferenz mit einem Sender"
         ax.set_xlabel(rtext+"\n"+detail,fontsize=9)
         if not finite:ax.text(.5,.53,"Messpunkt im\nNahbereich – ausgeschlossen",ha="center",transform=ax.transAxes,color=RED)
-        ax=self.profile;self.common(ax,r"$y\,/\,\mathrm{m}$ (Strecke AB)",r"$I\,/\,I_0$ (relativ)")
-        iy=np.linspace(-YAB,YAB,500);pa,pb=phasors(XAB,iy,d,lam,phase,n,spread);power=np.abs(pa+pb)**2
-        ax.plot(iy,power,c=GREEN,lw=2,label="Resultierend");ax.plot(iy,np.abs(pa)**2+np.abs(pb)**2,c=BLUE,ls=":",label="Ohne Interferenzterm")
-        py=(abs(phasors(XAB,y,d,lam,phase,n,spread)[0]+phasors(XAB,y,d,lam,phase,n,spread)[1]))**2
-        if self.lock.get():ax.scatter([y],[py],s=45,c=RED,zorder=5)
-        ax.set(xlim=(-YAB,YAB),ylim=(0,max(.1,float(np.max(power))*1.12,float(np.max(np.abs(pa)**2+np.abs(pb)**2))*1.12) if spread else 4.2));ax.grid(color=GRID,alpha=.7)
-        ax.set_title("Intensität auf AB · Klick setzt Mikrofon",fontsize=9,color=INK);ax.legend(loc="upper right",fontsize=8)
+        ax=self.color_scale;self.common(ax)
+        lo=0 if amplitude else -2
+        ax.imshow(np.linspace(lo,2,256)[None,:],origin="lower",extent=(lo,2,0,1),
+                  cmap="viridis" if amplitude else "RdBu_r",vmin=lo,vmax=2,aspect="auto")
+        ax.set_yticks([]);ax.set_xticks([0,1,2] if amplitude else [-2,0,2])
+        ax.set_xticklabels(["0","1","2"] if amplitude else ["−2 · negativ (blau)","0 · weiß","+2 · positiv (rot)"],fontsize=8)
+        ax.set_title(r"Schwingungsamplitude $A/A_0$" if amplitude else r"Momentane Auslenkung $s/s_0$ (keine Intensität)",fontsize=9,color=INK)
+        if spread:ax.set_xlabel("Größere Beträge farblich gesättigt",fontsize=8,color=INK)
         ax=self.graph;self.common(ax,r"$t\,/\,T$",r"$s\,/\,s_0$ (relativ)")
         if finite:
             tt=np.linspace(0,self.cycles,max(2,int(self.cycles*220)+1));e=np.exp(2j*np.pi*tt)

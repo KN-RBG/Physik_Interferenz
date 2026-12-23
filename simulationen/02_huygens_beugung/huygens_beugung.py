@@ -6,25 +6,36 @@ import math
 import time
 import sys
 import unittest
-import tkinter as tk
-from tkinter import ttk
-import numpy as np
-from matplotlib.figure import Figure
-from matplotlib.patches import Rectangle, FancyArrowPatch, Polygon, Arc
-from matplotlib.ticker import FuncFormatter, MaxNLocator
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+def startup_error(message):
+    print(message,file=sys.stderr)
+    try:
+        import tkinter as _tk_error
+        from tkinter import messagebox
+        q=_tk_error.Tk();q.withdraw();messagebox.showerror("IF02 – Startfehler",message,parent=q);q.destroy()
+    except Exception:pass
+try:
+    import tkinter as tk
+    from tkinter import ttk
+    import numpy as np
+    from matplotlib.figure import Figure
+    from matplotlib.patches import Rectangle, FancyArrowPatch, Polygon, Arc
+    from matplotlib.ticker import FuncFormatter, MaxNLocator
+    from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
-# Embedded in each standalone simulation. Tk's Unicode mathematical alphabet
-# falls back to another font on Windows, so draw math labels with MathText.
-import tkinter as _tk
-import tkinter.ttk as _ttk
-import tkinter.font as _tkfont
-import matplotlib as _mpl
-from matplotlib import font_manager as _font_manager
-from matplotlib.mathtext import MathTextParser as _MathTextParser
-from PIL import Image as _Image, ImageTk as _ImageTk, ImageColor as _ImageColor
-from functools import lru_cache as _lru_cache
-import numpy as _np
+    # Embedded in each standalone simulation. Tk's Unicode mathematical alphabet
+    # falls back to another font on Windows, so draw math labels with MathText.
+    import tkinter as _tk
+    import tkinter.ttk as _ttk
+    import tkinter.font as _tkfont
+    import matplotlib as _mpl
+    from matplotlib import font_manager as _font_manager
+    from matplotlib.mathtext import MathTextParser as _MathTextParser
+    from PIL import Image as _Image, ImageTk as _ImageTk, ImageColor as _ImageColor
+    from functools import lru_cache as _lru_cache
+    import numpy as _np
+except ImportError as exc:
+    startup_error("Python-Bibliothek fehlt: "+str(exc)+"\nBitte NumPy, Matplotlib, Pillow und Tkinter installieren. SciPy wird nicht benötigt.")
+    raise SystemExit(1)
 
 UI_FONT = "DejaVu Sans"
 _math_parser = _MathTextParser("agg")
@@ -92,7 +103,6 @@ class MathLabel(_ttk.Label):
 
 
 
-from scipy.special import hankel1, roots_legendre
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.collections import LineCollection
 from functools import lru_cache
@@ -114,8 +124,47 @@ class Params:
     @property
     def period(self):return self.lam/C
 
+# Standalone special functions: convergent integer-order Bessel series below
+# 12 and optimally short outgoing Hankel asymptotic expansion above 12.
+# The displayed field uses positive arguments kr >= 2π·0.18.
+def hankel1_order1(x):
+    x=np.asarray(x,float);shape=x.shape;z=x.ravel();out=np.empty(z.shape,complex)
+    if np.any(~np.isfinite(z)) or np.any(z<=0):raise ValueError("Hankel-Argument muss positiv und endlich sein.")
+    mask=z<12
+    a=z[mask]
+    if a.size:
+        # J1 series and Y1 integer-order logarithmic/harmonic-number series.
+        term=a/2;J=term.copy();H=0.;Hnext=1.;gamma=0.5772156649015328606
+        series=term*(H+Hnext-2*gamma)
+        for k in range(1,38):
+            term=term*(-a*a/4)/(k*(k+1))
+            H+=1/k;Hnext+=1/(k+1)
+            J+=term;series+=term*(H+Hnext-2*gamma)
+        Y=(2/np.pi)*np.log(a/2)*J-2/(np.pi*a)-series/np.pi
+        out[mask]=J+1j*Y
+    a=z[~mask]
+    if a.size:
+        term=np.ones_like(a,dtype=complex);series=term.copy()
+        for k in range(1,24):
+            term*=1j*(4-(2*k-1)**2)/(8*k*a)
+            series+=term
+        out[~mask]=np.sqrt(2/(np.pi*a))*np.exp(1j*(a-3*np.pi/4))*series
+    return out.reshape(shape)
+
 @lru_cache(maxsize=32)
-def nodes(n):return roots_legendre(n)
+def nodes(n):
+    """Gauss–Legendre nodes/weights, NumPy recurrence and Newton iteration."""
+    # Newton roots of P_n; cosine initial approximation.
+    x=np.cos(np.pi*(np.arange(n)+.75)/(n+.5))
+    def recurrence(z):
+        p0=np.ones_like(z);p1=z.copy()
+        for k in range(2,n+1):p0,p1=p1,((2*k-1)*z*p1-(k-1)*p0)/k
+        return p1,n*(p0-z*p1)/(1-z*z)
+    for _ in range(8):
+        v,d=recurrence(x);step=v/d;x-=step
+        if np.max(np.abs(step))<4e-16:break
+    _,d=recurrence(x);w=2/((1-x*x)*d*d)
+    return x[::-1],w[::-1]
 
 def field(x,y,lam,b,n=None):
     """Normalized complex scalar 2D half-space field. Aperture has prescribed u=1,
@@ -131,7 +180,7 @@ def field(x,y,lam,b,n=None):
     X=x.ravel();Y=y.ravel();out=np.empty(X.size,complex)
     for start in range(0,len(X),1024):
         xx=X[start:start+1024,None];yy=Y[start:start+1024,None];r=np.hypot(xx,yy-q)
-        out[start:start+1024]=np.sum((1j*k/2)*(xx/r)*hankel1(1,k*r)*w,axis=1)
+        out[start:start+1024]=np.sum((1j*k/2)*(xx/r)*hankel1_order1(k*r)*w,axis=1)
     return out.reshape(x.shape)
 def incident(x,lam,tau):return np.cos(2*np.pi*(np.asarray(x)/lam-tau))
 def instantaneous(u,tau):return np.real(np.asarray(u)*np.exp(-2j*np.pi*tau))
@@ -222,7 +271,11 @@ class App:
         u=self.u*np.exp(-2j*np.pi*self.tau);self.right.set_data(u.real);self.right.set_visible(self.result.get())
         self.incfront.set_segments([[(xx,-10),(xx,10)] for xx in [(i+self.tau%1)*p.lam for i in range(-12,1)] if -8<=xx<=0] if self.front.get() else [])
         self.element.set_segments(element_arcs(p.lam,p.b,self.tau) if self.elem.get() else [])
-        if self.crest is not None:self.crest.remove();self.crest=None
+        if self.crest is not None:
+            if hasattr(self.crest,"remove"):self.crest.remove()
+            else:
+                for artist in self.crest.collections:artist.remove()
+            self.crest=None
         if self.front.get() and self.result.get():
             # Phase-zero contour, restricted to positive real field and appreciable amplitude.
             v=np.ma.masked_where((u.real<=0)|(np.abs(u)<.015),u.imag)
@@ -302,4 +355,10 @@ class ModelTests(unittest.TestCase):
         self.assertAlmostEqual(Params().period,1/6)
     def test_plane_limit(self):
         u=field(1.0,0,1,80,2400);self.assertLess(abs(u-np.exp(2j*np.pi)),.005)
-if __name__=="__main__":main()
+if __name__=="__main__":
+    try:main()
+    except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        startup_error("Simulation konnte nicht geöffnet werden.\n"+str(exc)+"\nBitte die vollständige Fehlermeldung im Terminal prüfen.")
+        raise SystemExit(1)

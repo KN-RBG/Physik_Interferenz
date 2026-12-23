@@ -2,4 +2,6 @@ OK 192 independent adaptive quadrature cases, max absolute error 6.1787e-08
 OK narrow slit/point source, max relative deviation 0.0010479
 OK weighted Fraunhofer envelope, max deviation relative central amplitude 0.0047422
 OK finite stable grid, four parameter corners
-FINAL 4/4 bestanden
+OK 8001 independent Hankel values; max absolute 1.9132e-12, relative 8.2789e-12
+OK Gaussian quadrature nodes and weights, max 1.1102e-16, 1.7804e-13
+FINAL 6/6 bestanden

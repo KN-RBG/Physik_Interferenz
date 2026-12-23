@@ -1,4 +1,7 @@
 PASS controls visible 1000
+PASS amplitude explanation
+PASS signed displacement colorbar
+PASS AB intensity plot removed
 PASS entry d
 PASS entry lam
 PASS entry phase
@@ -8,9 +11,11 @@ PASS bad entry
 PASS clamp
 PASS slider
 PASS field click
-PASS AB click
+PASS AB locked field click
 PASS sound mode
 PASS one source curves
+PASS spread explanation
+PASS amplitude colorbar
 PASS seek
 PASS animation
 PASS pause
@@ -18,6 +23,9 @@ PASS rewind
 PASS full reset
 PASS coincident explanation
 PASS controls visible 1336
+PASS amplitude explanation
+PASS signed displacement colorbar
+PASS AB intensity plot removed
 PASS entry d
 PASS entry lam
 PASS entry phase
@@ -27,9 +35,11 @@ PASS bad entry
 PASS clamp
 PASS slider
 PASS field click
-PASS AB click
+PASS AB locked field click
 PASS sound mode
 PASS one source curves
+PASS spread explanation
+PASS amplitude colorbar
 PASS seek
 PASS animation
 PASS pause
@@ -37,6 +47,9 @@ PASS rewind
 PASS full reset
 PASS coincident explanation
 PASS controls visible 1600
+PASS amplitude explanation
+PASS signed displacement colorbar
+PASS AB intensity plot removed
 PASS entry d
 PASS entry lam
 PASS entry phase
@@ -46,13 +59,15 @@ PASS bad entry
 PASS clamp
 PASS slider
 PASS field click
-PASS AB click
+PASS AB locked field click
 PASS sound mode
 PASS one source curves
+PASS spread explanation
+PASS amplitude colorbar
 PASS seek
 PASS animation
 PASS pause
 PASS rewind
 PASS full reset
 PASS coincident explanation
-57/57 PASS
+72/72 PASS

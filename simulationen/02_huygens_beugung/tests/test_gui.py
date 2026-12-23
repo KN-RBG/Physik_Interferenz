@@ -2,6 +2,12 @@ from pathlib import Path
 import importlib.util,sys,time,os,tkinter as tk,math
 from PIL import ImageGrab
 import numpy as np
+import importlib.abc
+class NoScipy(importlib.abc.MetaPathFinder):
+    def find_spec(self,fullname,path=None,target=None):
+        if fullname=="scipy" or fullname.startswith("scipy."):
+            raise ModuleNotFoundError("SciPy bewusst für den Laufzeittest gesperrt",name=fullname)
+sys.meta_path.insert(0,NoScipy())
 here=Path(__file__).resolve().parent
 src=here.parent/'huygens_beugung.py'
 spec=importlib.util.spec_from_file_location('if02',src);m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
@@ -18,6 +24,7 @@ def shot(name):
  pump(.25);im=ImageGrab.grab(xdisplay=os.environ['DISPLAY']);x=root.winfo_rootx();y=root.winfo_rooty();w=root.winfo_width();h=root.winfo_height();im.crop((x,y,x+w,y+h)).save(here/name)
 def ent(k,v):
  e=app.entries[k];e.focus_force();e.delete(0,tk.END);e.insert(0,str(v));root.update();e.event_generate('<Return>');pump(.1)
+check('Kein SciPy geladen',not any(k=='scipy' or k.startswith('scipy.') for k in sys.modules))
 check('Start und Defaultwerte',app.p==m.Params() and app.tau==0)
 check('Auslenkung links/rechts korrekt',np.allclose(app.right.get_array(),app.u.real) and np.allclose(app.left.get_array()[0],m.incident(app.leftx,app.p.lam,0)))
 shot('IF02_Start_1320x716.png')

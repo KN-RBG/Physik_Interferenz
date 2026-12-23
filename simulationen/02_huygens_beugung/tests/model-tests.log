@@ -6,6 +6,6 @@ test_scaling (__main__.ModelTests.test_scaling) ... ok
 test_symmetry (__main__.ModelTests.test_symmetry) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.250s
+Ran 6 tests in 0.348s
 
 OK

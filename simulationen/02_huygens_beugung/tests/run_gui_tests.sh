@@ -13,4 +13,5 @@ xauth -f "$XAUTHORITY" add "$DISPLAY" MIT-MAGIC-COOKIE-1 "$cookie"
 "$base/sim05-local/tools/xvfb/usr/bin/Xvfb" :202 -screen 0 1920x1080x24 -listen tcp -nolisten unix -nolisten local -auth "$XAUTHORITY" -noreset > xvfb.log 2>&1 & pid=$!
 trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
 sleep 2
+python -X faulthandler -u test_direct_start.py > direct-start.log 2>&1
 python -X faulthandler -u test_gui.py > gui-tests.log 2>&1
