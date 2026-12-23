@@ -30,7 +30,7 @@ Python 3, NumPy, matplotlib, Pillow und Tkinter. Start: roentgenspektrum.py ausf
 
 - Direkte Eingabe und Slider für virtuelle Energie; Material und spektrale Achse auswählen.
 - Kontinuum, Linien und Grenzmarke einzeln schalten; Vergleichsenergie festhalten und entfernen.
-- Standardwerte stellen sämtliche Bedienelemente wieder her.
-- Prüfscripte: python tests/test_reference.py (zusätzlich SciPy); python tests/test_gui.py bei verfügbarer grafischer Sitzung oder bash tests/run_gui_tests.sh.
+- Die Anwendung startet grundsätzlich mit der Wellenlängenachse. Standardwerte stellen sämtliche Bedienelemente einschließlich der Wellenlängenachse wieder her; Photonenenergie und Frequenz bleiben auswählbar.
+- Prüfscripte: python tests/test_reference.py (zusätzlich SciPy); python tests/test_gui.py bei verfügbarer grafischer Sitzung; python tests/test_entrypoint.py auf X11 für direkten Programmstart oder bash tests/run_gui_tests.sh.
 
 **Grenzen:** rein konzeptionelles Modell; keine reale Röhrenspannungswahl, kein Hardwareentwurf, keine Dosimetrie, Sicherheitsempfehlungen, Betriebsplanung, Messwerte oder absolute Intensitäten. Materialeffekte auf die Bremsstrahlung (außer ihrer normierten relativen Form) sind bewusst nicht enthalten.

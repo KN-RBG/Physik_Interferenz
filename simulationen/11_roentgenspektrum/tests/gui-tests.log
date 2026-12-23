@@ -1,7 +1,9 @@
-OK Anfangswerte
+OK Anfangswerte einschließlich Wellenlängenachse
+OK Start: Grenzwellenlänge und tatsächliche Diagrammachse
 OK Achsen Pixelgleich
 OK Beschriftung innerhalb Fenster
 OK Reset und Bragg-Erläuterung sichtbar
+OK Photonenenergie weiterhin auswählbar
 OK Direkte Eingabe synchron
 OK Linienpositionen unverändert
 OK Regler synchron und Mo-Linien unter Schwelle aus
@@ -19,6 +21,7 @@ OK Grenzmarke aus
 OK Vergleich entfernen
 OK Ungültiger Wert abgewiesen
 OK Reset vollständig
+OK Reset: tatsächliche Wellenlängen-Grenzmarke und Linien
 OK Achsen Pixelgleich
 OK Beschriftung innerhalb Fenster
 OK Reset und Bragg-Erläuterung sichtbar
@@ -29,4 +32,4 @@ OK Achsen Pixelgleich
 OK Beschriftung innerhalb Fenster
 OK Reset und Bragg-Erläuterung sichtbar
 OK Keine Callbackfehler
-31 Prüfgruppen bestanden
+34 Prüfgruppen bestanden

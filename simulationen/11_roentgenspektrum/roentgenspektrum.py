@@ -98,6 +98,7 @@ HF=H/Q*1e15
 # NIST SRD 128 experimental direct (solid K edges).
 MATERIALS={"Kupfer (Cu)":(8.9805,8.0478227,8.905413),"Molybdän (Mo)":(20.0005,17.479372,19.60834)}
 AXES=("Photonenenergie","Wellenlänge","Frequenz")
+DEFAULT_AXIS=AXES[1]
 DEFAULT_E=25.
 DEFAULT_MATERIAL="Molybdän (Mo)"
 def limits(Emax):return HC/Emax,Emax/HF
@@ -153,7 +154,7 @@ class App:
         ttk.Label(left,text="Material (atomare Energien)").pack(anchor="w")
         self.material=tk.StringVar(value=DEFAULT_MATERIAL);self.matbox=ttk.Combobox(left,textvariable=self.material,values=tuple(MATERIALS),state="readonly");self.matbox.pack(fill="x",pady=3);self.matbox.bind("<<ComboboxSelected>>",lambda e:self.draw())
         ttk.Label(left,text="Spektrale Achse").pack(anchor="w",pady=(7,0))
-        self.axis=tk.StringVar(value=AXES[0]);self.axisbox=ttk.Combobox(left,textvariable=self.axis,values=AXES,state="readonly");self.axisbox.pack(fill="x",pady=3);self.axisbox.bind("<<ComboboxSelected>>",lambda e:self.draw())
+        self.axis=tk.StringVar(value=DEFAULT_AXIS);self.axisbox=ttk.Combobox(left,textvariable=self.axis,values=AXES,state="readonly");self.axisbox.pack(fill="x",pady=3);self.axisbox.bind("<<ComboboxSelected>>",lambda e:self.draw())
         self.cont=tk.BooleanVar(value=True);self.lines=tk.BooleanVar(value=True);self.cut=tk.BooleanVar(value=True)
         self.contbtn=ttk.Checkbutton(left,text="Bremskontinuum anzeigen",variable=self.cont,command=self.draw);self.contbtn.pack(anchor="w",pady=(8,0))
         self.linebtn=ttk.Checkbutton(left,text="Charakteristische Linien anzeigen",variable=self.lines,command=self.draw);self.linebtn.pack(anchor="w")
@@ -191,7 +192,7 @@ class App:
     def pin(self):self.saved=self.E;self.draw()
     def clear(self):self.saved=None;self.draw()
     def reset(self):
-        self.saved=None;self.material.set(DEFAULT_MATERIAL);self.axis.set(AXES[0]);self.cont.set(True);self.lines.set(True);self.cut.set(True);self.set_energy(DEFAULT_E)
+        self.saved=None;self.material.set(DEFAULT_MATERIAL);self.axis.set(DEFAULT_AXIS);self.cont.set(True);self.lines.set(True);self.cut.set(True);self.set_energy(DEFAULT_E)
     def draw(self):
         E=self.E;axis=self.axis.get();material=self.material.get();edge,la,lb=MATERIALS[material];lmin,fmax=limits(E)
         active=bool(line_positions(material,E));pos=from_energy(np.array([la,lb]),axis)

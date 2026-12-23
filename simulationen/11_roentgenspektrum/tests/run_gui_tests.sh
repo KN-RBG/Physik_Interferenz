@@ -26,3 +26,4 @@ xauth -f "$XAUTHORITY" add "$DISPLAY" MIT-MAGIC-COOKIE-1 "$cookie"
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 sleep 2
 python -u test_gui.py > gui-tests.log 2>&1
+python -u test_entrypoint.py > entrypoint-tests.log 2>&1

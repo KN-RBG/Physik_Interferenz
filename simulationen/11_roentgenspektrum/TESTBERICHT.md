@@ -6,9 +6,11 @@ Tatsächlich durchgeführte unabhängige SI-Referenztests: 56/56 Prüfgruppen, 1
 
 ## Technische Prüfung
 
-31/31 tatsächliche Tk-GUI-Prüfgruppen: Eingabefeld und Slider synchron, Eingabefehler, Materialwechsel, alle drei Achsen, Linien unterhalb der Schwelle ausgeblendet, Linienpositionen bei Energieänderung unverändert, Vergleich festhalten/entfernen, alle drei Sichtbarkeitsoptionen, vollständiger Reset und pixelgenaue Zuordnung der Kontinuums- und Linienachsen. Keine Callbackfehler. Sieben tatsächliche Screenshots bei 1366×768, 1000×660 und 1920×1080 visuell geprüft.
+34/34 tatsächliche Tk-GUI-Prüfgruppen: Eingabefeld und Slider synchron, Eingabefehler, Materialwechsel, alle drei Achsen, Linien unterhalb der Schwelle ausgeblendet, Linienpositionen bei Energieänderung unverändert, Vergleich festhalten/entfernen, alle drei Sichtbarkeitsoptionen, vollständiger Reset und pixelgenaue Zuordnung der Kontinuums- und Linienachsen. Keine Callbackfehler. Acht tatsächliche GUI-Screenshots bei 1366×768, 1000×660 und 1920×1080 visuell geprüft. Zusätzlich 1/1 direkter Start des tatsächlichen Benutzer-Einstiegspunkts roentgenspektrum.py mit sichtbar gestarteter Wellenlängenansicht (separater Screenshot und Log).
 
 ## Korrekturen und Wiederholungsprüfungen
+
+- Persönliche Rückmeldung: Wellenlänge als voreingestellte Achse beim direkten Start und Reset. Andere Achsen, Modellwerte und Funktionen unverändert. Tatsächliche Grenzmarke und Linienkoordinaten nach Reset geprüft.
 
 - Kompaktfenster: links abgeschnittene y-Beschriftung durch großzügigeren Diagrammrand korrigiert.
 - Wellenlängendarstellung: adaptiver Ausschnitt für bessere Trennung enger Linien; angezeigte Energiedichte bleibt global normiert, sichtbarer Flächenanteil separat.
