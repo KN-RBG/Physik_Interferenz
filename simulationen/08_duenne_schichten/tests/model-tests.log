@@ -1,0 +1,16 @@
+test_coherence (__main__.Test.test_coherence) ... ok
+test_colors (__main__.Test.test_colors) ... ok
+test_matched (__main__.Test.test_matched) ... ok
+test_matrix (__main__.Test.test_matrix) ... ok
+test_no_tir (__main__.Test.test_no_tir) ... ok
+test_opd (__main__.Test.test_opd) ... ok
+test_pattern (__main__.Test.test_pattern) ... ok
+test_phase_jumps (__main__.Test.test_phase_jumps) ... ok
+test_quarter_wave (__main__.Test.test_quarter_wave) ... ok
+test_spectral_convergence (__main__.Test.test_spectral_convergence) ... ok
+test_zero_thickness (__main__.Test.test_zero_thickness) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.166s
+
+OK

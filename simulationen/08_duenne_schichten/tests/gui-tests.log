@@ -1,0 +1,70 @@
+PASS controls visible 1000
+PASS wavelength display
+PASS entry d
+PASS entry n0
+PASS entry n1
+PASS entry n2
+PASS entry lam
+PASS entry theta
+PASS bad entry
+PASS clamp
+PASS slider
+PASS wedge
+PASS span entry
+PASS mono
+PASS finite coherence
+PASS Lc entry
+PASS coherence curve
+PASS rings
+PASS angle rings
+PASS incoherent
+PASS full reset
+PASS zero layer sketch
+PASS zero thickness zero reflection equal external indices
+PASS controls visible 1336
+PASS wavelength display
+PASS entry d
+PASS entry n0
+PASS entry n1
+PASS entry n2
+PASS entry lam
+PASS entry theta
+PASS bad entry
+PASS clamp
+PASS slider
+PASS wedge
+PASS span entry
+PASS mono
+PASS finite coherence
+PASS Lc entry
+PASS coherence curve
+PASS rings
+PASS angle rings
+PASS incoherent
+PASS full reset
+PASS zero layer sketch
+PASS zero thickness zero reflection equal external indices
+PASS controls visible 1600
+PASS wavelength display
+PASS entry d
+PASS entry n0
+PASS entry n1
+PASS entry n2
+PASS entry lam
+PASS entry theta
+PASS bad entry
+PASS clamp
+PASS slider
+PASS wedge
+PASS span entry
+PASS mono
+PASS finite coherence
+PASS Lc entry
+PASS coherence curve
+PASS rings
+PASS angle rings
+PASS incoherent
+PASS full reset
+PASS zero layer sketch
+PASS zero thickness zero reflection equal external indices
+69/69 PASS
